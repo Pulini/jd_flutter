@@ -72,4 +72,6 @@ class StuffQualityInspectionState {
   var labelShortQty = 0.0; //贴标短码
   var isAllUnQty = false;
   var isAllShortQty= false;
+
+  var ordersMap=<Map<String,String>>[];
 }

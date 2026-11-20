@@ -660,3 +660,20 @@ class QualityInspectionLabelBindingInfo {
   String dataId()=>'$labelID$materialNumber';
   String getMaterial()=>'($materialNumber)$materialName';
 }
+
+class InstructionInfo{
+  RxBool isSelected=false.obs;
+
+  String? instruction;
+  double? qty;
+
+  InstructionInfo({
+    this.instruction,
+    this.qty,
+  });
+  InstructionInfo.fromJson(dynamic json) {
+    instruction = JsonParse.str(json['VBELN']);
+    qty = JsonParse.toDouble(json['ZQTY']);
+  }
+
+}

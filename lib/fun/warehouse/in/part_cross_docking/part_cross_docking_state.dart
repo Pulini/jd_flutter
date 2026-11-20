@@ -48,7 +48,7 @@ class PartCrossDockingState {
       loading: 'part_cross_docking_getting_pallet_info'.tr,
       method: webApiSapGetPalletList,
       body: {
-        'WERKS': '2000',
+        'WERKS': userInfo?.sapFactory,
         'LGORT':  userInfo?.defaultStockNumber,
         'ZTRAY_CFM': '',
         'ITEM': [

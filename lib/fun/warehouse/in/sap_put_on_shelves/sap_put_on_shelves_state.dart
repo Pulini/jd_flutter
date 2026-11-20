@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:jd_flutter/bean/http/response/base_data.dart';
 import 'package:jd_flutter/bean/http/response/sap_picking_info.dart';
 import 'package:jd_flutter/bean/http/response/sap_put_on_shelves_info.dart';
+import 'package:jd_flutter/utils/utils.dart';
 import 'package:jd_flutter/utils/web_api.dart';
 
 class SapPutOnShelvesState {
@@ -22,7 +23,7 @@ class SapPutOnShelvesState {
       loading: 'sap_put_on_shelves_getting_wait_put_on_shelves_list'.tr,
       method: webApiSapGetPalletList,
       body: {
-        'WERKS':  '2000',
+        'WERKS':  userInfo?.sapFactory,
         'LGORT': warehouse,
         'ZTRAY_CFM': '',
         'ITEM': [
@@ -121,7 +122,7 @@ class SapPutOnShelvesState {
       method: webApiSapPuttingOnShelves,
       body: {
         'ZCZLX_WMS': 'WM01',
-        'WERKS':  '2000',
+        'WERKS':  userInfo?.sapFactory,
         'LGORT': warehouse,
         'ITEM': [
           {

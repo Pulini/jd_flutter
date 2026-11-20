@@ -171,11 +171,19 @@ class StuffQualityInspectionLogic extends GetxController {
     }
   }
 
+  bool hasDefect() {
+    var unqualifiedQty = unqualifiedQualifiedController.text.toDoubleTry();
+    var shortQty = shortQualifiedController.text.toDoubleTry();
+    return unqualifiedQty > 0 || shortQty > 0;
+  }
+
   //确定提交品检
   void submitInspection(
     String inspectionType,
     String type,
-    String groupType, {
+    String groupType,
+  {
+     List<InstructionInfo>? instructionList,
     required Function(String)? success,
   }) {
     //有异常信息走OA
@@ -195,6 +203,7 @@ class StuffQualityInspectionLogic extends GetxController {
             inspectionType: inspectionType,
             type: type,
             groupType: groupType,
+            instructionList: instructionList,
             success: (mes) {
               success!.call(mes);
             });
@@ -217,6 +226,7 @@ class StuffQualityInspectionLogic extends GetxController {
     required String inspectionType,
     required String type,
     required String groupType,
+    List<InstructionInfo>? instructionList,
     required Function(String)? success,
   }) {
     var upInspectionType = '';
@@ -330,6 +340,13 @@ class StuffQualityInspectionLogic extends GetxController {
             {
               'MATNR': state.inspectionsListData[0].materialCode,
               'ZDELINO': name[i],
+              'VBELNS':[
+                for(InstructionInfo item in instructionList??[])
+                  {
+                    'VBELN':item.instruction,
+                    'ZTEMPREQTY':item.qty,
+                  }
+              ]
             }
         ],
       };
@@ -351,6 +368,13 @@ class StuffQualityInspectionLogic extends GetxController {
                   .toList()[i]
                   .materialCode,
               'ZDELINO': state.detailInfo!.deliveryNumber,
+              'VBELNS':[
+                for(InstructionInfo item in instructionList??[])
+                  {
+                    'VBELN':item.instruction,
+                    'ZTEMPREQTY':item.qty,
+                  }
+              ]
             }
         ],
       };
@@ -572,7 +596,7 @@ class StuffQualityInspectionLogic extends GetxController {
           //选中的贴标和
           var qty = label.unqualified!;
           state.inspectionsListData
-              .where((v) => v.barCode == label.barCode) //品检单数据和贴标匹配
+              .where((v) => v.barCode == label.barCode&&label.instructions!.any((v2)=>v2.instruction==v.salesAndDistributionVoucherNumber)) //品检单数据和贴标匹配
               .forEach((subData) {
             if (qty >= subData.inspectionQuantity.toDoubleTry()) {
               subData.unqualifiedQuantity = subData.inspectionQuantity;
@@ -590,7 +614,7 @@ class StuffQualityInspectionLogic extends GetxController {
         for (var label in state.labelData.where((v) => v.select).toList()) {
           var qty = label.short!;
           state.inspectionsListData
-              .where((v) => v.barCode == label.barCode)
+              .where((v) => v.barCode == label.barCode&&label.instructions!.any((v2)=>v2.instruction==v.salesAndDistributionVoucherNumber))
               .forEach((subData) {
             if (qty >=
                 subData.inspectionQuantity
@@ -917,7 +941,10 @@ class StuffQualityInspectionLogic extends GetxController {
     state.inspectionsListData = jsonData
         .map((item) => StuffQualityInspectionInfo.fromJson(item))
         .toList();
-
+    state.ordersMap = [
+      for (var item in state.inspectionsListData)
+        {'ztno': item.inspectionOrderNo ?? '', 'ztseq': ''}
+    ];
     var qty = 0.0;
 
     var name = <String>[];
@@ -968,7 +995,14 @@ class StuffQualityInspectionLogic extends GetxController {
   //暂收单详情数据
   void getTemporary(String jsonDat) {
     state.detailInfo = TemporaryOrderDetailInfo.fromJson(jsonDecode(jsonDat));
-
+    state.ordersMap = [
+      for (var item
+          in state.detailInfo!.receipt!.where((v) => v.isSelected.value))
+        {
+          'ZTNO': state.detailInfo!.temporaryNumber ?? '',
+          'ZTSEQ': item.temporaryLineNumber ?? '',
+        }
+    ];
     var name = <String>[]; //子物料名称
     var mainName = <String>[]; //主物料名称
     var waitQty = 0.0; //待检数量
@@ -1193,7 +1227,7 @@ class StuffQualityInspectionLogic extends GetxController {
           for (var label in state.labelData.where((v) => v.select).toList()) {
             var qty = label.unqualified!;
             detailList
-                .where((v) => v.barCode == label.barCode)
+                .where((v) => v.barCode == label.barCode&&label.instructions!.any((v2)=>v2.instruction==v.productionNumber))
                 .forEach((subData) {
               if (qty >= subData.quantityTemporarilyReceived!) {
                 subData.unqualifiedQuantity =
@@ -1211,7 +1245,7 @@ class StuffQualityInspectionLogic extends GetxController {
           for (var label in state.labelData.where((v) => v.select).toList()) {
             var qty = label.short!;
             detailList
-                .where((v) => v.barCode == label.barCode)
+                .where((v) => v.barCode == label.barCode&&label.instructions!.any((v2)=>v2.instruction==v.productionNumber))
                 .forEach((subData) {
               if (qty >=
                   subData.quantityTemporarilyReceived!
@@ -1373,7 +1407,7 @@ class StuffQualityInspectionLogic extends GetxController {
 
     var items = <Map>[];
     var defectRepairCount = defectRepairCountController.text.toDoubleTry();
-    for (var item in detailList) {
+    for (var item in detailList.where((v)=>v.isSelected.value)) {
       var drc = 0.0;
       if (defectRepairCount > (item.quantityTemporarilyReceived??0.0)) {
         drc = (item.quantityTemporarilyReceived ?? 0.0);
@@ -1524,6 +1558,7 @@ class StuffQualityInspectionLogic extends GetxController {
           .toFixed(3);
       var allShort =
           list.map((v) => v.short ?? 0).reduce((a, b) => a.add(b)).toFixed(3);
+      debugPrint('allUnQty:$allUnQty,allShort:$allShort');
       if (allUnQty != state.labelUnQty || allShort != state.labelShortQty) {
         showSnackBar(
             message: 'stuff_quality_inspection_label_qty_not_match'.tr);
@@ -1762,5 +1797,11 @@ class StuffQualityInspectionLogic extends GetxController {
     if(qty==0){
       ngController.text='';
     }
+  }
+
+  void countDefectRepair(double d) {
+    defectRepairCountController.text = (1.0 - d.div(100.0))
+        .mul(inspectionQuantityController.text.toDoubleTry())
+        .toShowString();
   }
 }

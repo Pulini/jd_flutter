@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:jd_flutter/bean/http/response/base_data.dart';
 import 'package:jd_flutter/bean/http/response/sap_picking_info.dart';
+import 'package:jd_flutter/utils/utils.dart';
 import 'package:jd_flutter/utils/web_api.dart';
 
 
@@ -25,7 +26,7 @@ class SapStockTransferState {
       loading: 'sap_stock_transfer_getting_wait_put_on_list_tips'.tr,
       method: webApiSapGetPalletList,
       body: {
-        'WERKS':  '2000',
+        'WERKS':  userInfo?.sapFactory,
         'LGORT': warehouse,
         'ZTRAY_CFM': targetPalletNo?.isNotEmpty == true ? 'X' : '',
         'ITEM': [
@@ -50,16 +51,16 @@ class SapStockTransferState {
           ParseJsonParams(response.data, PalletDetailInfo.fromJson),
         ).then((pallet) {
           if (targetPalletNo?.isNotEmpty == true) {
-            if (pallet.item2?[0].palletExistence == 'X') {
+            if (pallet.item2?.first.palletExistence == 'X') {
               newPallet = null;
               targetPallet = null;
-              location.value = pallet.item2?[0].location ?? '';
-              switch (pallet.item2?[0].palletState) {
+              location.value = pallet.item2?.first.location ?? '';
+              switch (pallet.item2?.first.palletState) {
                 case '':
-                  newPallet = pallet.item2?[0];
+                  newPallet = pallet.item2?.first;
                   break;
                 case 'X':
-                  targetPallet = pallet.item2?[0];
+                  targetPallet = pallet.item2?.first;
                   break;
                 case 'Y':
                   error.call('sap_stock_transfer_pallet_already_occupied_tips'.tr);
@@ -143,7 +144,7 @@ class SapStockTransferState {
       method: webApiSapPuttingOnShelves,
       body: {
         'ZCZLX_WMS': 'WM03',
-        'WERKS':  '2000',
+        'WERKS':  userInfo?.sapFactory,
         'LGORT': warehouse,
         'ITEM': [
           for (var item in list)

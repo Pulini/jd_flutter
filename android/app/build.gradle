@@ -3,7 +3,7 @@ plugins {
     // 注意：不再显式声明 kotlin-android（KGP）。
     // Flutter 3.47 起对仍在使用 legacy KGP 的项目（android.builtInKotlin=false）
     // 会在应用 Flutter Gradle Plugin 时自动补上 kotlin-android，版本取自
-    // settings.gradle 中声明的 org.jetbrains.kotlin.android（2.3.20）。
+    // settings.gradle 中声明的 org.jetbrains.kotlin.android（2.4.20）。
     // 保留显式声明会触发警告：
     // "applies the Kotlin Gradle Plugin, which will cause build failures in future versions of Flutter"
     // 详见 https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/
@@ -112,7 +112,7 @@ dependencies {
     implementation 'androidx.activity:activity-ktx:1.12.1'
     implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
     //JDK编译异常处理
-    implementation(platform("org.jetbrains.kotlin:kotlin-bom:2.3.20"))
+    implementation(platform("org.jetbrains.kotlin:kotlin-bom:2.4.20"))
     implementation 'androidx.multidex:multidex:2.0.1'
 
     //json解析 https://github.com/google/gson

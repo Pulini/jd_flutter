@@ -19,6 +19,14 @@ analyzer:
     # packages/ 下是本地 fork 的第三方插件（如 webcontent_converter），
     # 仅用于绕过原插件的 Gradle 兼容问题，其代码风格不计入本项目规范
     - packages/**
+  errors:
+    # Flutter 3.47+ 把 Material / Cupertino 拆成了独立 pub 包（material_ui / cupertino_ui），
+    # package:flutter/material.dart 与 package:flutter/cupertino.dart 因此被标记 deprecated。
+    # 但本项目根壳 GetMaterialApp（getx_fork 的 old-4.7.0）以及 easy_refresh、flutter_slidable
+    # 等依赖仍基于 flutter/material，两套 ThemeData / MaterialLocalizations 类型不互通，
+    # 直接换成 material_ui 会导致 Theme.of 取不到主题、本地化失效（已实测）。
+    # 待上述依赖迁移到 material_ui 后，再统一替换 import 并删除此处忽略。
+    deprecated_member_use: ignore
 include: package:flutter_lints/flutter.yaml
 
 linter:

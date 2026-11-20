@@ -34,14 +34,21 @@ class PartCrossDockingLogic extends GetxController {
         state.checkPallet(
           pallets: [code],
           success: (data) {
-            if (data.item2![0].palletExistence == 'X') {
-              switch (data.item2![0].palletState) {
+            if (data.item2!.first.palletExistence == 'X') {
+              switch (data.item2!.first.palletState) {
                 case '':
-                  state.pallet = data.item2![0];
+                  state.pallet = data.item2!.first;
                   state.palletNumber.value = code;
                   break;
                 case 'X':
-                  showSnackBar(message: 'part_cross_docking_pallet_not_empty'.tr, isWarning: true);
+                  askDialog(
+                      content:
+                      'production_scan_warehouse_pallet_has_goods'.tr,
+                      confirm: () {
+                        state.pallet = data.item2!.first;
+                        state.palletNumber.value = code;
+                      }
+                  );
                   break;
                 case 'Y':
                   showSnackBar(message: 'part_cross_docking_pallet_used'.tr, isWarning: true);

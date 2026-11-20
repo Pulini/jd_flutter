@@ -35,15 +35,19 @@ class ProcessReportStoreLogic extends GetxController {
           // success: () =>state.palletNumber.value = code,
           pallets: [code],
           success: (data) {
-            if (data.item2![0].palletExistence == 'X') {
-              switch (data.item2![0].palletState) {
+            if (data.item2!.first.palletExistence == 'X') {
+              switch (data.item2!.first.palletState) {
                 case '':
                   state.palletNumber.value = code;
                   break;
                 case 'X':
-                  showSnackBar(
-                      message: 'production_scan_use_empty_pallets'.tr,
-                      isWarning: true);
+                  askDialog(
+                      content:
+                      'production_scan_warehouse_pallet_has_goods'.tr,
+                      confirm: () {
+                        state.palletNumber.value = code;
+                      }
+                  );
                   break;
                 case 'Y':
                   showSnackBar(
@@ -111,7 +115,7 @@ class ProcessReportStoreLogic extends GetxController {
       loading: 'production_scan_obtaining_tray_information'.tr,
       method: webApiSapGetPalletList,
       body: {
-        'WERKS': '2000',
+        'WERKS': userInfo?.sapFactory,
         'LGORT': userInfo?.defaultStockNumber,
         'ZTRAY_CFM': 'X',
         'ITEM': [

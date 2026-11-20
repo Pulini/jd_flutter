@@ -234,6 +234,7 @@ class Translation extends Translations {
           'production_scan_warehouse_continue_submit': '继续提交',
           'production_scan_warehouse_check_not_finished': '检查未完成',
           'production_scan_warehouse_submitting': '正在提交...',
+          'production_scan_warehouse_pallet_has_goods': '托盘已有货物，是否继续使用？',
           'delivery_order_no_front_camera': '当前设备没有前置摄像头。无法进行人脸识别！',
           'picking_material_order_loading_create_out_order': '正在生成出门单',
           'picking_material_order_loading_revoke_out_order': '正在撤销出门单',
@@ -4057,6 +4058,17 @@ class Translation extends Translations {
           'stuff_quality_inspection_quantity': '数量',
           'stuff_quality_inspection_default_approver': '默认审核人:',
           'stuff_quality_inspection_select_ng_type': '请选择NG类型',
+          'stuff_quality_inspection_instruction_no': '指令号',
+          'stuff_quality_inspection_unqualified_label': '不合格：',
+          'stuff_quality_inspection_short_code_label': '短码：',
+          'stuff_quality_inspection_total': '合计',
+          'stuff_quality_inspection_confirm_return_by_instruction': '是否按指令判退',
+          'stuff_quality_inspection_getting_instruction_list': '正在获取指令列表...',
+          'stuff_quality_inspection_please_select_instruction': '请选择指令',
+          'stuff_quality_inspection_total_label': '合计：',
+          'stuff_quality_inspection_instruction_qty_insufficient': '指令数量不足',
+          'stuff_quality_inspection_yes': '是',
+          'stuff_quality_inspection_no': '否',
           'env_mes_production': 'MES正式库',
           'env_sap_production': 'SAP正式库',
           'env_spring_boot_production': 'Spring Boot正式库',
@@ -4269,6 +4281,8 @@ class Translation extends Translations {
           'production_scan_warehouse_continue_submit': 'Continue to submit',
           'production_scan_warehouse_check_not_finished': 'Check not completed',
           'production_scan_warehouse_submitting': 'Submitting...',
+          'production_scan_warehouse_pallet_has_goods':
+              'The pallet already has goods. Continue to use it?',
           'delivery_order_no_front_camera': 'The current device has no front camera. Face recognition cannot be performed!',
           'picking_material_order_loading_create_out_order': 'Generating outbound order...',
           'picking_material_order_loading_revoke_out_order': 'Revoking outbound order...',
@@ -8091,6 +8105,21 @@ class Translation extends Translations {
           'stuff_quality_inspection_quantity': 'Quantity',
           'stuff_quality_inspection_default_approver': 'Default approver:',
           'stuff_quality_inspection_select_ng_type': 'Please select the NG type',
+          'stuff_quality_inspection_instruction_no': 'Instruction No.',
+          'stuff_quality_inspection_unqualified_label': 'Unqualified:',
+          'stuff_quality_inspection_short_code_label': 'Short code:',
+          'stuff_quality_inspection_total': 'Total',
+          'stuff_quality_inspection_confirm_return_by_instruction':
+              'Return according to the instruction?',
+          'stuff_quality_inspection_getting_instruction_list':
+              'Getting instruction list...',
+          'stuff_quality_inspection_please_select_instruction':
+              'Please select an instruction',
+          'stuff_quality_inspection_total_label': 'Total:',
+          'stuff_quality_inspection_instruction_qty_insufficient':
+              'Insufficient instruction quantity',
+          'stuff_quality_inspection_yes': 'Yes',
+          'stuff_quality_inspection_no': 'No',
           'wait_picking_material_order_supplement_order_outsource': 'Supplement order outsource',
           'env_mes_production': 'MES Production',
           'env_sap_production': 'SAP Production',
@@ -8304,6 +8333,8 @@ class Translation extends Translations {
           'production_scan_warehouse_continue_submit': 'Lanjutkan kirim',
           'production_scan_warehouse_check_not_finished': 'Pemeriksaan belum selesai',
           'production_scan_warehouse_submitting': 'Mengirim...',
+          'production_scan_warehouse_pallet_has_goods':
+              'Palet sudah berisi barang. Lanjutkan menggunakan?',
           'delivery_order_no_front_camera': 'Perangkat saat ini tidak memiliki kamera depan. Pengenalan wajah tidak dapat dilakukan!',
           'picking_material_order_loading_create_out_order': 'Menghasilkan pesanan keluar...',
           'picking_material_order_loading_revoke_out_order': 'Membatalkan pesanan keluar...',
@@ -12127,6 +12158,22 @@ class Translation extends Translations {
           'stuff_quality_inspection_quantity': 'Jumlah',
           'stuff_quality_inspection_default_approver': 'Penyetuju default:',
           'stuff_quality_inspection_select_ng_type': 'Silakan pilih jenis NG',
+          'stuff_quality_inspection_instruction_no': 'No. Instruksi',
+          'stuff_quality_inspection_unqualified_label':
+              'Tidak memenuhi syarat:',
+          'stuff_quality_inspection_short_code_label': 'Kode pendek:',
+          'stuff_quality_inspection_total': 'Total',
+          'stuff_quality_inspection_confirm_return_by_instruction':
+              'Kembalikan sesuai instruksi?',
+          'stuff_quality_inspection_getting_instruction_list':
+              'Mengambil daftar instruksi...',
+          'stuff_quality_inspection_please_select_instruction':
+              'Silakan pilih instruksi',
+          'stuff_quality_inspection_total_label': 'Total:',
+          'stuff_quality_inspection_instruction_qty_insufficient':
+              'Jumlah instruksi tidak cukup',
+          'stuff_quality_inspection_yes': 'Ya',
+          'stuff_quality_inspection_no': 'Tidak',
           'env_mes_production': 'MES Produksi',
           'env_sap_production': 'SAP Produksi',
           'env_spring_boot_production': 'Spring Boot Produksi',
@@ -12339,6 +12386,8 @@ class Translation extends Translations {
           'production_scan_warehouse_continue_submit': 'ဆက်လက် တင်ပြပါ',
           'production_scan_warehouse_check_not_finished': 'စစ်ဆေးမပြီးသေးပါ',
           'production_scan_warehouse_submitting': 'တင်ပြနေသည်...',
+          'production_scan_warehouse_pallet_has_goods':
+              'ပလတ်တ်တွင် ကုန်ပစ္စည်း ရှိနေပြီး။ ဆက်အသုံးပြုမလား။',
           'delivery_order_no_front_camera': 'လက်ရှိ စက်ပစ္စည်းတွင် ရှေ့ကင်မရာမရှိပါ။ မျက်နှာအသိအမှတ်ပြုခြင်း မပြုလုပ်နိုင်ပါ။',
           'picking_material_order_loading_create_out_order': 'အပြင်ထွက် အော်ဒါ ထုတ်နေသည်...',
           'picking_material_order_loading_revoke_out_order': 'အပြင်ထွက် အော်ဒါ ပယ်ဖျက်နေသည်...',
@@ -16161,6 +16210,21 @@ class Translation extends Translations {
           'stuff_quality_inspection_quantity': 'အရေအတွက်',
           'stuff_quality_inspection_default_approver': 'မူရင်းအတည်ပြုသူ-',
           'stuff_quality_inspection_select_ng_type': 'NG အမျိုးအစား ရွေးပါ။',
+          'stuff_quality_inspection_instruction_no': 'ညွှန်ကြားချက် အမှတ်',
+          'stuff_quality_inspection_unqualified_label': 'အရည်အချင်းမမီ-',
+          'stuff_quality_inspection_short_code_label': 'ကုဒ်တို-',
+          'stuff_quality_inspection_total': 'စုစုပေါင်း',
+          'stuff_quality_inspection_confirm_return_by_instruction':
+              'ညွှန်ကြားချက်အတိုင်း ပြန်ပို့မလား။',
+          'stuff_quality_inspection_getting_instruction_list':
+              'ညွှန်ကြားချက် စာရင်း ရယူနေသည်...',
+          'stuff_quality_inspection_please_select_instruction':
+              'ညွှန်ကြားချက် ရွေးပါ။',
+          'stuff_quality_inspection_total_label': 'စုစုပေါင်း-',
+          'stuff_quality_inspection_instruction_qty_insufficient':
+              'ညွှန်ကြားချက် အရေအတွက် မလုံလောက်ပါ။',
+          'stuff_quality_inspection_yes': 'ဟုတ်ကဲ့',
+          'stuff_quality_inspection_no': 'မဟုတ်ဘူး',
           'wait_picking_material_order_supplement_order_outsource': 'အပိုအမှာစာများကို ပြင်ပမှ ထုတ်ယူခြင်း။',
           'env_mes_production': 'MES ထုတ်လုပ်ရေး',
           'env_sap_production': 'SAP ထုတ်လုပ်ရေး',

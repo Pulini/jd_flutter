@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jd_flutter/bean/http/response/base_data.dart';
 import 'package:jd_flutter/bean/http/response/sap_surplus_material_info.dart';
+import 'package:jd_flutter/utils/utils.dart';
 import 'package:jd_flutter/utils/web_api.dart';
 
 
@@ -36,7 +37,7 @@ class SapSurplusMaterialStockInState {
       body: {
         'DATEF': startDate,
         'DATET': endDate,
-        'I_WERKS':  '2000',
+        'I_WERKS':  userInfo?.sapFactory,
       },
     ).then((response) {
       if (response.resultCode == resultSuccess) {
@@ -97,7 +98,7 @@ class SapSurplusMaterialStockInState {
         'I_MENGE2': materialList.length == 2 ? materialList[1].editQty : '',
         'I_MENGE3': materialList.length == 3 ? materialList[2].editQty : '',
         'I_BUDAT': '',
-        'I_WERKS':  '2000',
+        'I_WERKS':  userInfo?.sapFactory,
         'I_LGORT': '',
         'I_STOKZ': '',
       },

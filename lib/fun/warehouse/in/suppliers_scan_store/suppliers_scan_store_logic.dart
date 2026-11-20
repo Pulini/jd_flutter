@@ -33,16 +33,21 @@ class SuppliersScanStoreLogic extends GetxController {
         state.checkPallet(
           pallet: code,
           success: (data) {
-            if (data.item2![0].palletExistence == 'X') {
-              switch (data.item2![0].palletState) {
+            if (data.item2!.first.palletExistence == 'X') {
+              switch (data.item2!.first.palletState) {
                 case '':
-                  state.pallet = data.item2![0];
+                  state.pallet = data.item2!.first;
                   state.palletNumber.value = code;
                   break;
                 case 'X':
-                  showSnackBar(
-                      message: 'suppliers_scan_use_empty_pallets'.tr,
-                      isWarning: true);
+                  askDialog(
+                      content:
+                      'production_scan_warehouse_pallet_has_goods'.tr,
+                      confirm: () {
+                        state.pallet = data.item2!.first;
+                        state.palletNumber.value = code;
+                      }
+                  );
                   break;
                 case 'Y':
                   showSnackBar(

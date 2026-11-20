@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:jd_flutter/bean/http/response/sap_wms_reprint_label_info.dart';
+import 'package:jd_flutter/utils/utils.dart';
 import 'package:jd_flutter/utils/web_api.dart';
 
 class SapWmsReprintLabelsState {
@@ -18,7 +19,7 @@ class SapWmsReprintLabelsState {
       loading: 'sap_wms_reprint_label_getting_label_info'.tr,
       method: webApiSapGetLabels,
       body: {
-        'WERKS':  '2000',
+        'WERKS':  userInfo?.sapFactory,
         'LGORT': '',
         'ITEM': [
           {

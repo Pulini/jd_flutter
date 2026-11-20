@@ -65,8 +65,7 @@ class SapWmsSplitLabelLogic extends GetxController {
   }
 
   void reprintLabel({required String factory, required String warehouse}) {
-    if (factory !=  ('2000' )&&
-        warehouse != '1200' &&
+    if (warehouse != '1200' &&
         warehouse != '1101' &&
         warehouse != '1102' &&
         warehouse != '1105') {

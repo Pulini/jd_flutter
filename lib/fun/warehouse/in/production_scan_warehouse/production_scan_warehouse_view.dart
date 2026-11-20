@@ -4,10 +4,14 @@ import 'package:get/get.dart';
 import 'package:jd_flutter/bean/http/response/bar_code.dart';
 import 'package:jd_flutter/fun/warehouse/in/production_scan_warehouse/production_scan_warehouse_logic.dart';
 import 'package:jd_flutter/fun/warehouse/in/production_scan_warehouse/production_scan_warehouse_state.dart';
+import 'package:jd_flutter/route.dart';
+import 'package:jd_flutter/utils/utils.dart';
 import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
+import 'package:jd_flutter/widget/picker/picker_controller.dart';
+import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 import 'package:jd_flutter/widget/switch_button_widget.dart';
 
@@ -28,6 +32,13 @@ class _ProductionScanWarehousePageState
 
   var refreshController = EasyRefreshController(controlFinishRefresh: true);
   var tecCode = TextEditingController();
+  //仓库选择器
+  var billStockListController = OptionsPickerController(
+    PickerType.mesBillStockList,
+    initId: (userInfo?.defaultStockID??0).toString(),
+    saveKey:
+    '${RouteConfig.productionScanWarehouse.name}${PickerType.mesBillStockList}',
+  );
 
   void showCustomPickerDialog(BuildContext context) {
     showDialog(
@@ -69,6 +80,7 @@ class _ProductionScanWarehousePageState
                       Obx(() => Text(state.peopleName.value))
                     ],
                   ),
+                  OptionsPicker(pickerController: billStockListController),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
@@ -80,7 +92,7 @@ class _ProductionScanWarehousePageState
                                 message: 'production_scan_operator_number'.tr);
                           } else {
                             Navigator.of(context).pop();
-                            logic.goReport();
+                            logic.goReport(billStockListController.selectedId.value);
                           }
                         },
                         child: Text('dialog_default_confirm'.tr),

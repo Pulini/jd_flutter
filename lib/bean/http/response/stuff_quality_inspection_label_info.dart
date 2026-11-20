@@ -17,6 +17,7 @@ class StuffQualityInspectionLabelInfo {
   double? netWeight; //净重  NTGEW
   double? unqualified=0.0; //不合格
   double? short=0.0; //短码
+  List<LabelInstructionInfo>? instructions; //指令集
 
 
   StuffQualityInspectionLabelInfo({
@@ -34,6 +35,7 @@ class StuffQualityInspectionLabelInfo {
     this.unqualified,
     this.short,
     this.size,
+    this.instructions ,
 
   });
 
@@ -50,24 +52,18 @@ class StuffQualityInspectionLabelInfo {
     grossWeight = JsonParse.toDouble(json['BRGEW']);
     netWeight = JsonParse.toDouble(json['NTGEW']);
     size = JsonParse.str(json['SIZE1']);
-
+    instructions =[for(var item in json['VBELNLIST']) LabelInstructionInfo.fromJson(item)];
   }
-
-  Map<String, dynamic> toJson() {
-    var map = <String, dynamic>{};
-    map['BQID'] = barCode;
-    map['BQITEM'] = number;
-    map['ZDELINO'] = deliveryNum;
-    map['ZPIECE_NO'] = label;
-    map['MATNR'] = materialCode;
-    map['ZMAKTX'] = materialName;
-    map['ZXNUM'] = boxQty;
-    map['MEINS'] = unit;
-    map['LADEVOL'] = volume;
-    map['BRGEW'] = grossWeight;
-    map['NTGEW'] = netWeight;
-    map['SIZE1'] = size;
-
-    return map;
+}
+class LabelInstructionInfo{
+  String? instruction;
+  double? qty;
+  LabelInstructionInfo({
+    this.instruction,
+    this.qty,
+  });
+  LabelInstructionInfo.fromJson(dynamic json) {
+    instruction = JsonParse.str(json['VBELN']);
+    qty = JsonParse.toDouble(json['ZTEMPREQTY']);
   }
 }

@@ -343,9 +343,12 @@ class DeliveryOrderLogic extends GetxController {
                 state.palletNumber.value = code;
                 break;
               case 'X':
-                showSnackBar(
-                  message: 'sap_injection_molding_stock_in_use_empty_pallet'.tr,
-                  isWarning: true,
+                askDialog(
+                    content:
+                    'production_scan_warehouse_pallet_has_goods'.tr,
+                    confirm: () {
+                      state.palletNumber.value = code;
+                    }
                 );
                 break;
               case 'Y':

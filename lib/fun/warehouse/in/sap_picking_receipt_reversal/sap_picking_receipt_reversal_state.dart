@@ -31,7 +31,7 @@ class SapPickingReceiptReversalState {
         'DISPATCH_NO': order,
         'DATEF': startDate,
         'DATET': endDate,
-        'WERKS':  '2000',
+        'WERKS':  userInfo?.sapFactory,
         'LGORT': warehouse,
         'MATNR': materialCode,
       },

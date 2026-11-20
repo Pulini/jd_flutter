@@ -35,7 +35,7 @@ class SapInjectionMoldingStockInState {
       loading: 'sap_injection_molding_stock_in_getting_pallet_info'.tr,
       method: webApiSapGetPalletList,
       body: {
-        'WERKS': '2000',
+        'WERKS': userInfo?.sapFactory,
         'LGORT': userInfo?.defaultStockNumber,
         'ZTRAY_CFM': 'X',
         'ITEM': [

@@ -29,7 +29,7 @@ class MaterialDetailInfo {
 
 class SurplusMaterialHistoryInfo {
   String? dispatchNo; //派工单号 DISPATCH_NO
-  String? factory =  '2000'; //工厂  WERKS
+  String? factory =  userInfo?.sapFactory; //工厂  WERKS
   String? warehouseNumber; //仓库  LGORT
   String? writeOff; //冲销标识 STOKZ
   String? submitDate; //提交日期 ERDAT

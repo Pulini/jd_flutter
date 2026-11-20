@@ -66,7 +66,7 @@ class SuppliersScanStoreState {
       loading: 'suppliers_scan_obtaining_tray_information'.tr,
       method: webApiSapGetPalletList,
       body: {
-        'WERKS': '2000',
+        'WERKS': userInfo?.sapFactory,
         'LGORT': userInfo?.defaultStockNumber,
         'ZTRAY_CFM': 'X',
         'ITEM': [

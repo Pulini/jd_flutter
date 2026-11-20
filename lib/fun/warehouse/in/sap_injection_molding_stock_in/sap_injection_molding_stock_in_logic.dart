@@ -40,17 +40,20 @@ class SapInjectionMoldingStockInLogic extends GetxController {
         state.checkPallet(
           pallets: [code],
           success: (data) {
-            if (data.item2![0].palletExistence == 'X') {
-              switch (data.item2![0].palletState) {
+            if (data.item2!.first.palletExistence == 'X') {
+              switch (data.item2!.first.palletState) {
                 case '':
-                  state.pallet = data.item2![0];
+                  state.pallet = data.item2!.first;
                   state.palletNumber.value = code;
                   break;
                 case 'X':
-                  showSnackBar(
-                    message:
-                        'sap_injection_molding_stock_in_use_empty_pallet'.tr,
-                    isWarning: true,
+                  askDialog(
+                      content:
+                      'production_scan_warehouse_pallet_has_goods'.tr,
+                      confirm: () {
+                        state.pallet = data.item2!.first;
+                        state.palletNumber.value = code;
+                      }
                   );
                   break;
                 case 'Y':

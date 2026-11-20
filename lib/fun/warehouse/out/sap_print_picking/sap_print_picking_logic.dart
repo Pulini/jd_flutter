@@ -1,7 +1,6 @@
 import 'dart:typed_data';
 
 import 'package:collection/collection.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:jd_flutter/bean/http/response/sap_picking_info.dart';
 import 'package:jd_flutter/utils/extension_util.dart';
@@ -413,8 +412,8 @@ class SapPrintPickingLogic extends GetxController {
     state.checkPallet(
       pallets: [pallet],
       success: (info) {
-        if (info.item2![0].palletExistence == 'X') {
-          switch (info.item2![0].palletState) {
+        if (info.item2!.first.palletExistence == 'X') {
+          switch (info.item2!.first.palletState) {
             case '' || 'X':
               state.transfer(
                 targetPallet: info.item2![0],

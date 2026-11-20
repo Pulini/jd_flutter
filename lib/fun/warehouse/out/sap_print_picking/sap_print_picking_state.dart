@@ -252,7 +252,7 @@ class SapPrintPickingState {
       loading: 'sap_print_picking_getting_pallet_info'.tr,
       method: webApiSapGetPalletList,
       body: {
-        'WERKS':  '2000',
+        'WERKS':  userInfo?.sapFactory,
         'LGORT': warehouse,
         'ZTRAY_CFM': '',
         'ITEM': [
@@ -288,7 +288,7 @@ class SapPrintPickingState {
       method: webApiSapPuttingOnShelves,
       body: {
         'ZCZLX_WMS': 'WM03',
-        'WERKS':  '2000',
+        'WERKS':  userInfo?.sapFactory,
         'LGORT': warehouse,
         'ITEM': [
           for (var pallet in transferList)

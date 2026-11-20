@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jd_flutter/bean/http/response/show_color_batch.dart';
+import 'package:jd_flutter/bean/http/response/stuff_quality_inspection_info.dart';
 import 'package:jd_flutter/bean/http/response/visit_photo_bean.dart';
+import 'package:jd_flutter/fun/warehouse/in/stuff_quality_inspection/stuff_quality_inspection_dialog.dart';
 import 'package:jd_flutter/fun/warehouse/in/stuff_quality_inspection/stuff_quality_inspection_logic.dart';
 import 'package:jd_flutter/fun/warehouse/in/stuff_quality_inspection/stuff_quality_inspection_state.dart';
 import 'package:jd_flutter/utils/extension_util.dart';
@@ -348,6 +350,7 @@ class _StuffQualityInspectionPageState
         if (d < 0) {
           logic.availabilityController.text = '0';
         }
+        logic.countDefectRepair(d);
       },
       max: 100,
     );
@@ -373,19 +376,34 @@ class _StuffQualityInspectionPageState
                 _leavePhotoItem(state.picture.toList()[index], index),
           ),
         ));
+
+    submitInspection({List<InstructionInfo>? list}) {
+      logic.submitInspection(
+        spinnerController1.select.value,
+        spinnerController2.select.value,
+        spinnerController3.select.value,
+        instructionList: list,
+        success: (mes) => successDialog(
+          content: mes,
+          back: () => Get.back(result: true),
+        ),
+      );
+    }
+
     var submit = CombinationButton(
       text: 'quality_inspection_submit'.tr,
       click: () => askDialog(
         content: 'quality_inspection_sure_submit'.tr,
-        confirm: () => logic.submitInspection(
-          spinnerController1.select.value,
-          spinnerController2.select.value,
-          spinnerController3.select.value,
-          success: (mes) => successDialog(
-            content: mes,
-            back: () => Get.back(result: true),
-          ),
-        ),
+        confirm: () => logic.hasDefect()
+            ? selectInstruction(
+                unqualifiedQty:
+                    logic.unqualifiedQualifiedController.text.toDoubleTry(),
+                shortQty: logic.shortQualifiedController.text.toDoubleTry(),
+                params: state.ordersMap,
+                next: (list) => submitInspection(list: list),
+                cancel: () => submitInspection(),
+              )
+            : submitInspection(),
       ),
       combination: Combination.intact,
     );

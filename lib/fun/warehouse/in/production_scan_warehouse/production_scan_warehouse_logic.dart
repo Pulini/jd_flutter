@@ -22,16 +22,21 @@ class ProductionScanWarehouseLogic extends GetxController {
         checkPallet(
           pallets: [code],
           success: (data) {
-            if (data.item2![0].palletExistence == 'X') {
-              switch (data.item2![0].palletState) {
+            if (data.item2!.first.palletExistence == 'X') {
+              switch (data.item2!.first.palletState) {
                 case '':
-                  state.pallet = data.item2![0];
+                  state.pallet = data.item2!.first;
                   state.palletNumber.value = code;
                   break;
                 case 'X':
-                  showSnackBar(
-                      message: 'production_scan_use_empty_pallets'.tr,
-                      isWarning: true);
+                  askDialog(
+                    content:
+                        'production_scan_warehouse_pallet_has_goods'.tr,
+                    confirm: () {
+                      state.pallet = data.item2!.first;
+                      state.palletNumber.value = code;
+                    }
+                  );
                   break;
                 case 'Y':
                   showSnackBar(
@@ -101,7 +106,7 @@ class ProductionScanWarehouseLogic extends GetxController {
       loading: 'production_scan_obtaining_tray_information'.tr,
       method: webApiSapGetPalletList,
       body: {
-        'WERKS':  '2000',
+        'WERKS': userInfo?.sapFactory,
         'LGORT': userInfo?.defaultStockNumber,
         'ZTRAY_CFM': 'X',
         'ITEM': [
@@ -166,7 +171,7 @@ class ProductionScanWarehouseLogic extends GetxController {
   }
 
   //获取汇总表
-  void goReport() {
+  void goReport(String stockID) {
     if (state.barCodeList.isNotEmpty) {
       httpPost(
         method: webApiNewGetSubmitBarCodeReport,
@@ -182,9 +187,9 @@ class ProductionScanWarehouseLogic extends GetxController {
           'BillTypeID': BarCodeReportType.productionScanInStock.value,
           'Red': state.red.value ? 1 : -1,
           'ProcessFlowID': 0,
-          'ProcessNodeName':'',
+          'ProcessNodeName': '',
           'OrganizeID': userInfo?.organizeID,
-          'DefaultStockID': userInfo?.defaultStockID,
+          'DefaultStockID': stockID,
           'UserID': userInfo?.userID,
           'EmpID': userInfo?.empID,
         },
@@ -277,22 +282,25 @@ class ProductionScanWarehouseLogic extends GetxController {
 
   //生产扫码入库的提交
   void submitCode() {
-    httpPost(method: webApiUploadProductionScanning, loading: 'production_scan_warehouse_submitting'.tr, body: {
-      'BarCodeList': [
-        for (var i = 0; i < state.barCodeList.length; ++i)
-          if (!state.barCodeList[i].isUsed == true)
-            {
-              'BarCode': state.barCodeList[i].code,
-              'PalletNo': state.barCodeList[i].palletNo,
-            }
-      ],
-      'Red': state.red.value ? -1 : 1,
-      'EmpCode': state.peopleNumber.text.toString(),
-      'DefaultStockID': userInfo?.defaultStockID,
-      'TranTypeID': '106',
-      'OrganizeID': userInfo?.organizeID,
-      'UserID': userInfo?.userID,
-    }).then((response) {
+    httpPost(
+        method: webApiUploadProductionScanning,
+        loading: 'production_scan_warehouse_submitting'.tr,
+        body: {
+          'BarCodeList': [
+            for (var i = 0; i < state.barCodeList.length; ++i)
+              if (!state.barCodeList[i].isUsed == true)
+                {
+                  'BarCode': state.barCodeList[i].code,
+                  'PalletNo': state.barCodeList[i].palletNo,
+                }
+          ],
+          'Red': state.red.value ? -1 : 1,
+          'EmpCode': state.peopleNumber.text.toString(),
+          'DefaultStockID': userInfo?.defaultStockID,
+          'TranTypeID': '106',
+          'OrganizeID': userInfo?.organizeID,
+          'UserID': userInfo?.userID,
+        }).then((response) {
       if (response.resultCode == resultSuccess) {
         clearBarCodeList();
         successDialog(

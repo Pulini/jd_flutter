@@ -28,7 +28,7 @@ class SapRelocationPickingState {
             'BQID': label,
             'ZZVBELN': '',
             'MATNR': '',
-            'WERKS':  '2000',
+            'WERKS':  userInfo?.sapFactory,
           }
         ],
       },
@@ -60,7 +60,7 @@ class SapRelocationPickingState {
       loading: 'sap_relocation_pick_submitting_picking'.tr,
       method: webApiSapRelocationPicking,
       body: {
-        'WERKS':  '2000',
+        'WERKS': userInfo?.sapFactory,
         'LGORT': warehouse,
         'ZBILLER': userInfo?.number,
         'ZNAME_CN': userInfo?.name,

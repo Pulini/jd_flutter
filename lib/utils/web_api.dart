@@ -1735,6 +1735,9 @@ const webApiUPSERTTailCartonRecordsTotal = 'api/OutBoxScanNew/UPSERTTailCartonRe
 // 获取事业部
 const webApiForDivision = 'sap/zapp/ZMM_GET_YZ';
 
+//根据暂收单号或品检单号获取指令数量
+const webApiSapGetInstruction = 'sap/zapp/ZMM_GET_VBELNQTY';
+
 // 获取派工单（国外）
 const webApiGetProcessWorkCardInfo = 'api/ProcessWorkCard/GetProcessWorkCardInfo';
 

@@ -24,7 +24,7 @@ class SapSalesShipmentState {
         {
           'ZVBELN_ORI': instructionNo,
           'EDATU': deliveryDate,
-          'WERKS':  '2000',
+          'WERKS':  userInfo?.sapFactory,
         }
       ],
     ).then((response) {
@@ -88,7 +88,7 @@ class SapSalesShipmentState {
             'BQID': '',
             'ZZVBELN': instructionNo,
             'MATNR': '',
-            'WERKS':  '2000',
+            'WERKS':  userInfo?.sapFactory,
           }
         ],
       },
