@@ -11,6 +11,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 
 
 
+/// SAP 打印领料-已扫条码列表页
+///
+/// 使用说明：作为独立路由打开；展示本次已扫描的标签/条码清单。
 class SapPrintPickingBarCodeListPage extends StatefulWidget {
   const SapPrintPickingBarCodeListPage({super.key});
 

@@ -8,6 +8,10 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 
+/// 维修单-创建自定义标签页：手工填写标签内容
+///
+/// 使用说明：作为独立路由打开；[labelType] 决定标签版式（如 75×45 固定版式），
+/// 创建结果通过 `CreateCustomLabelsData` 交给预览打印。
 class MaintainLabelCreateCustomPage extends StatefulWidget {
   const MaintainLabelCreateCustomPage({super.key, required this.labelType});
 
@@ -130,6 +134,9 @@ class _MaintainLabelCreateCustomPageState
   }
 }
 
+/// 自定义标签内容项
+///
+/// 使用说明：[data] 为标签字段数据，编辑结果回写到该对象。
 class _MaintainLabelCreateCustomItem extends StatelessWidget {
   final CreateCustomLabelsData data;
 

@@ -7,10 +7,26 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/field.dart';
 
+/// 机台登录面板（机台号 + 密码，由登录页内嵌使用）
+///
+/// 使用说明：表单非空校验通过后通过 [login] 把机台号与密码抛给外层发起登录；
+/// [longClick] 为长按回调；本控件不做网络请求。
+///
+/// 示例：
+/// ```dart
+/// MachineLoginWidget(
+///   login: (machine, pwd) => logic.loginByMachine(machine, pwd),
+///   longClick: () => showLoginPick(),
+/// )
+/// ```
 class MachineLoginWidget extends StatefulWidget {
+  /// 登录回调，参数为机台号与密码
   final Function(String machine, String password) login;
+
+  /// 长按回调
   final Function() longClick;
 
+  /// 创建机台登录面板
   const MachineLoginWidget({
     super.key,
     required this.login,
@@ -21,6 +37,7 @@ class MachineLoginWidget extends StatefulWidget {
   State<MachineLoginWidget> createState() => _MachineLoginWidgetState();
 }
 
+/// 机台登录页状态：机台号 + 密码表单校验与登录触发
 class _MachineLoginWidgetState extends State<MachineLoginWidget> {
   final machineController = TextEditingController(text:  spGet(spSaveLoginMachine) ?? '');
   final passwordController = TextEditingController();

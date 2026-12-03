@@ -9,6 +9,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'machine_dispatch_dialog.dart';
 import 'machine_dispatch_logic.dart';
 
+/// 机台派工-报表页：汇总机台派工数据
+///
+/// 使用说明：作为独立路由打开；数据按日期区间查询。
 class MachineDispatchReportPage extends StatefulWidget {
   const MachineDispatchReportPage({super.key});
 

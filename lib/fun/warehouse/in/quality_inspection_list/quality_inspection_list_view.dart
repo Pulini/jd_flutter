@@ -18,6 +18,9 @@ import 'package:jd_flutter/widget/picker/picker_controller.dart';
 import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'package:jd_flutter/widget/spinner_widget.dart';
 
+/// 品质检验列表页：展示待检验明细并录入检验/抽样/不合格等数量
+///
+/// 使用说明：作为独立路由打开；数量项较多，提交前会做数量校验。
 class QualityInspectionListPage extends StatefulWidget {
   const QualityInspectionListPage({super.key});
 
@@ -355,6 +358,9 @@ class _QualityInspectionListPageState extends State<QualityInspectionListPage> {
   }
 }
 
+/// 品质检验列表项
+///
+/// 使用说明：[index] 为行下标，[state]/[logic] 用于数量录入与提交。
 class _QiListItem extends StatelessWidget {
   final int index;
   final QualityInspectionListState state;
@@ -488,6 +494,7 @@ class _QiListItem extends StatelessWidget {
   }
 }
 
+/// 品质检验列表的明细子项（单条物料检验信息）
 class _QiListSubItem extends StatelessWidget {
   final StuffQualityInspectionInfo data;
   const _QiListSubItem({required this.data});

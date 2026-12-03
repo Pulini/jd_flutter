@@ -11,6 +11,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/wave_progress/wave_progress.dart';
 
+/// 零件工序扫描-快速派工页：沿用上次派工参数一键派工
+///
+/// 使用说明：作为独立路由打开，复用 `PartProcessScanLogic`；减少重复录入。
 class PartProcessScanQuickDispatchPage extends StatefulWidget {
   const PartProcessScanQuickDispatchPage({super.key});
 

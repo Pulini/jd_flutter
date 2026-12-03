@@ -9,6 +9,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// 工序报工入库数量修改页：修改实际入库数量
+///
+/// 使用说明：作为独立路由打开；表格列为条码/规格/原数量/实际数量，提交后回写报工单。
 class ProcessReportModifyPage extends StatefulWidget {
   const ProcessReportModifyPage({super.key});
 
@@ -154,6 +157,9 @@ class _ProcessReportModifyPageState extends State<ProcessReportModifyPage> {
   }
 }
 
+/// 表格表头文字
+///
+/// 使用说明：[title] 为表头文案。
 class _ProcessReportTitleText extends StatelessWidget {
   final String title;
 

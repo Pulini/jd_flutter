@@ -12,6 +12,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'sap_wms_reprint_labels_logic.dart';
 import 'sap_wms_reprint_labels_state.dart';
 
+/// SAP WMS 标签重打页：查询 WMS 标签并重打
+///
+/// 使用说明：作为独立路由打开；点击标签项进入预览/打印。
 class SapWmsReprintLabelsPage extends StatefulWidget {
   const SapWmsReprintLabelsPage({super.key});
 
@@ -115,6 +118,9 @@ class _SapWmsReprintLabelsPageState extends State<SapWmsReprintLabelsPage> {
   }
 }
 
+/// WMS 标签重打列表项
+///
+/// 使用说明：[label] 为标签数据，[onTap] 为点击回调。
 class _ReprintLabelItem extends StatelessWidget {
   final ReprintLabelInfo label;
   final VoidCallback onTap;

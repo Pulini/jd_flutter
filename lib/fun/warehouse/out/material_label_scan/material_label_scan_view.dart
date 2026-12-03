@@ -11,6 +11,9 @@ import 'package:rotated_corner_decoration/rotated_corner_decoration.dart';
 
 import 'material_label_scan_logic.dart';
 
+/// 物料标签扫描页：扫描物料标签并累加数量
+///
+/// 使用说明：作为独立路由打开；可进入明细页查看已扫物料。
 class MaterialLabelScanPage extends StatefulWidget {
   const MaterialLabelScanPage({super.key});
 
@@ -18,6 +21,7 @@ class MaterialLabelScanPage extends StatefulWidget {
   State<MaterialLabelScanPage> createState() => _MaterialLabelScanPageState();
 }
 
+/// 物料标签扫描页状态：维护扫描列表与明细跳转
 class _MaterialLabelScanPageState extends State<MaterialLabelScanPage> {
   final logic = Get.put(MaterialLabelScanLogic());
   final state = Get.find<MaterialLabelScanLogic>().state;

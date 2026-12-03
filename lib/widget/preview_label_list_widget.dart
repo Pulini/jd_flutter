@@ -13,11 +13,30 @@ import 'package:jd_flutter/widget/widgets_to_image_widget.dart';
 import 'custom_widget.dart';
 import 'dialogs.dart';
 
+/// 多张标签批量预览页（逐张截图后批量本机打印或网络打印）
+///
+/// 使用说明：
+/// - 作为独立路由打开：`Get.to(() => PreviewLabelList(labelWidgets: [...]))`；
+/// - 进入后逐个对 [labelWidgets] 截图，截图期间标题栏显示 `已截图数/总数` 与加载圈；
+/// - 全部截图完成后出现「网络打印」「本机打印」按钮，本机打印结果会弹框提示成功/失败张数；
+/// - 打印速度、浓度会写入本地缓存，与 `PreviewLabel` 共用同一份配置；
+/// - 页面为单例保护：重复 push 会自动返回并提示“标签预览页面已经打开”。
+///
+/// 示例：
+/// ```dart
+/// Get.to(() => PreviewLabelList(
+///   labelWidgets: orders.map((o) => buildLabel(o)).toList(),
+/// ));
+/// ```
 class PreviewLabelList extends StatefulWidget {
+  /// 创建多张标签预览页
   const PreviewLabelList(
       {super.key, required this.labelWidgets, this.isDynamic = false});
 
+  /// 需要预览/打印的标签控件列表，每一项为一张标签
   final List<Widget> labelWidgets;
+
+  /// 是否为动态标签模板（影响下发打印时的指令生成方式），默认 false
   final bool isDynamic;
 
   @override
@@ -34,6 +53,7 @@ class _PreviewLabelListState extends State<PreviewLabelList> {
 
   static bool _isAlreadyOpen = false;
 
+  /// 逐张生成标签指令后调用本机（蓝牙）打印机批量打印，完成后弹框汇总结果
   Future<void> printLabel() async {
     if (imageList.isEmpty) return;
     loadingShow('widget_generating_label'.tr);
@@ -58,6 +78,7 @@ class _PreviewLabelListState extends State<PreviewLabelList> {
     );
   }
 
+  /// 逐张生成标签指令并合并后弹出网络打印机选择框进行网络打印
   Future<void> printLabelOnline() async {
     var list = <Uint8List>[];
     loadingShow('widget_generating_label'.tr);

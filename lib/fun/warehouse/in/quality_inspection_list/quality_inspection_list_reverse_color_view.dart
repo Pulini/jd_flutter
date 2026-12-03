@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'quality_inspection_list_logic.dart';
 import 'quality_inspection_list_state.dart';
 
+/// 品质检验-反色（颜色方案切换）页
+///
+/// 使用说明：作为独立路由打开；切换结果由 `QualityInspectionListLogic` 保存。
 class QualityInspectionReverseColorPage extends StatefulWidget {
   const QualityInspectionReverseColorPage({super.key});
 

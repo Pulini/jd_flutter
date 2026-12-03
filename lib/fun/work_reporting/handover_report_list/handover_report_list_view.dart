@@ -12,6 +12,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'package:jd_flutter/widget/spinner_widget.dart';
 import 'package:rotated_corner_decoration/rotated_corner_decoration.dart';
 
+/// 交接记录列表页：查询并查看部件交接记录
+///
+/// 使用说明：作为独立路由打开（内部 `Get.put(HandoverReportListLogic())`）。
 class HandoverReportListPage extends StatefulWidget {
   const HandoverReportListPage({super.key});
 

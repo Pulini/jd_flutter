@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/view_photo.dart';
 import 'confirm_packing_method_logic.dart';
 import 'confirm_packing_method_state.dart';
 
+/// 零件派工-确认包装方式页：为零件选择包装方式
+///
+/// 使用说明：作为独立路由打开；确认后回写派工单。
 class ConfirmPackingMethodPage extends StatefulWidget {
   const ConfirmPackingMethodPage({super.key});
 
@@ -151,6 +154,7 @@ class _ConfirmPackingMethodPageState extends State<ConfirmPackingMethodPage> {
   }
 }
 
+/// 零件栅格项（选择包装方式）
 class _ConfirmPackingMethodPartGridItem extends StatelessWidget {
   final PartDispatchMaterialList data;
 

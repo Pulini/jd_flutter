@@ -14,6 +14,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'sap_stock_transfer_logic.dart';
 import 'sap_stock_transfer_state.dart';
 
+/// SAP 库存移库页：扫描标签并转移到目标仓库/库位
+///
+/// 使用说明：作为独立路由打开；点击标签项可查看详情。
 class SapStockTransferPage extends StatefulWidget {
   const SapStockTransferPage({super.key});
 
@@ -78,8 +81,8 @@ class _SapStockTransferPageState extends State<SapStockTransferPage> {
                 itemBuilder: (c, i) => _StockTransferLabelItem(
                   label: state.labelList[i],
                   onTap: () => setState(
-                    () => state.labelList[i].select =
-                        !state.labelList[i].select,
+                    () => state.labelList[i].select.value =
+                        !state.labelList[i].select.value,
                   ),
                 ),
               ),
@@ -106,6 +109,9 @@ class _SapStockTransferPageState extends State<SapStockTransferPage> {
   }
 }
 
+/// 移库标签项
+///
+/// 使用说明：[onTap] 为点击回调（通常打开标签详情）。
 class _StockTransferLabelItem extends StatelessWidget {
   final PalletDetailItem1Info label;
   final VoidCallback onTap;
@@ -120,9 +126,9 @@ class _StockTransferLabelItem extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: label.select ? Colors.blue.shade100 : Colors.white,
+          color: label.select.value ? Colors.blue.shade100 : Colors.white,
           borderRadius: BorderRadius.circular(10),
-          border: label.select
+          border: label.select.value
               ? Border.all(color: Colors.green, width: 2)
               : Border.all(color: Colors.white, width: 2),
         ),

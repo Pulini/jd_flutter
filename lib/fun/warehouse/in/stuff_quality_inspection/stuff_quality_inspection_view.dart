@@ -17,6 +17,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/spinner_widget.dart';
 
+/// 来料品质检验页：录入检验结果（合格/不合格/短装等）并提交
+///
+/// 使用说明：作为独立路由打开；提交后可跳转不合格标签页。
 class StuffQualityInspectionPage extends StatefulWidget {
   const StuffQualityInspectionPage({super.key});
 
@@ -350,7 +353,7 @@ class _StuffQualityInspectionPageState
         if (d < 0) {
           logic.availabilityController.text = '0';
         }
-        logic.countDefectRepair(d);
+        // logic.countDefectRepair(d);
       },
       max: 100,
     );

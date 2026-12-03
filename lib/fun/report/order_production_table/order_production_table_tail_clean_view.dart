@@ -9,6 +9,9 @@ import 'order_production_table_logic.dart';
 import 'order_production_table_state.dart';
 import 'order_production_table_tail_clean_detail_view.dart';
 
+/// 订单生产排程-尾数清理页：选择需要清理的尾数
+///
+/// 使用说明：作为独立路由打开；进入明细页执行具体清理。
 class OrderProductionTableTailCleanPage extends StatefulWidget {
   const OrderProductionTableTailCleanPage({super.key});
 

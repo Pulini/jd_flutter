@@ -7,6 +7,9 @@ import 'package:jd_flutter/utils/extension_util.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 末道工序-报工记录列表页：查看已提交的末道工序报工
+///
+/// 使用说明：作为独立路由打开，复用 `WorkshopPlanningLogic`。
 class LastProcessReportListPage extends StatefulWidget {
   const LastProcessReportListPage({super.key});
 
@@ -37,6 +40,9 @@ class _LastProcessReportListPageState extends State<LastProcessReportListPage> {
   }
 }
 
+/// 末道工序报工记录项
+///
+/// 使用说明：[data] 为分组报工数据；[onTap] 为点击查看回调；[onDelete] 为删除回调。
 class _LastProcessReportItem extends StatelessWidget {
   final LastProcessGroupPayInfo data;
   final VoidCallback onTap;

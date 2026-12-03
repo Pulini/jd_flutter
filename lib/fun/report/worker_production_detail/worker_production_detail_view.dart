@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 
 import 'worker_production_detail_logic.dart';
 
+/// 员工产量明细页：查看某员工各单据/工序的产量明细
+///
+/// 使用说明：作为独立路由打开，复用 `WorkerProductionDetailLogic`。
 class WorkerProductionDetailPage extends StatefulWidget {
   const WorkerProductionDetailPage({super.key});
 

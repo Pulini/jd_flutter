@@ -16,7 +16,10 @@ import 'package:jd_flutter/utils/utils.dart';
 import 'package:jd_flutter/utils/web_api.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
-//app 背景渐变色
+/// App 全局页面背景装饰（左上到右下的渐变色）
+///
+/// 使用说明：测试环境（[isTestUrl] 为 true）返回蓝绿渐变以便与正式环境区分，
+/// 正式环境为米绿→浅蓝渐变；直接用于 `Container(decoration: backgroundColor())`。
 BoxDecoration backgroundColor() => BoxDecoration(
       gradient: LinearGradient(
         colors: isTestUrl()
@@ -33,7 +36,23 @@ BoxDecoration backgroundColor() => BoxDecoration(
       ),
     );
 
-//带缓存的网络图片（自动限制内存中的解码尺寸，降低内存占用）
+/// 带磁盘/内存缓存的网络图片（自动限制解码尺寸以降低内存占用）
+///
+/// 使用说明：
+/// - `url` 为空或加载失败时显示 [errorWidget]，未传则回退为 App logo 占位图；
+/// - [width]/[height] 不为空时按 3 倍像素比设置 `memCacheWidth/Height`，
+///   避免小缩略图把整张大图解码进内存；
+/// - 加载中默认透明占位，可通过 [loadingWidget] 自定义骨架屏。
+///
+/// 示例：
+/// ```dart
+/// cachedNetworkImage(
+///   userInfo?.avatar,
+///   width: 40,
+///   height: 40,
+///   fit: BoxFit.cover,
+/// )
+/// ```
 Widget cachedNetworkImage(
   String? url, {
   double? width,
@@ -83,7 +102,21 @@ Widget cachedNetworkImage(
   );
 }
 
-//页面简单框架
+/// 页面基础框架：渐变背景 + 透明 AppBar + SafeArea 内容区
+///
+/// 使用说明：
+/// - [title] 为空时使用全局 `functionTitle` 作为标题，标题自动单行缩放（8~20 号）；
+/// - [actions] 追加到 AppBar 右侧；
+/// - [popTitle] 非空时会拦截返回键并弹出退出确认框（内容为 popTitle），适合“作业中”防误退页面。
+///
+/// 示例：
+/// ```dart
+/// return pageBody(
+///   title: '标签重打',
+///   actions: [IconButton(onPressed: scan, icon: const Icon(Icons.qr_code))],
+///   body: ListView(...),
+/// );
+/// ```
 Container pageBody({
   String? title,
   List<Widget>? actions,
@@ -121,7 +154,22 @@ Container pageBody({
   );
 }
 
-//页面简单框架 底部弹出Popup
+/// 页面框架 + 底部弹出查询面板（AppBar 右侧自带搜索按钮）
+///
+/// 使用说明：
+/// - 点击 AppBar 搜索图标从底部弹出 sheet，内容为 [bottomSheet] 控件列表，底部固定「查询」按钮；
+/// - 点查询会先关闭 sheet 再执行 [query] 回调（通常在其中发起列表查询并刷新 state）；
+/// - [popTitle] 行为同 [pageBody]：非空时拦截返回键并弹退出确认框。
+///
+/// 示例：
+/// ```dart
+/// return pageBodyWithBottomSheet(
+///   title: '生产任务',
+///   bottomSheet: [EditText(hint: '工单号', onChanged: (v) => no = v)],
+///   query: () => logic.query(),
+///   body: Obx(() => buildList()),
+/// );
+/// ```
 Widget pageBodyWithBottomSheet({
   String? title,
   List<Widget>? actions,
@@ -205,7 +253,23 @@ Widget pageBodyWithBottomSheet({
   );
 }
 
-//页面简单框架 右侧弹出Drawer
+/// 页面框架 + 右侧抽屉查询面板（AppBar 右侧自带搜索按钮）
+///
+/// 使用说明：
+/// - AppBar 搜索图标打开右侧 `endDrawer`，内容为 [queryWidgets]，底部固定「查询」按钮；
+/// - 点查询会先关闭抽屉再执行 [query]；
+/// - [popTitle] 非空时拦截返回键：抽屉打开则先关抽屉，否则弹退出确认框；
+/// - 内部使用 `resizeToAvoidBottomInset: false`，抽屉内输入框较多时请注意键盘遮挡。
+///
+/// 示例：
+/// ```dart
+/// return pageBodyWithDrawer(
+///   title: '库存查询',
+///   queryWidgets: [Spinner(controller: typeController)],
+///   query: () => logic.query(),
+///   body: buildList(),
+/// );
+/// ```
 Widget pageBodyWithDrawer({
   String? title,
   List<Widget>? actions,
@@ -291,7 +355,18 @@ Widget pageBodyWithDrawer({
   );
 }
 
-//照片选择器
+/// 照片选择器（底部 ActionSheet：拍照 / 从相册选择）
+///
+/// 使用说明：
+/// - 选择后自动用 `image_picker` 压缩到 75 质量、最大 700×700，再用 `image_cropper`
+///   强制裁剪成 1:1 正方形，最终通过 [callback] 返回本地 `File`；
+/// - 用户取消裁剪时不会回调；
+/// - [title] 为空时使用多语言文案「选择照片」。
+///
+/// 示例：
+/// ```dart
+/// takePhoto(callback: (file) => logic.upload(file));
+/// ```
 void takePhoto({required Function(File) callback, String? title}) {
   showCupertinoModalPopup(
     context: Get.overlayContext!,
@@ -330,7 +405,7 @@ void takePhoto({required Function(File) callback, String? title}) {
   );
 }
 
-//获取照片
+/// 实际取图实现：[isGallery] 为 true 走相册，否则走相机；裁剪为 1:1 后回调文件
 Future<void> _takePhoto(bool isGallery, Function(File) callback) async {
   //获取照片
   var xFile = await ImagePicker().pickImage(
@@ -365,7 +440,19 @@ Future<void> _takePhoto(bool isGallery, Function(File) callback) async {
   if (cFile != null) callback.call(File(cFile.path));
 }
 
-//显示SnackBar
+/// 底部浮动提示条（成功绿色 / 警告红色）
+///
+/// 使用说明：
+/// - 优先使用当前页面 `ScaffoldMessenger` 展示并先 `hideCurrentSnackBar()`，
+///   避免 GetX snackbar 全局队列在 `close(withAnimations:false)` 时抛错导致队列卡死
+///   （历史问题：扫码时没提示、退出页面后才集中弹出）；
+/// - 拿不到 Scaffold 时兜底走 `Get.snackbar`；
+/// - [isWarning] 为 true 时红色警示样式，否则绿色信息样式；[title] 为空时按类型取默认文案。
+///
+/// 示例：
+/// ```dart
+/// showSnackBar(message: '扫描成功', isWarning: false);
+/// ```
 void showSnackBar({
   bool? isWarning,
   String? title,
@@ -447,7 +534,17 @@ void showSnackBar({
 /// 扫码计数提示当前插入的 OverlayEntry（同一时刻只保留一条）
 OverlayEntry? _scanTipsOverlay;
 
-//显示扫码计数提示（大号 +1）
+/// 扫码计数提示（屏幕中上方大号「+1」闪一下，带模糊背景）
+///
+/// 使用说明：
+/// - 优先插入 `OverlayEntry` 实现（不占用 snackbar 队列），同一时刻只保留一条；
+/// - 拿不到 Overlay 时兜底走 `Get.snackbar`（透明底色 + 大号 AutoSizeText）；
+/// - [duration] 是停留时间（不含进出场动画 220ms），[tips] 可传「+1」「+5」等。
+///
+/// 示例：
+/// ```dart
+/// showScanTips(tips: '+1');
+/// ```
 void showScanTips({
   String tips = '+1',
   Color color = Colors.blueAccent,
@@ -520,6 +617,7 @@ void _removeScanTips() {
 }
 
 /// 扫码计数提示：从顶部滑入 + 淡入，停留后淡出移除
+/// 扫码计数提示的 Overlay 内容：从顶部滑入 + 淡入，停留后淡出并自行移除
 class _ScanTipsOverlay extends StatefulWidget {
   const _ScanTipsOverlay({
     required this.tips,
@@ -528,15 +626,23 @@ class _ScanTipsOverlay extends StatefulWidget {
     required this.onFinished,
   });
 
+  /// 提示文字（如 "+1"）
   final String tips;
+
+  /// 文字颜色
   final Color color;
+
+  /// 动画播放完毕后的停留时长
   final Duration duration;
+
+  /// 出场动画结束回调（用于从 Overlay 移除自身）
   final VoidCallback onFinished;
 
   @override
   State<_ScanTipsOverlay> createState() => _ScanTipsOverlayState();
 }
 
+/// 扫码提示动画状态：滑入 → 停留 → 淡出 → 通知外部移除
 class _ScanTipsOverlayState extends State<_ScanTipsOverlay>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
@@ -617,10 +723,29 @@ class _ScanTipsOverlayState extends State<_ScanTipsOverlay>
   }
 }
 
-//选择器
+/// 滚轮选择器（CupertinoPicker 样式封装）
+///
+/// 使用说明：
+/// - [items] 为每个选项的 Widget（通常是 `Text`），[controller] 控制选中项；
+/// - [itemChanged] 在滚动选中变化时回调下标；
+/// - 固定 `itemExtent: 32`、带放大镜效果（`useMagnifier`）。
+///
+/// 示例：
+/// ```dart
+/// getCupertinoPicker(
+///   items: names.map((v) => Text(v)).toList(),
+///   controller: scrollController,
+///   itemChanged: (i) => selectedIndex = i,
+/// )
+/// ```
 Widget getCupertinoPicker({
+  /// 选项列表
   required List<Widget> items,
+
+  /// 滚动控制器（用于读取/设置选中项）
   required FixedExtentScrollController controller,
+
+  /// 选中项变化回调，参数为新下标
   Function(int)? itemChanged,
 }) {
   return CupertinoPicker(
@@ -635,11 +760,33 @@ Widget getCupertinoPicker({
   );
 }
 
-//选择器
+/// 二级联动滚轮选择器（左「分组」右「子项」，切换分组时右侧滚动位置归零）
+///
+/// 使用说明：
+/// - [groupItems] 与 [subItems] 按下标一一对应，[subItems] 的长度应与 [groupItems] 一致；
+/// - 右侧子项由内部 `Obx` 监听左侧下标自动切换，外部只需读取两个控制器的 `selectedItem`；
+/// - 注意：右侧的 `onSelectedItemChanged` 为空实现，选中结果请在确认时读取 controller。
+///
+/// 示例：
+/// ```dart
+/// getLinkCupertinoPicker(
+///   groupItems: ['线体A', '线体B'],
+///   subItems: [['1号机', '2号机'], ['3号机']],
+///   groupController: groupCtrl,
+///   subController: subCtrl,
+/// )
+/// ```
 Widget getLinkCupertinoPicker({
+  /// 一级（分组）选项文字列表
   required List<String> groupItems,
+
+  /// 二级（子项）选项文字列表，与 [groupItems] 按下标对应
   required List<List<String>> subItems,
+
+  /// 一级滚轮控制器
   required FixedExtentScrollController groupController,
+
+  /// 二级滚轮控制器（切换分组时自动回到第 0 项）
   required FixedExtentScrollController subController,
 }) {
   var subIndex = 0.obs;
@@ -675,7 +822,12 @@ Widget getLinkCupertinoPicker({
       ));
 }
 
-//popup工具
+/// 底部弹出容器（Cupertino 模态，自带灰底与高度限制，适配键盘顶起）
+///
+/// 使用说明：
+/// - [height] 默认 260，内容超出需自行加滚动控件；
+/// - [context] 可传当前页上下文，不传则用 `Get.overlayContext`；
+/// - 适合放滚轮选择器、简单表单等轻量内容。
 void showPopup(Widget widget, {BuildContext? context, double? height}) {
   showCupertinoModalPopup(
     context: context ?? Get.overlayContext!,
@@ -691,7 +843,21 @@ void showPopup(Widget widget, {BuildContext? context, double? height}) {
   );
 }
 
-//底部弹出 sheet
+/// 通用底部弹出 sheet（模态，圆角、可滚动、避让键盘）
+///
+/// 使用说明：
+/// - 返回值由 `showModalBottomSheet` 透传，配合 `Navigator.pop(context, value)` 取值；
+/// - [scrollControlled] 默认 true（内容高度随内容走，可超过半屏）；
+/// - [isDismissible] 为 false 时点击遮罩不关闭；
+/// - [bodyPadding]、[borderRadius]、[bodyColor] 可自定义外观，底部自动加键盘高度 padding。
+///
+/// 示例：
+/// ```dart
+/// var result = await showSheet<String>(
+///   context: Get.context!,
+///   body: Column(mainAxisSize: MainAxisSize.min, children: [...]),
+/// );
+/// ```
 Future<T?> showSheet<T>({
   required BuildContext context,
   required Widget body,
@@ -729,7 +895,18 @@ Future<T?> showSheet<T>({
   );
 }
 
-//带占比带文本提示的文本
+/// 「标签：值」双色富文本，外层包 `Expanded`（可直接放在 Row 中自适应宽度）
+///
+/// 使用说明：标签用 [hintColor]，值用 [textColor]；超出 [maxLines] 显示省略号；
+/// [flex] 控制在 Row 中的伸缩比例。
+///
+/// 示例：
+/// ```dart
+/// Row(children: [
+///   expandedTextSpan(hint: '件号：', text: order.pieceNo ?? ''),
+///   expandedTextSpan(hint: '数量：', text: order.qty.toShowString()),
+/// ]);
+/// ```
 Widget expandedTextSpan({
   required String hint,
   Color hintColor = Colors.black,
@@ -769,7 +946,9 @@ Widget expandedTextSpan({
       ));
 }
 
-//带文本提示带文本
+/// 「标签：值」双色富文本（不包 Expanded），用法同 [expandedTextSpan]
+///
+/// 使用说明：需要固定宽度或直接放在 Column 中时用它；[isSpacing] 为 true 时两段文字间加空格。
 Text textSpan({
   required String hint,
   Color hintColor = Colors.black,
@@ -806,15 +985,37 @@ Text textSpan({
   );
 }
 
-//进度条、百分比
+/// 横向进度条 + 居中百分比文字（值显示为 `xx%`）
+///
+/// 使用说明：
+/// - 进度值按 `value / max` 计算并保留 3 位小数，居中叠加在进度条上；
+/// - [height] 控制条高（默认 20），圆角 100 呈胶囊形；
+/// - 无需百分比文字时改用 [CustomProgressIndicator]（显示 `value/max`）。
+///
+/// 示例：
+/// ```dart
+/// PercentIndicator(max: 100, value: 66)
+/// ```
 class PercentIndicator extends StatelessWidget {
+  /// 总量（分母），为 0 时百分比会异常，请保证 > 0
   final double max;
+
+  /// 当前值（分子）
   final double value;
+
+  /// 进度条高度，默认 20
   final double? height;
+
+  /// 进度条前景色，默认绿色
   final Color? color;
+
+  /// 进度条背景色，默认灰色
   final Color? backgroundColor;
+
+  /// 百分比文字颜色，默认 `Colors.black87`
   final Color? textColor;
 
+  /// 创建百分比进度条
   const PercentIndicator({
     super.key,
     required this.max,
@@ -853,15 +1054,36 @@ class PercentIndicator extends StatelessWidget {
   }
 }
 
-//进度条、带文本
+/// 横向进度条 + 居中 `value/max` 文字（如 `3/10`）
+///
+/// 使用说明：
+/// - `value` 与 `max` 同时为 0 时进度按 0 处理，不会出现除零异常；
+/// - 适合“已完成/总数”场景；需要百分比显示请用 [PercentIndicator]。
+///
+/// 示例：
+/// ```dart
+/// CustomProgressIndicator(max: 10, value: 3)
+/// ```
 class CustomProgressIndicator extends StatelessWidget {
+  /// 总量（分母）
   final double max;
+
+  /// 当前值（分子）
   final double value;
+
+  /// 进度条高度，默认 20
   final double? height;
+
+  /// 进度条前景色，默认绿色
   final Color? color;
+
+  /// 进度条背景色，默认灰色
   final Color? backgroundColor;
+
+  /// 文字颜色，默认 `Colors.black87`
   final Color? textColor;
 
+  /// 创建进度条
   const CustomProgressIndicator({
     super.key,
     required this.max,
@@ -904,20 +1126,55 @@ class CustomProgressIndicator extends StatelessWidget {
   }
 }
 
-//带框、带点击事件带文本
+/// 带边框的文本单元格（已包 `Expanded`，可直接放进 Row 做表格列）
+///
+/// 使用说明：
+/// - [text] 为空时只渲染带边框的空白占位（高度按 `maxLines * 35`），保持表格对齐；
+/// - [click] 非空时整格可点击；
+/// - 与 [FrameText] 的差别：本类外层带 `Expanded`，[FrameText] 需自行控制宽度。
+///
+/// 示例：
+/// ```dart
+/// Row(children: [
+///   ExpandedFrameText(text: '件号', isBold: true),
+///   ExpandedFrameText(text: order.pieceNo ?? '', flex: 2),
+/// ]);
+/// ```
 class ExpandedFrameText extends StatelessWidget {
+  /// 点击回调，为空时不可点击
   final Function? click;
+
+  /// 边框颜色，默认灰色
   final Color? borderColor;
+
+  /// 背景色，默认透明
   final Color? backgroundColor;
+
+  /// 文字颜色，默认 `Colors.black87`
   final Color? textColor;
+
+  /// 在 Row 中的伸缩比例，默认 1
   final int? flex;
+
+  /// 单行最小高度，默认 35
   final int? lineHeight;
+
+  /// 内边距，默认 5
   final EdgeInsets? padding;
+
+  /// 文字对齐方式，默认左对齐居中
   final AlignmentGeometry? alignment;
+
+  /// 是否加粗，默认 false
   final bool isBold;
+
+  /// 单元格文字
   final String text;
+
+  /// 最大行数，默认 1（超出省略）
   final int? maxLines;
 
+  /// 创建带框文本格
   const ExpandedFrameText({
     super.key,
     this.click,
@@ -979,18 +1236,45 @@ class ExpandedFrameText extends StatelessWidget {
   }
 }
 
-//带框、带点击事件带文本
+/// 带边框的文本块（宽度由外部约束，高度固定为 `maxLines * 35`）
+///
+/// 使用说明：
+/// - [text] 为空时只渲染带边框的空白占位，用于保持表格行高一致；
+/// - 放在 Row 中时需要外层 `Expanded`/`SizedBox` 提供宽度，否则建议直接用 [ExpandedFrameText]。
+///
+/// 示例：
+/// ```dart
+/// FrameText(text: '合计', isBold: true, maxLines: 2)
+/// ```
 class FrameText extends StatelessWidget {
+  /// 点击回调，为空时不可点击
   final Function? click;
+
+  /// 边框颜色，默认灰色
   final Color? borderColor;
+
+  /// 背景色，默认透明
   final Color? backgroundColor;
+
+  /// 文字颜色，默认 `Colors.black87`
   final Color? textColor;
+
+  /// 内边距，默认 5
   final EdgeInsets? padding;
+
+  /// 文字对齐方式，默认左对齐居中
   final AlignmentGeometry? alignment;
+
+  /// 是否加粗，默认 false
   final bool isBold;
+
+  /// 显示文字
   final String text;
+
+  /// 最大行数（同时决定高度），默认 1
   final int? maxLines;
 
+  /// 创建带框文本块
   const FrameText({
     super.key,
     this.click,
@@ -1046,7 +1330,17 @@ class FrameText extends StatelessWidget {
   }
 }
 
-//固定宽高1比1的头像
+/// 1:1 圆形/圆角头像（宽度由父容器决定，内部 `AspectRatio` 锁比例）
+///
+/// 使用说明：
+/// - `url` 为空或加载失败时显示 App logo 占位；
+/// - 加载中显示灰色底 + 人形图标，图标大小按宽度 0.6 自适应；
+/// - [borderRadius] 默认 7，传大值（如 `width/2`）可做正圆头像。
+///
+/// 示例：
+/// ```dart
+/// SizedBox(width: 60, child: avatarPhoto(userInfo?.avatar, borderRadius: 30))
+/// ```
 Widget avatarPhoto(String? url, {double? borderRadius}) {
   return AspectRatio(
     aspectRatio: 1 / 1,
@@ -1081,14 +1375,41 @@ Widget avatarPhoto(String? url, {double? borderRadius}) {
   );
 }
 
-//滚动选择器
+/// 自适应选择器：选项 ≥2 时显示滚轮，≤1 时直接显示结果文字，空列表显示错误提示
+///
+/// 使用说明：
+/// - [list] 为候选项（任意类型，内部 `toString()` 显示）；
+/// - 选项数 > 1：移动端「标题 + 滚轮」纵向排列、桌面端左右排列，容器高度 120；
+/// - 选项数为 1：直接用 [textSpan] 展示该值，高度 35（错误文案超过 15 字时为 50）；
+/// - 列表为空：显示红色 [errorMsg]；
+/// - [select] 在滚轮选中变化时回调下标。
+///
+/// 示例：
+/// ```dart
+/// SelectView(
+///   hint: '机台：',
+///   list: machineList,
+///   errorMsg: '未查询到机台',
+///   select: (i) => selected = machineList[i],
+/// )
+/// ```
 class SelectView extends StatelessWidget {
+  /// 候选项列表
   final List<dynamic> list;
+
+  /// 滚轮控制器（用于外部读取/设置选中项）
   final FixedExtentScrollController? controller;
+
+  /// 列表为空时显示的红色提示文字
   final String errorMsg;
+
+  /// 标题文字（如「机台：」）
   final String hint;
+
+  /// 选中项变化回调，参数为下标
   final Function(int)? select;
 
+  /// 创建选择器
   const SelectView({
     super.key,
     required this.list,
@@ -1162,7 +1483,10 @@ class SelectView extends StatelessWidget {
   }
 }
 
-//是否深色
+/// 判断颜色是否为深色（用于自动决定前景文字用黑还是白）
+///
+/// 使用说明：按 `0.299R + 0.587G + 0.114B` 计算灰度，灰度 < 0.3 视为深色；
+/// 透明色固定返回 false。
 bool isDeepColor(Color color) {
   if (color == Colors.transparent) {
     return false;
@@ -1172,11 +1496,29 @@ bool isDeepColor(Color color) {
   return grayscale < 0.3;
 }
 
-//柱状图进度条
+/// 横向占比条形图（按比例分段着色，段内显示「百分比 颜色名」）
+///
+/// 使用说明：
+/// - [ratioList] 每项为 `[百分比(double), 颜色描述(String)]`，颜色名通过
+///   `getColorByDescription()` 映射为具体颜色，空字符串视为「无色」；
+/// - 各段宽度用 `Expanded(flex: percent.toInt())` 按比例分配，百分比总和应为 100；
+/// - 首段左圆角、末段右圆角，深色底自动切换白色文字（见 [isDeepColor]）。
+///
+/// 示例：
+/// ```dart
+/// RatioBarChart(ratioList: [
+///   [30.0, '红'],
+///   [70.0, '蓝'],
+/// ])
+/// ```
 class RatioBarChart extends StatelessWidget {
+  /// 图表宽度，默认占满父容器
   final double width;
+
+  /// 占比数据，每项为 `[百分比(double), 颜色描述(String)]`
   final List<List<dynamic>> ratioList;
 
+  /// 创建占比条形图
   const RatioBarChart({
     super.key,
     this.width = double.infinity,
@@ -1247,7 +1589,17 @@ class RatioBarChart extends StatelessWidget {
   }
 }
 
-//切换语言
+/// 切换语言弹窗（滚轮选择 简体中文/English/Indonesian/မြန်မာ）
+///
+/// 使用说明：
+/// - 打开时定位到当前语言；确认后调用 `LanguageController.changeLanguage` 并 `Get.back()`；
+/// - 取消/确认按钮文案会随所选语言实时切换（内置中/印尼/英文三套文案）；
+/// - [changed] 在语言切换成功并关闭弹窗后回调，通常用于重建当前页面。
+///
+/// 示例：
+/// ```dart
+/// changeLanguagePopup(changed: () => Get.offAll(() => const HomeView()));
+/// ```
 void changeLanguagePopup({required Function() changed}) {
   var localeIndex =
       locales.indexWhere((v) => v.languageCode == Get.locale!.languageCode);
@@ -1325,10 +1677,32 @@ void changeLanguagePopup({required Function() changed}) {
   );
 }
 
+/// 单选按钮 + 文字（必须在 `RadioGroup` 中使用，整行可点）
+///
+/// 使用说明：
+/// - 内部会自动向上查找 `RadioGroup<T>` 祖先，找到后整行点击也能触发 `onChanged`；
+/// - 找不到 `RadioGroup` 时只渲染 Radio + 文字，此时由 Radio 自身负责选中；
+/// - 泛型 [T] 需与 `RadioGroup<T>` 的类型一致。
+///
+/// 示例：
+/// ```dart
+/// RadioGroup<String>(
+///   groupValue: type,
+///   onChanged: (v) => type.value = v ?? '',
+///   child: Column(children: [
+///     RadioItem(title: '全部', value: 'all'),
+///     RadioItem(title: '异常', value: 'error'),
+///   ]),
+/// )
+/// ```
 class RadioItem<T> extends StatelessWidget {
+  /// 右侧文字
   final String title;
+
+  /// 该选项对应的值（与 `RadioGroup` 的 groupValue 比较）
   final T value;
 
+  /// 创建单选行
   const RadioItem({
     super.key,
     required this.title,

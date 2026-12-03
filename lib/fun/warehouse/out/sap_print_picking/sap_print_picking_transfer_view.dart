@@ -9,6 +9,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// SAP 打印领料-余料转移页：把领料后的余料转移到指定仓位
+///
+/// 使用说明：作为独立路由打开；转移数量校验在 `SapPrintPickingLogic` 中完成。
 class SapPrintPickingTransferPage extends StatefulWidget {
   const SapPrintPickingTransferPage({super.key});
 
@@ -70,9 +73,9 @@ class _SapPrintPickingTransferPageState
       padding: const EdgeInsets.only(left: 4, right: 4),
       decoration: BoxDecoration(
         color:
-            list.every((v) => v.select) ? Colors.blue.shade100 : Colors.white,
+            list.every((v) => v.select.value) ? Colors.blue.shade100 : Colors.white,
         borderRadius: BorderRadius.circular(10),
-        border: list.every((v) => v.select)
+        border: list.every((v) => v.select.value)
             ? Border.all(color: Colors.green, width: 2)
             : Border.all(color: Colors.white, width: 2),
       ),
@@ -86,11 +89,11 @@ class _SapPrintPickingTransferPageState
                 text: list[0].palletNumber ?? '',
               ),
               Checkbox(
-                  value: list.every((v) => v.select),
+                  value: list.every((v) => v.select.value),
                   onChanged: (checked) {
                     setState(() {
                       for (var v in list) {
-                        v.select = checked!;
+                        v.select.value = checked!;
                       }
                     });
                   })
@@ -126,10 +129,10 @@ class _SapPrintPickingTransferPageState
                       ),
                     ),
                     Checkbox(
-                      value: item.select,
+                      value: item.select.value,
                       onChanged: (checked) {
                         setState(() {
-                          item.select = checked!;
+                          item.select.value = checked!;
                         });
                       },
                     ),
@@ -150,7 +153,7 @@ class _SapPrintPickingTransferPageState
       actions: [
         TextButton(
           onPressed: () {
-            if (state.transferList.any((v) => v.any((v2) => v2.select))) {
+            if (state.transferList.any((v) => v.any((v2) => v2.select.value))) {
               Get.dialog(
                 PopScope(
                   canPop: false,

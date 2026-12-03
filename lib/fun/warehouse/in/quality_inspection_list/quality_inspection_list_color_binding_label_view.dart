@@ -8,6 +8,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// 品质检验-颜色绑定标签页：为检验单绑定色号标签
+///
+/// 使用说明：作为独立路由打开；绑定结果由 `QualityInspectionListLogic` 提交。
 class ColorBindingLabelPage extends StatefulWidget {
   const ColorBindingLabelPage({super.key});
 

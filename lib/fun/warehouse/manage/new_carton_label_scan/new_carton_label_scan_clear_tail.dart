@@ -9,6 +9,9 @@ import 'new_carton_label_scan_clear_tail_detail.dart';
 import 'new_carton_label_scan_logic.dart';
 import 'new_carton_label_scan_state.dart';
 
+/// 新箱标签扫描-尾数清理页：清理订单尾数（新版接口）
+///
+/// 使用说明：作为独立路由打开；逻辑与旧版一致，数据源为 `NewCartonLabelScanLogic`。
 class NewCartonLabelScanClearTail extends StatefulWidget {
   const NewCartonLabelScanClearTail({super.key});
 

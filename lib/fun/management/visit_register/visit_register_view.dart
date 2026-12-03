@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 
 import 'visit_register_logic.dart';
 
+/// 来访登记列表页：查询来访记录
+///
+/// 使用说明：作为独立路由打开；可进入新增（`VisitRegisterAddPage`）与明细页。
 class VisitRegisterPage extends StatefulWidget {
   //界面
   const VisitRegisterPage({super.key});

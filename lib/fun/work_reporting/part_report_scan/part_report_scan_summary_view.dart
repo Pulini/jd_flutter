@@ -8,6 +8,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 零件扫码报工-汇总页：汇总已扫码的零件与数量
+///
+/// 使用说明：作为独立路由打开（读 `Get.find<PartReportScanLogic>()`），数据只读。
 class PartReportScanSummaryPage extends StatefulWidget {
   const PartReportScanSummaryPage({super.key});
 

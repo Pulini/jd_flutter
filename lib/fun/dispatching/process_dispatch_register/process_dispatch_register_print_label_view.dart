@@ -11,6 +11,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/preview_label_list_widget.dart';
 import 'package:jd_flutter/widget/preview_label_widget.dart';
 
+/// 工序派工-打印标签页：选择需打印的标签并推送打印
+///
+/// 使用说明：作为独立路由打开；已打印状态会以不同颜色区分。
 class PrintLabelPage extends StatefulWidget {
   const PrintLabelPage({super.key});
 
@@ -110,6 +113,7 @@ class _PrintLabelPageState extends State<PrintLabelPage> {
   }
 }
 
+/// 派工标签打印项（含勾选与打印状态）
 class _ProcessDispatchPrintLabelItem extends StatelessWidget {
   final Barcode data;
   final ProcessDispatchRegisterLogic logic;

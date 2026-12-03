@@ -9,6 +9,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// 工序派工-修改标签人员页：调整已打印标签上的人员信息
+///
+/// 使用说明：作为独立路由打开；修改后需重新打印标签生效。
 class ModifyLabelWorkerPage extends StatefulWidget {
   const ModifyLabelWorkerPage({super.key});
 
@@ -135,6 +138,7 @@ class _ModifyLabelWorkerPageState extends State<ModifyLabelWorkerPage> {
   }
 }
 
+/// 待修改的标签人员项（选择人员后回写）
 class _ProcessDispatchModifyLabelWorkerItem extends StatelessWidget {
   final WorkerInfo wi;
   final int index;

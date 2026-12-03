@@ -6,13 +6,21 @@ import 'package:jd_flutter/widget/tsc_label_templates/dynamic_label_110w.dart';
 import 'package:jd_flutter/widget/tsc_label_templates/fixed_label_75w45h.dart';
 import 'package:jd_flutter/widget/tsc_label_templates/dynamic_label_75w.dart';
 
+/// TSC 标签模板预览页（开发调试用：集中展示各尺寸/类型的标签模板效果）
+///
+/// 使用说明：
+/// - 无参数，直接 `Get.to(() => const TscLabelPreview())` 打开；
+/// - 页面内用假数据渲染各模板（料头标签、机台派工、动态模板等），用于比对尺寸与排版；
+/// - 正式业务请勿引用本页，实际打印使用 `PreviewLabel` / `PreviewLabelList`。
 class TscLabelPreview extends StatefulWidget {
+  /// 创建标签模板预览页
   const TscLabelPreview({super.key});
 
   @override
   State<TscLabelPreview> createState() => _TscLabelPreviewState();
 }
 
+/// 标签模板预览页状态：用假数据组装各模板列表并列表展示
 class _TscLabelPreviewState extends State<TscLabelPreview> {
   @override
   Widget build(BuildContext context) {

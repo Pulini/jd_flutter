@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'sap_no_label_stock_in_logic.dart';
 import 'sap_no_label_stock_in_state.dart';
 
+/// SAP 无标签入库页：不扫标签，直接按单据入库
+///
+/// 使用说明：作为独立路由打开；手工录入/选择物料后提交入库。
 class SapNoLabelStockInPage extends StatefulWidget {
   const SapNoLabelStockInPage({super.key});
 

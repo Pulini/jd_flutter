@@ -8,6 +8,9 @@ import 'package:jd_flutter/utils/extension_util.dart';
 import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 
+/// SAP 注塑入库汇总报表页：按物料汇总入库数量
+///
+/// 使用说明：作为独立路由打开；数据来自 `SapInjectionMoldingStockInState`，底部显示合计。
 class SapInjectionMoldingStockInReportPage extends StatefulWidget {
   const SapInjectionMoldingStockInReportPage({super.key});
 
@@ -64,6 +67,7 @@ class _SapInjectionMoldingStockInReportPageState
   }
 }
 
+/// 报表表头行
 class _StockInReportTitle extends StatelessWidget {
   const _StockInReportTitle();
 
@@ -130,6 +134,9 @@ class _StockInReportTitle extends StatelessWidget {
   }
 }
 
+/// 报表数据行
+///
+/// 使用说明：[list] 为同一物料的多条入库记录。
 class _StockInReportItem extends StatelessWidget {
   final List<SapInjectionMoldingStockInInfo> list;
   late final String _totalDispatchQtyText;
@@ -203,6 +210,9 @@ class _StockInReportItem extends StatelessWidget {
   }
 }
 
+/// 报表合计行
+///
+/// 使用说明：[state] 用于读取合计数量。
 class _StockInReportTotal extends StatelessWidget {
   final SapInjectionMoldingStockInState state;
   late final String _totalDispatchQtyText;

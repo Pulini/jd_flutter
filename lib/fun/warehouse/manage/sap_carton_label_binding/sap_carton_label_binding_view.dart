@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'sap_carton_label_binding_logic.dart';
 import 'sap_carton_label_binding_state.dart';
 
+/// SAP 箱标绑定页：把内箱标签绑定到外箱
+///
+/// 使用说明：作为独立路由打开；箱标按组展示，可展开查看已绑定的内箱标签。
 class SapCartonLabelBindingPage extends StatefulWidget {
   const SapCartonLabelBindingPage({super.key});
 
@@ -83,6 +86,9 @@ class _SapCartonLabelBindingPageState extends State<SapCartonLabelBindingPage> {
   }
 }
 
+/// 箱标分组项
+///
+/// 使用说明：[labelList] 为该箱下的标签集合，[logic] 用于绑定操作。
 class _CartonLabelItem extends StatefulWidget {
   final List<SapLabelBindingInfo> labelList;
   final SapCartonLabelBindingLogic logic;
@@ -92,6 +98,7 @@ class _CartonLabelItem extends StatefulWidget {
   State<_CartonLabelItem> createState() => _CartonLabelItemState();
 }
 
+/// 箱标分组项状态：控制内箱标签列表的展开/收起
 class _CartonLabelItemState extends State<_CartonLabelItem> {
 
   @override

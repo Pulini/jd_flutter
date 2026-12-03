@@ -15,6 +15,9 @@ import 'package:jd_flutter/widget/switch_button_widget.dart';
 import 'sap_ink_color_matching_logic.dart';
 import 'sap_ink_color_matching_state.dart';
 
+/// SAP 油墨配色列表页：查询配色单并进入明细/重新配色
+///
+/// 使用说明：作为独立路由打开；数据取自 `SapInkColorMatchingState`。
 class SapInkColorMatchingPage extends StatefulWidget {
   const SapInkColorMatchingPage({super.key});
 

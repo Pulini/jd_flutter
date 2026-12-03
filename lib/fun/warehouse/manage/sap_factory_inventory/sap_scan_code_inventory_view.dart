@@ -15,6 +15,9 @@ import '../../../../bean/http/response/sap_scan_code_inventory_info.dart';
 import 'sap_factory_inventory_logic.dart';
 import 'sap_factory_inventory_state.dart';
 
+/// SAP 扫码盘点页：扫描托盘码盘点库存
+///
+/// 使用说明：作为独立路由打开；扫描后进入明细确认实盘数量。
 class SapScanCodeInventoryPage extends StatefulWidget {
   const SapScanCodeInventoryPage({super.key});
 
@@ -131,6 +134,9 @@ class _SapScanCodeInventoryPageState extends State<SapScanCodeInventoryPage> {
   }
 }
 
+/// 扫码盘点托盘项
+///
+/// 使用说明：[data] 为托盘数据集合，[index] 为行号，[screenWidth] 用于列宽自适应。
 class _ScanCodePalletItem extends StatelessWidget {
   final List<InventoryPalletInfo> data;
   final int index;

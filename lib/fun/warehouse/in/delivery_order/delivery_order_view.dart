@@ -21,6 +21,9 @@ import 'package:rotated_corner_decoration/rotated_corner_decoration.dart';
 import 'delivery_order_logic.dart';
 import 'delivery_order_state.dart';
 
+/// 送货单列表页：查询/筛选送货单并进入核对、明细、标签绑定等操作
+///
+/// 使用说明：作为独立路由打开；页面顶部为查询条件，列表项支持勾选与跳转。
 class DeliveryOrderPage extends StatefulWidget {
   const DeliveryOrderPage({super.key});
 
@@ -577,6 +580,9 @@ class _DeliveryOrderPageState extends State<DeliveryOrderPage> {
   }
 }
 
+/// 送货单列表项
+///
+/// 使用说明：[data] 为同一送货单下的明细集合，[width] 为列宽，[onCheckOrder] 在勾选时回调。
 class _DeliveryOrderItem extends StatelessWidget {
   final List<DeliveryOrderInfo> data;
   final double width;
@@ -880,6 +886,9 @@ class _DeliveryOrderItem extends StatelessWidget {
   }
 }
 
+/// 送货单列表内的明细子项
+///
+/// 使用说明：[item] 为单条送货单信息。
 class _DeliverySubItem extends StatelessWidget {
   final DeliveryOrderInfo item;
   final double width;

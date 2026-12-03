@@ -14,6 +14,9 @@ import 'package:jd_flutter/widget/picker/picker_controller.dart';
 import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'package:marquee/marquee.dart';
 
+/// 计件工资统计页：按工序/人员统计工时与金额
+///
+/// 使用说明：作为独立路由打开，复用 `WorkshopPlanningLogic`；底部显示合计。
 class WorkshopPlanningSalaryCountPage extends StatefulWidget {
   const WorkshopPlanningSalaryCountPage({super.key});
 
@@ -313,6 +316,9 @@ class _WorkshopPlanningSalaryCountPageState
   }
 }
 
+/// 工资统计-工序项
+///
+/// 使用说明：[item] 为尺寸/工序数据；[state]/[logic] 用于联动计算。
 class _SalaryCountProcessItem extends StatelessWidget {
   final WorkshopPlanningSizeInfo item;
   final WorkshopPlanningState state;
@@ -422,6 +428,9 @@ class _SalaryCountProcessItem extends StatelessWidget {
   }
 }
 
+/// 工资统计-人员项
+///
+/// 使用说明：[data] 为人员工时数据；[logic] 用于联动。
 class _SalaryCountWorkerItem extends StatefulWidget {
   final WorkshopPlanningWorkerInfo data;
   final WorkshopPlanningLogic logic;

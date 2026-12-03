@@ -422,13 +422,35 @@ void feishuGetCloudDocInfo({
     );
 }
 
+/// 飞书网页授权页：内嵌飞书 OAuth 页面，拿到 code 后换取 user_access_token
+///
+/// 使用说明：
+/// - 作为独立路由打开：`Get.to(() => FeishuAuthorize(isWikiPermission: true))`；
+/// - [isWikiPermission] 决定申请的权限范围：true 走知识库（`wiki:wiki:readonly`），
+///   false 走云文档（`drive:drive:readonly` + `drive:drive.metadata:readonly`）；
+/// - 页面用 WebView 承载授权链接，回调中通过 `code` 换取 token 并写入本地；
+/// - 授权失败/取消会弹错误提示，成功后自动返回上一页。
+///
+/// 示例：
+/// ```dart
+/// Get.to(() => FeishuAuthorize(isWikiPermission: false));
+/// ```
 class FeishuAuthorize extends StatelessWidget {
+  /// 创建飞书授权页
   FeishuAuthorize({super.key, required this.isWikiPermission});
 
+  /// 知识库只读权限标识
   final String permissionWikiSearch = 'wiki:wiki:readonly';
+
+  /// 云文档只读权限标识
   final String permissionCloudDocSearch = 'drive:drive:readonly';
+
+  /// 云文档元数据只读权限标识
   final String permissionCloudDocReadonly = 'drive:drive.metadata:readonly';
+
+  /// 是否申请知识库权限：true 知识库，false 云文档
   final bool isWikiPermission;
+
   final WebViewController webViewController = WebViewController();
 
   void _getUserAccessToken(String code) {

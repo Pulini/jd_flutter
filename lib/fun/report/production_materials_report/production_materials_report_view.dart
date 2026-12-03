@@ -9,6 +9,9 @@ import 'package:jd_flutter/widget/switch_button_widget.dart';
 
 import 'production_materials_report_logic.dart';
 
+/// 生产物料报表页：按物料统计生产用量
+///
+/// 使用说明：作为独立路由打开；报表列由接口动态下发。
 class ProductionMaterialsReportPage extends StatefulWidget {
   const ProductionMaterialsReportPage({super.key});
 

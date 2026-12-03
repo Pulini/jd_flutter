@@ -9,6 +9,9 @@ import 'carton_label_scan_clear_tail_detail.dart';
 import 'carton_label_scan_logic.dart';
 import 'carton_label_scan_state.dart';
 
+/// 箱标签扫描-尾数清理页：清理订单尾数标签
+///
+/// 使用说明：作为独立路由打开；清理结果与已被清理的明细由 `CartonLabelScanLogic` 维护。
 class CartonLabelScanClearTail extends StatefulWidget {
   const CartonLabelScanClearTail({super.key});
 

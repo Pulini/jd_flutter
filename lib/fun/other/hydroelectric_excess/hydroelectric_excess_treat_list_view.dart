@@ -5,6 +5,9 @@ import 'package:jd_flutter/fun/other/hydroelectric_excess/hydroelectric_excess_l
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 
+/// 水电超耗-处理列表页：查看待处理/已处理的超耗记录
+///
+/// 使用说明：作为独立路由打开，复用 `HydroelectricExcessLogic`。
 class HydroelectricExcessTreatListPage extends StatefulWidget {
   const HydroelectricExcessTreatListPage({super.key});
 

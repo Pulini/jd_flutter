@@ -7,6 +7,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/picker/picker_view.dart';
 
 
+/// 包装扫描页：扫描物料条码进行装箱
+///
+/// 使用说明：作为独立路由打开；扫码结果由 `PackingScanLogic` 校验并累加。
 class PackingScanPage extends StatefulWidget {
   const PackingScanPage({super.key});
 
@@ -14,6 +17,7 @@ class PackingScanPage extends StatefulWidget {
   State<PackingScanPage> createState() => _PackingScanPageState();
 }
 
+/// 包装扫描页状态：维护扫码列表与提交状态
 class _PackingScanPageState extends State<PackingScanPage> {
   final logic = Get.put(PackingScanLogic());
   final state = Get.find<PackingScanLogic>().state;

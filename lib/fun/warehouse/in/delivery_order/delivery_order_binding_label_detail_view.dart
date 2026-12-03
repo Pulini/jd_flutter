@@ -10,6 +10,10 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/picker/picker_controller.dart';
 import 'package:jd_flutter/widget/picker/picker_view.dart';
 
+/// 送货单标签绑定明细页：展示待绑定的标签与库位/工号录入
+///
+/// 使用说明：作为独立路由打开，数据由 `DeliveryOrderLogic` 提供；
+/// 页面内含库位选择器（`OptionsPickerController`）与工号输入框，确认后提交绑定。
 class LabelDetailPage extends StatefulWidget {
   const LabelDetailPage({super.key});
 
@@ -17,6 +21,7 @@ class LabelDetailPage extends StatefulWidget {
   State<LabelDetailPage> createState() => LabelDetailPageState();
 }
 
+/// 标签绑定明细页状态：维护库位选择器、工号输入与标签列表
 class LabelDetailPageState extends State<LabelDetailPage> {
   final DeliveryOrderLogic logic = Get.find<DeliveryOrderLogic>();
   final DeliveryOrderState state = Get.find<DeliveryOrderLogic>().state;
@@ -168,6 +173,9 @@ class LabelDetailPageState extends State<LabelDetailPage> {
       _DeliveryOrderBindingLabelDetailItem(item: item);
 }
 
+/// 标签明细项（单条标签信息展示）
+///
+/// 使用说明：[item] 为标签字段字符串列表，按固定顺序渲染。
 class _DeliveryOrderBindingLabelDetailItem extends StatelessWidget {
   final List<String> item;
 

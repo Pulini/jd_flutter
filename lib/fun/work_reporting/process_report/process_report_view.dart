@@ -12,6 +12,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// 工序报工页：按工序录入报工数量并提交
+///
+/// 使用说明：作为独立路由打开（内部 `Get.put(ProcessReportLogic())`）；提交前做数量校验。
 class ProcessReportPage extends StatefulWidget {
   const ProcessReportPage({super.key});
 

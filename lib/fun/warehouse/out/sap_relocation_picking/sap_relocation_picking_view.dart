@@ -12,6 +12,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'sap_relocation_picking_logic.dart';
 import 'sap_relocation_picking_state.dart';
 
+/// SAP 移库领料页：按移库单领料（含仓位转换）
+///
+/// 使用说明：作为独立路由打开；移库校验与提交在 `SapRelocationPickingLogic`。
 class SapRelocationPickingPage extends StatefulWidget {
   const SapRelocationPickingPage({super.key});
 
@@ -20,6 +23,7 @@ class SapRelocationPickingPage extends StatefulWidget {
       _SapRelocationPickingPageState();
 }
 
+/// 移库领料页状态：维护领料列表与提交状态
 class _SapRelocationPickingPageState extends State<SapRelocationPickingPage> {
   final SapRelocationPickingLogic logic = Get.put(SapRelocationPickingLogic());
   final SapRelocationPickingState state =

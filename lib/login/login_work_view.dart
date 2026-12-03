@@ -7,10 +7,25 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/field.dart';
 
+/// 工号登录面板（工号 + 密码，由登录页内嵌使用）
+///
+/// 使用说明：表单校验通过后通过 [login] 抛出工号与密码；[longClick] 为长按回调。
+///
+/// 示例：
+/// ```dart
+/// WorkLoginWidget(
+///   login: (no, pwd) => logic.loginByWorkNumber(no, pwd),
+///   longClick: () => showLoginPick(),
+/// )
+/// ```
 class WorkLoginWidget extends StatefulWidget {
+  /// 登录回调，参数为工号与密码
   final Function(String workNumber, String password) login;
+
+  /// 长按回调
   final Function() longClick;
 
+  /// 创建工号登录面板
   const WorkLoginWidget({
     super.key,
     required this.login,
@@ -21,6 +36,7 @@ class WorkLoginWidget extends StatefulWidget {
   State<WorkLoginWidget> createState() => _WorkLoginWidgetState();
 }
 
+/// 工号登录页状态：工号 + 密码表单校验与登录触发
 class _WorkLoginWidgetState extends State<WorkLoginWidget> {
   var workNumberController = TextEditingController(text: spGet(spSaveLoginWork) ?? '');
   var passwordController = TextEditingController();

@@ -3,13 +3,36 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
-//数字输入框 ios端添加 done 按钮
+/// 纯数字输入框（iOS 端自动在键盘上方显示“完成”按钮）
+///
+/// 使用说明：
+/// - 仅允许输入数字字符（内部使用 `FilteringTextInputFormatter.digitsOnly`）；
+/// - iOS 收起键盘依赖浮层里的 `key_board_done` 按钮，无需调用方额外处理；
+/// - 文字颜色固定为白色，背景需由 [decoration] 自行指定。
+///
+/// 示例：
+/// ```dart
+/// NumberTextField(
+///   numberController: controller,
+///   maxLength: 10,
+///   textStyle: const TextStyle(color: Colors.white),
+///   decoration: const InputDecoration(hintText: '请输入数量'),
+/// )
+/// ```
 class NumberTextField extends StatefulWidget {
+  /// 文本控制器，用于读写输入内容
   final TextEditingController numberController;
+
+  /// 输入框外观装饰（边框、提示文字、背景等）
   final InputDecoration decoration;
+
+  /// 输入文字样式（实际渲染颜色固定为白色，见 build）
   final TextStyle textStyle;
+
+  /// 最大输入长度
   final int maxLength;
 
+  /// 创建数字输入框
   const NumberTextField(
       {super.key,
         required this.numberController,

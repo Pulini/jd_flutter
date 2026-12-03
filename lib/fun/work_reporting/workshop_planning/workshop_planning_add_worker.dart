@@ -7,6 +7,9 @@ import 'package:jd_flutter/utils/extension_util.dart';
 import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 
+/// 车间排产-添加人员页：录入人员类型、工号、工时与系数
+///
+/// 使用说明：作为独立路由打开，复用排产页的 `WorkshopPlanningLogic`；确认后回写人员列表。
 class WorkshopPlanningAddWorkerPage extends StatefulWidget {
   const WorkshopPlanningAddWorkerPage({super.key});
 
@@ -271,6 +274,10 @@ class _WorkshopPlanningAddWorkerPageState
   }
 }
 
+/// 人员录入栅格单元（一行录入项）
+///
+/// 使用说明：[index] 为行下标；[logic]/[state] 用于联动；
+/// [cWorkerType] 为人员类型滚轮；[tecWorkerNumber]/[tecManHours]/[tecCoefficient] 分别为工号/工时/系数输入。
 class _AddWorkerGridItem extends StatelessWidget {
   final int index;
   final WorkshopPlanningLogic logic;

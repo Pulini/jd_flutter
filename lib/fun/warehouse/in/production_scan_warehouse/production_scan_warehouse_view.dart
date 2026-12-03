@@ -15,6 +15,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 import 'package:jd_flutter/widget/switch_button_widget.dart';
 
+/// 生产扫码入库页：扫描生产条码直接入库
+///
+/// 使用说明：作为独立路由打开；不合法条码/重复扫码通过 `showSnackBar` 警示。
 class ProductionScanWarehousePage extends StatefulWidget {
   const ProductionScanWarehousePage({super.key});
 
@@ -33,11 +36,11 @@ class _ProductionScanWarehousePageState
   var refreshController = EasyRefreshController(controlFinishRefresh: true);
   var tecCode = TextEditingController();
   //仓库选择器
-  var billStockListController = OptionsPickerController(
-    PickerType.mesBillStockList,
+  var stockController = OptionsPickerController(
+    PickerType.mesProductionStockList,
     initId: (userInfo?.defaultStockID??0).toString(),
     saveKey:
-    '${RouteConfig.productionScanWarehouse.name}${PickerType.mesBillStockList}',
+    '${RouteConfig.productionScanWarehouse.name}${PickerType.mesProductionStockList}',
   );
 
   void showCustomPickerDialog(BuildContext context) {
@@ -48,7 +51,7 @@ class _ProductionScanWarehousePageState
           child: Dialog(
             child: Container(
               padding: const EdgeInsets.all(5),
-              height: 160,
+              height: 220,
               width: 200,
               child: Column(
                 children: [
@@ -80,7 +83,7 @@ class _ProductionScanWarehousePageState
                       Obx(() => Text(state.peopleName.value))
                     ],
                   ),
-                  OptionsPicker(pickerController: billStockListController),
+                  OptionsPicker(pickerController: stockController),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
@@ -92,7 +95,7 @@ class _ProductionScanWarehousePageState
                                 message: 'production_scan_operator_number'.tr);
                           } else {
                             Navigator.of(context).pop();
-                            logic.goReport(billStockListController.selectedId.value);
+                            logic.goReport(stockController.selectedId.value);
                           }
                         },
                         child: Text('dialog_default_confirm'.tr),
@@ -114,6 +117,11 @@ class _ProductionScanWarehousePageState
         );
       },
     );
+    String peopleNumber = spGet('${RouteConfig.productionScanWarehouse.name}peopleNumber')??'';
+    if(peopleNumber.isNotEmpty){
+      state.peopleNumber.text=peopleNumber;
+      logic.checkOrderInfo(number: peopleNumber);
+    }
   }
 
   GestureDetector _item(BarCodeInfo code) {

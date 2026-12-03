@@ -9,6 +9,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// SAP 上架-扫码页：扫描托盘/库位码完成上架
+///
+/// 使用说明：作为独立路由打开；扫码结果与库位校验由 `SapPutOnShelvesLogic` 处理。
 class SapPutOnShelvesScanPage extends StatefulWidget {
   const SapPutOnShelvesScanPage({super.key});
 

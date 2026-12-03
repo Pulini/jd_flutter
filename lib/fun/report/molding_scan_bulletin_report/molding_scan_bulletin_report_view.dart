@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'molding_scan_bulletin_report_logic.dart';
 import 'molding_scan_bulletin_report_maximize_view.dart';
 
+/// 注塑扫描看板页：实时展示注塑扫码产量
+///
+/// 使用说明：作为独立路由打开；支持全屏看板（`MoldingScanBulletinReportMaximize`）与定时刷新。
 class MoldingScanBulletinReportPage extends StatefulWidget {
   const MoldingScanBulletinReportPage({super.key});
 

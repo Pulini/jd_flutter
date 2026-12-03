@@ -1,10 +1,21 @@
 import 'package:get/get.dart';
 import 'package:jd_flutter/utils/extension_util.dart';
+/// 选择器数据项基类（配合 `OptionsPicker` / `LinkOptionsPicker` 使用）
+///
+/// 使用说明：
+/// - 业务数据只需包成该基类的子类，并实现三个方法即可接入选择器：
+///   [pickerId] 返回提交用的编号、[pickerName] 返回展示/筛选用的名称、[toShow] 返回展示文本；
+/// - `toString()` 已被重写为 [toShow]，因此可直接放进 `Text(item)`；
+/// - 子类一般同时提供 `fromJson` 命名构造，便于用 `JsonParse.list(...)` 批量解析；
+/// - 需要二级联动时改用 [LinkPickerItem]。
 abstract class PickerItem {
+  /// 选择项名称（用于展示与搜索过滤）
   String pickerName();
 
+  /// 选择项编号（用于提交给接口）
   String pickerId();
 
+  /// 列表/选中后展示的完整文本
   String toShow();
 
   @override
@@ -13,10 +24,16 @@ abstract class PickerItem {
   }
 }
 
+/// 二级联动选择器数据项基类
+///
+/// 使用说明：除实现 [PickerItem] 的三个方法外，还需实现 [subList] 返回其子项列表，
+/// 供 `LinkOptionsPicker` 在选中主项后展示右侧子项。
 abstract class LinkPickerItem extends PickerItem {
+  /// 当前项下的子项列表（如工厂下的仓库列表）
   List<PickerItem> subList();
 }
 
+/// SAP 供应商选择项：显示 `(供应商编号)-名称`，[pickerId] 返回供应商编号。
 class PickerSapSupplier extends PickerItem {
   PickerSapSupplier({
     required this.name,
@@ -47,6 +64,7 @@ class PickerSapSupplier extends PickerItem {
   }
 }
 
+/// SAP 厂区选择项（字段 `FactoryArea`），编号与名称均为厂区名称。
 class PickerSapCompany extends PickerItem {
   PickerSapCompany({
     required this.company,
@@ -74,6 +92,7 @@ class PickerSapCompany extends PickerItem {
   }
 }
 
+/// SAP 工厂选择项（`Name` + `SAPNumber`），[pickerId] 返回 SAP 编号。
 class PickerSapFactory extends PickerItem {
   PickerSapFactory({
     required this.name,
@@ -104,6 +123,7 @@ class PickerSapFactory extends PickerItem {
   }
 }
 
+/// SAP 工作中心选择项（`Name` + `SAPNumber`）。
 class PickerSapWorkCenter extends PickerItem {
   PickerSapWorkCenter({
     required this.name,
@@ -134,6 +154,7 @@ class PickerSapWorkCenter extends PickerItem {
   }
 }
 
+/// SAP 部门选择项（`Name`、`DepartmentID`、`SAPNumber`）。
 class PickerSapDepartment extends PickerItem {
   PickerSapDepartment({
     required this.name,
@@ -167,6 +188,7 @@ class PickerSapDepartment extends PickerItem {
   }
 }
 
+/// MES 车间选择项（`Name`、`Number`、`ProcessFlowID`）。
 class PickerMesWorkShop extends PickerItem {
   PickerMesWorkShop({
     required this.name,
@@ -200,6 +222,7 @@ class PickerMesWorkShop extends PickerItem {
   }
 }
 
+/// MES 部门选择项（`Name`、`DepartmentID`、`SAPNumber`）。
 class PickerMesDepartment extends PickerItem {
   PickerMesDepartment({
     required this.name,
@@ -233,6 +256,7 @@ class PickerMesDepartment extends PickerItem {
   }
 }
 
+/// MES 组织选择项（`ItemID`、`Code`、`Name`、`Number`、`AdminOrganizeID`）。
 class PickerMesOrganization extends PickerItem {
   PickerMesOrganization({
     required this.itemId,
@@ -272,6 +296,7 @@ class PickerMesOrganization extends PickerItem {
   }
 }
 
+/// SAP 工艺路线选择项（`Name` + `SAPNumber`）。
 class PickerSapProcessFlow extends PickerItem {
   PickerSapProcessFlow({
     required this.name,
@@ -302,6 +327,7 @@ class PickerSapProcessFlow extends PickerItem {
   }
 }
 
+/// MES 工艺路线选择项（`ProcessFlowName` + `ProcessFlowID`）。
 class PickerMesProcessFlow extends PickerItem {
   PickerMesProcessFlow({
     required this.name,
@@ -332,6 +358,7 @@ class PickerMesProcessFlow extends PickerItem {
   }
 }
 
+/// SAP 机台选择项（`FNumber`、`FName`、`SAPNumber`、成本中心、所属部门）。
 class PickerSapMachine extends PickerItem {
   PickerSapMachine({
     required this.id,
@@ -374,6 +401,7 @@ class PickerSapMachine extends PickerItem {
   }
 }
 
+/// SAP 工作中心选择项（新版接口，额外带 `DepartmentID`）。
 class PickerSapWorkCenterNew extends PickerItem {
   PickerSapWorkCenterNew({
     required this.name,
@@ -407,6 +435,7 @@ class PickerSapWorkCenterNew extends PickerItem {
   }
 }
 
+/// SAP 分组选择项（`Name` + `ItemID`）。
 class PickerSapGroup extends PickerItem {
   PickerSapGroup({
     required this.name,
@@ -437,6 +466,7 @@ class PickerSapGroup extends PickerItem {
   }
 }
 
+/// 工厂 + 仓库二级联动选择项：主项为工厂，`subList()` 返回其下仓库列表。
 class PickerSapFactoryAndWarehouse extends LinkPickerItem {
   PickerSapFactoryAndWarehouse({
     required this.name,
@@ -475,6 +505,7 @@ class PickerSapFactoryAndWarehouse extends LinkPickerItem {
   }
 }
 
+/// SAP 仓库选择项（`SAPStockName`、`SAPStockNumber`、`StockID`），常作为工厂二级子项。
 class PickerSapWarehouse extends PickerItem {
   PickerSapWarehouse({
     required this.warehouseName,
@@ -508,6 +539,7 @@ class PickerSapWarehouse extends PickerItem {
   }
 }
 
+/// MES 报工类型选择项（`ItemID` + `ItemName`）。
 class PickerMesProductionReportType extends PickerItem {
   PickerMesProductionReportType({
     required this.itemID,
@@ -538,6 +570,7 @@ class PickerMesProductionReportType extends PickerItem {
   }
 }
 
+/// MES 注塑包装区域选择项（`InterID` + `Name`）。
 class PickerMesMoldingPackArea extends PickerItem {
   PickerMesMoldingPackArea({
     required this.id,
@@ -569,6 +602,7 @@ class PickerMesMoldingPackArea extends PickerItem {
   }
 }
 
+/// SAP 库位选择项（`Location` + 未使用数量 `NoUsedNum`）。
 class PickerSapWarehouseLocation extends PickerItem {
   PickerSapWarehouseLocation({
     required this.location,
@@ -601,6 +635,7 @@ class PickerSapWarehouseLocation extends PickerItem {
   }
 }
 
+/// MES 班组选择项（`DepartmentID`、`DepartmentNumber`、`DepartmentName`）。
 class PickerMesGroup extends PickerItem {
   PickerMesGroup({
     required this.departmentID,
@@ -634,6 +669,7 @@ class PickerMesGroup extends PickerItem {
   }
 }
 
+/// MES 库存二级联动选择项：主项为库存名称，`subList()` 返回 `stockList`。
 class MesStockInfo extends LinkPickerItem {
   MesStockInfo({
     required this.itemID,
@@ -672,6 +708,7 @@ class MesStockInfo extends LinkPickerItem {
   }
 }
 
+/// 库存明细选择项（`ItemID` + `Name`），作为 [MesStockInfo] 的子项。
 class StockItem extends PickerItem {
   StockItem({
     required this.itemID,
@@ -702,6 +739,7 @@ class StockItem extends PickerItem {
   }
 }
 
+/// 订单库存选择项（`FactoryID`、`StockName`、`StockID`），按订单选择仓库时使用。
 class OrderStockItem extends PickerItem {
   OrderStockItem({
     required this.factoryID,
@@ -735,6 +773,7 @@ class OrderStockItem extends PickerItem {
   }
 }
 
+/// SAP 收货目的地选择项（`ZADGE_RCVER` + `ZADGE_RCVER_TEXT`）。
 class PickerSapDestination extends PickerItem {
   PickerSapDestination({
     required this.destinationId,
@@ -765,6 +804,7 @@ class PickerSapDestination extends PickerItem {
   }
 }
 
+/// SAP 产品/事业部选择项（`DOMVALUE_L` + `DDTEXT`）。
 class PickerSapDivision extends PickerItem {
   PickerSapDivision({
     required this.divisionId,

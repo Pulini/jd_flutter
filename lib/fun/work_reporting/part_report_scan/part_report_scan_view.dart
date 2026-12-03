@@ -8,6 +8,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// 零件扫码报工页：扫描零件标签快速报工
+///
+/// 使用说明：作为独立路由打开（内部 `Get.put(PartReportScanLogic())`）；可进入汇总页查看结果。
 class PartReportScanPage extends StatefulWidget {
   const PartReportScanPage({super.key});
 

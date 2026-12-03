@@ -8,6 +8,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'sap_factory_inventory_logic.dart';
 import 'sap_factory_inventory_state.dart';
 
+/// SAP 扫码盘点-明细页：展示某托盘下的物料明细
+///
+/// 使用说明：作为独立路由打开；标题带托盘号，明细只读。
 class SapScanCodeInventoryDetailPage extends StatefulWidget {
   const SapScanCodeInventoryDetailPage({super.key});
 

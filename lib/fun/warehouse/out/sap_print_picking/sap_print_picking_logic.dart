@@ -378,7 +378,7 @@ class SapPrintPickingLogic extends GetxController {
     if (code.isLabel()) {
       for (var list in state.transferList) {
         list.where((v) => v.labelNumber == code).forEach((item) {
-          item.select = !item.select;
+          item.select.value = !item.select.value;
         });
       }
       showScanTips();
@@ -387,13 +387,13 @@ class SapPrintPickingLogic extends GetxController {
     if (code.isPallet()) {
       var list =
           state.transferList.firstWhere((v) => v[0].palletNumber == code);
-      if (list.every((v) => v.select)) {
+      if (list.every((v) => v.select.value)) {
         for (var v in list) {
-          v.select = false;
+          v.select.value = false;
         }
       } else {
         for (var v in list) {
-          v.select = true;
+          v.select.value = true;
         }
       }
       showScanTips();
@@ -420,7 +420,7 @@ class SapPrintPickingLogic extends GetxController {
                 success: () {
                   var list = <PalletDetailItem1Info>[];
                   for (var pallet in state.transferList) {
-                    list.addAll(pallet.where((v) => !v.select));
+                    list.addAll(pallet.where((v) => !v.select.value));
                   }
                   if (list.isEmpty) {
                     successDialog(

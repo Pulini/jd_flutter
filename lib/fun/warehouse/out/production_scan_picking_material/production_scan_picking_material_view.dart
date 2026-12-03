@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'production_scan_picking_material_logic.dart';
 import 'production_scan_picking_material_state.dart';
 
+/// 生产扫码领料页：扫描生产工单条码领取物料
+///
+/// 使用说明：作为独立路由打开；扫码校验与领料提交在 `ProductionScanPickingMaterialLogic`。
 class ProductionScanPickingMaterialPage extends StatefulWidget {
   const ProductionScanPickingMaterialPage({super.key});
 

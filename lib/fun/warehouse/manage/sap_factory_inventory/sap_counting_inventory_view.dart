@@ -14,6 +14,9 @@ import 'package:jd_flutter/widget/signature_page.dart';
 import 'sap_factory_inventory_logic.dart';
 import 'sap_factory_inventory_state.dart';
 
+/// SAP 工厂盘点页：发起盘点并录入实盘数量
+///
+/// 使用说明：作为独立路由打开；托盘数据按屏宽自适应布局。
 class SapCountingInventoryPage extends StatefulWidget {
   const SapCountingInventoryPage({super.key});
 
@@ -116,6 +119,9 @@ class _SapCountingInventoryPageState extends State<SapCountingInventoryPage> {
   }
 }
 
+/// 盘点托盘项
+///
+/// 使用说明：[data] 为托盘盘点数据，[screenWidth] 用于列宽自适应。
 class _CountingInventoryItem extends StatelessWidget {
   final InventoryPalletInfo data;
   final double screenWidth;

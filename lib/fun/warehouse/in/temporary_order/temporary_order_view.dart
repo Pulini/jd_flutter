@@ -16,6 +16,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'temporary_order_logic.dart';
 import 'temporary_order_state.dart';
 
+/// 临时订单列表页：查询临时订单并进入明细/收货
+///
+/// 使用说明：作为独立路由打开；普通端与手机端使用不同列表项布局。
 class TemporaryOrderPage extends StatefulWidget {
   const TemporaryOrderPage({super.key});
 
@@ -290,6 +293,9 @@ class _TemporaryOrderPageState extends State<TemporaryOrderPage> {
   }
 }
 
+/// 临时订单列表项（普通布局）
+///
+/// 使用说明：[index] 为行下标，[state]/[logic] 用于联动，[onQuery] 为查询回调。
 class _TmpOrderItem extends StatelessWidget {
   final int index;
   final TemporaryOrderState state;
@@ -451,6 +457,9 @@ class _TmpOrderItem extends StatelessWidget {
   }
 }
 
+/// 临时订单列表项（手机布局）
+///
+/// 使用说明：参数同 `_TmpOrderItem`，仅布局不同。
 class _TmpOrderPhoneItem extends StatelessWidget {
   final int index;
   final TemporaryOrderState state;
@@ -603,6 +612,7 @@ class _TmpOrderPhoneItem extends StatelessWidget {
   }
 }
 
+/// 临时订单明细子项（普通布局）
 class _TmpOrderSubItem extends StatelessWidget {
   final TemporaryOrderInfo data;
   final TemporaryOrderLogic logic;
@@ -705,6 +715,7 @@ class _TmpOrderSubItem extends StatelessWidget {
   }
 }
 
+/// 临时订单明细子项（手机布局）
 class _TmpOrderPhoneSubItem extends StatelessWidget {
   final TemporaryOrderInfo data;
   final TemporaryOrderLogic logic;

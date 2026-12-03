@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'sap_picking_receipt_reversal_logic.dart';
 import 'sap_picking_receipt_reversal_state.dart';
 
+/// SAP 领料收货冲销页：查询领料记录并冲销收货
+///
+/// 使用说明：作为独立路由打开；冲销前二次确认，结果弹窗提示。
 class SapPickingReceiptReversalPage extends StatefulWidget {
   const SapPickingReceiptReversalPage({super.key});
 

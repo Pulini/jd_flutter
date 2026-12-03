@@ -17,6 +17,9 @@ import 'package:jd_flutter/widget/switch_button_widget.dart';
 import 'order_production_table_detail_view.dart';
 import 'order_production_table_tail_clean_view.dart';
 
+/// 订单生产排程表页：按订单展示生产进度
+///
+/// 使用说明：作为独立路由打开；可进入明细与尾数清理页。
 class OrderProductionTablePage extends StatefulWidget {
   const OrderProductionTablePage({super.key});
 

@@ -7,6 +7,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/picker/picker_controller.dart';
 import 'package:jd_flutter/widget/picker/picker_view.dart';
 
+/// 品质检验-色号列表页：查看/选择订单色号
+///
+/// 使用说明：作为独立路由打开；点击色号项进入颜色绑定或反色操作。
 class QualityInspectionColorListPage extends StatefulWidget {
   const QualityInspectionColorListPage({super.key});
 
@@ -73,6 +76,9 @@ class _QualityInspectionColorListPageState
   }
 }
 
+/// 色号订单项
+///
+/// 使用说明：[index] 为行下标，[state]/[logic] 用于联动刷新与操作。
 class _ColorOrderItem extends StatelessWidget {
   final int index;
   final QualityInspectionListState state;

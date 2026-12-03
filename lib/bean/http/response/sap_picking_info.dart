@@ -539,9 +539,10 @@ class PalletDetailInfo {
 }
 
 class PalletDetailItem1Info {
-  bool select=false;
+  RxBool select=false.obs;
 
   String? factoryNumber; //工厂  WERKS
+  String? factoryName; //工厂  NAME1_WRK
   String? warehouseNumber; //仓库  LGORT
   String? warehouseName; //仓库名 LGOBE
   String? location; //库位 ZLOCAL
@@ -559,9 +560,12 @@ class PalletDetailItem1Info {
   String? batch; //批次  CHARG
   double? quantity; //数量 MENGE
   String? unit; //单位 MEINS
+  String? customsDeclarationType;//ZCUSDECLARATYPE 报关形式
+  String? orderType;//ZISBD 单据类型
 
   PalletDetailItem1Info({
     this.factoryNumber,
+    this.factoryName,
     this.warehouseNumber,
     this.warehouseName,
     this.location,
@@ -579,10 +583,12 @@ class PalletDetailItem1Info {
     this.batch,
     this.quantity,
     this.unit,
+    this.customsDeclarationType,
   });
 
   PalletDetailItem1Info.fromJson(dynamic json) {
     factoryNumber = JsonParse.str(json['WERKS']);
+    factoryName = JsonParse.str(json['NAME1_WRK']);
     warehouseNumber = JsonParse.str(json['LGORT']);
     warehouseName = JsonParse.str(json['LGOBE']);
     location = JsonParse.str(json['ZLOCAL']);
@@ -600,11 +606,14 @@ class PalletDetailItem1Info {
     batch = JsonParse.str(json['CHARG']);
     quantity = JsonParse.toDouble(json['MENGE']);
     unit = JsonParse.str(json['MEINS']);
+    customsDeclarationType = JsonParse.str(json['ZCUSDECLARATYPE']);
+    orderType = JsonParse.str(json['ZISBD']);
   }
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['WERKS'] = factoryNumber;
+    map['NAME1_WRK'] = factoryName;
     map['LGORT'] = warehouseNumber;
     map['LGOBE'] = warehouseName;
     map['ZLOCAL'] = location;
@@ -622,6 +631,8 @@ class PalletDetailItem1Info {
     map['CHARG'] = batch;
     map['MENGE'] = quantity;
     map['MEINS'] = unit;
+    map['ZCUSDECLARATYPE'] = customsDeclarationType;
+    map['ZISBD'] = orderType;
     return map;
   }
 }
@@ -632,8 +643,6 @@ class PalletDetailItem2Info {
   String? location; //库位 ZLOCAL
   String? palletNumber; //托盘号  ZFTRAYNO
   String? factoryName; //NAME1_WRK  工厂名称
-  String? orderType;//ZISBD 单据类型
-  String? customsDeclarationType;//ZCUSDECLARATYPE 报关形式
   String? palletExistence; //托盘是否存在  空 托盘不存在、 X 托盘存在 ZTRAY_CFMRT1
   String? palletState; //托盘状态  空 托盘无货、 X 当前条件下有货、Y 托盘有货但不在当前查询条件下  ZTRAY_CFMRT2
 
@@ -643,8 +652,6 @@ class PalletDetailItem2Info {
     this.location,
     this.palletNumber,
     this.factoryName,
-    this.orderType,
-    this.customsDeclarationType,
     this.palletExistence,
     this.palletState,
   });
@@ -655,8 +662,6 @@ class PalletDetailItem2Info {
     location = JsonParse.str(json['ZLOCAL']);
     palletNumber = JsonParse.str(json['ZFTRAYNO']);
     factoryName = JsonParse.str(json['NAME1_WRK']);
-    orderType = JsonParse.str(json['ZISBD']);
-    customsDeclarationType = JsonParse.str(json['ZCUSDECLARATYPE']);
     palletExistence = JsonParse.str(json['ZTRAY_CFMRT1']);
     palletState = JsonParse.str(json['ZTRAY_CFMRT2']);
   }
@@ -668,8 +673,6 @@ class PalletDetailItem2Info {
     map['ZLOCAL'] = location;
     map['ZFTRAYNO'] = palletNumber;
     map['NAME1_WRK'] = factoryName;
-    map['ZISBD'] = orderType;
-    map['ZCUSDECLARATYPE'] = customsDeclarationType;
     map['ZTRAY_CFMRT1'] = palletExistence;
     map['ZTRAY_CFMRT2'] = palletState;
     return map;
@@ -690,7 +693,7 @@ class SapPalletDetailInfo {
     this.materialName,
     this.warehouseLocation,
     this.location,
-    this.labelCode,
+    this.labelNumber,
     this.palletNumber,
   });
 
@@ -702,7 +705,8 @@ class SapPalletDetailInfo {
   String? orderType;//ZISBD 单据类型
   String? customsDeclarationType;//ZCUSDECLARATYPE 报关形式
   String? palletNumber; //ZFTRAYNO 托盘号
-  String? labelCode; //BQID  贴标号
+  String? labelNumber; //BQID  贴标号
+  String? outBoxLabelNumber; //ZDBBQID  外箱贴标号
   String? location; //LGORT 存储位置
   String? warehouseLocation; //ZLOCAL  库位
   String? materialCode; //MATNR 物料编号
@@ -716,6 +720,7 @@ class SapPalletDetailInfo {
   double? quantity; //MENGE 数量
   String? unit; //MEINS 单位
   String? pieceNo; //ZPIECE_NO 件号
+  String? outBoxLabelPieceNo; //ZPIECE_NO_DB 外箱标件号
   String? supplierName; //NAME1_LIF 供应商
 
   SapPalletDetailInfo.fromJson(dynamic json) {
@@ -724,7 +729,8 @@ class SapPalletDetailInfo {
     orderType = JsonParse.str(json['ZISBD']);
     customsDeclarationType = JsonParse.str(json['ZCUSDECLARATYPE']);
     palletNumber = JsonParse.str(json['ZFTRAYNO']);
-    labelCode = JsonParse.str(json['BQID']);
+    labelNumber = JsonParse.str(json['BQID']);
+    outBoxLabelNumber = JsonParse.str(json['ZDBBQID']);
     location = JsonParse.str(json['LGORT']);
     warehouseLocation = JsonParse.str(json['ZLOCAL']);
     materialCode = JsonParse.str(json['MATNR']);
@@ -738,6 +744,7 @@ class SapPalletDetailInfo {
     quantity = JsonParse.toDouble(json['MENGE']);
     unit = JsonParse.str(json['MEINS']);
     pieceNo = JsonParse.str(json['ZPIECE_NO']);
+    outBoxLabelPieceNo = JsonParse.str(json['ZPIECE_NO_DB']);
     supplierName = JsonParse.str(json['NAME1_LIF']);
     pickQty=quantity??0;
   }
@@ -749,7 +756,8 @@ class SapPalletDetailInfo {
     map['ZISBD'] = orderType;
     map['ZCUSDECLARATYPE'] = customsDeclarationType;
     map['ZFTRAYNO'] = palletNumber;
-    map['BQID'] = labelCode;
+    map['ZDBBQID'] = outBoxLabelNumber;
+    map['BQID'] = labelNumber;
     map['LGORT'] = location;
     map['ZLOCAL'] = warehouseLocation;
     map['MATNR'] = materialCode;
@@ -763,9 +771,16 @@ class SapPalletDetailInfo {
     map['MENGE'] = quantity;
     map['MEINS'] = unit;
     map['ZPIECE_NO'] = pieceNo;
+    map['ZPIECE_NO_DB'] = outBoxLabelPieceNo;
     map['NAME1_LIF'] = supplierName;
     return map;
   }
+
+  bool isOutBoxLabel() =>
+      outBoxLabelNumber?.isEmpty == true &&
+          materialCode?.isEmpty == true &&
+          materialName?.isEmpty == true;
+  bool isExisted(String code) => labelNumber == code || outBoxLabelNumber == code;
 }
 
 class DistributableInfo {
@@ -793,10 +808,10 @@ class PickingOrderMaterialInfo {
     List<SapProductionPickingDetailOrderInfo> data,
     bool isSelect,
   ) {
-    dispatchNumber = data[0].dispatchNumber ?? '';
-    machineNumber = data[0].machineNumber ?? '';
-    process = data[0].process ?? '';
-    dispatchDate = data[0].dispatchDate ?? '';
+    dispatchNumber = data.first.dispatchNumber ?? '';
+    machineNumber = data.first.machineNumber ?? '';
+    process = data.first.process ?? '';
+    dispatchDate = data.first.dispatchDate ?? '';
     groupBy(data, (v) => v.materialNumber).forEach((k, v) {
       var pickQty = 0.0;
       var remainder = 0.0;
@@ -806,18 +821,18 @@ class PickingOrderMaterialInfo {
             (it.demandQty.sub(it.deliveryQty ?? 0)).sub(it.lineStock ?? 0));
       }
       var material = SapProductionPickingDetailOrderInfo(
-        orderType: v[0].orderType,
-        process: v[0].process,
-        dispatchNumber: v[0].dispatchNumber,
-        dispatchLineNumber: v[0].dispatchLineNumber,
-        location: v[0].location,
-        beyondFlag: v[0].beyondFlag,
-        basicUnit: v[0].basicUnit,
-        materialNumber: v[0].materialNumber,
-        materialName: v[0].materialName,
-        typeBody: v[0].typeBody,
-        commonUnit: v[0].commonUnit,
-        lineStock: v[0].lineStock,
+        orderType: v.first.orderType,
+        process: v.first.process,
+        dispatchNumber: v.first.dispatchNumber,
+        dispatchLineNumber: v.first.dispatchLineNumber,
+        location: v.first.location,
+        beyondFlag: v.first.beyondFlag,
+        basicUnit: v.first.basicUnit,
+        materialNumber: v.first.materialNumber,
+        materialName: v.first.materialName,
+        typeBody: v.first.typeBody,
+        commonUnit: v.first.commonUnit,
+        lineStock: v.first.lineStock,
       )..select = !isSelect;
       materialList.add(material);
       remainderList.add(remainder);

@@ -340,6 +340,7 @@ class DeliveryOrderLogic extends GetxController {
           if (data.item2!.first.palletExistence == 'X') {
             switch (data.item2!.first.palletState) {
               case '':
+                state.targetPalletLabels=data.item1??[];
                 state.palletNumber.value = code;
                 break;
               case 'X':
@@ -347,6 +348,7 @@ class DeliveryOrderLogic extends GetxController {
                     content:
                     'production_scan_warehouse_pallet_has_goods'.tr,
                     confirm: () {
+                      state.targetPalletLabels=data.item1??[];
                       state.palletNumber.value = code;
                     }
                 );
@@ -406,9 +408,55 @@ class DeliveryOrderLogic extends GetxController {
           content: 'delivery_order_label_check_order_not_have_this_label'.tr);
       return;
     }
+
     if (state.palletNumber.value.isNotEmpty) {
+
+      var differentFactory = <String>[];
+      var differentOrderType = <String>[];
+      var differentCustomsDeclarationType = <String>[];
+      for(var label in labels){
+        if (!differentFactory.contains(label.factoryName)) {
+          differentFactory.add(label.factoryName??'');
+        }
+        if (!differentOrderType.contains(label.orderType)) {
+          differentOrderType.add(label.orderType??'');
+        }
+        if (!differentCustomsDeclarationType.contains(label.customsDeclarationType)) {
+          differentCustomsDeclarationType.add(label.customsDeclarationType??'');
+        }
+      }
+      for (var tLabel in state.targetPalletLabels) {
+        if (!differentFactory.contains(tLabel.factoryName)) {
+          differentFactory.add(tLabel.factoryName??'');
+        }
+        if (!differentOrderType.contains(tLabel.orderType)) {
+          differentOrderType.add(tLabel.orderType??'');
+        }
+        if (!differentCustomsDeclarationType.contains(tLabel.customsDeclarationType)) {
+          differentCustomsDeclarationType.add(tLabel.customsDeclarationType??'');
+        }
+      }
+      if (differentFactory.length > 1) {
+        errorDialog(
+          content: 'delivery_order_label_factory_mismatch'.tr
+        );
+        return;
+      }
+      if (differentOrderType.length > 1) {
+        errorDialog(
+          content: 'delivery_order_label_order_type_mismatch'.tr,
+        );
+        return;
+      }
+      if (differentCustomsDeclarationType.length > 1) {
+        errorDialog(
+          content: 'delivery_order_label_customs_type_mismatch'.tr,
+        );
+        return;
+      }
+
       var scannedChecked = state.scannedLabelList.where((v) =>
-          v.isChecked.value && v.palletNo.value == state.palletNumber.value);
+      v.isChecked.value && v.palletNo.value == state.palletNumber.value);
       if (scannedChecked.isNotEmpty) {
         var differentFactory = <DeliveryOrderLabelInfo>[];
         var differentOrderType = <DeliveryOrderLabelInfo>[];
@@ -416,13 +464,16 @@ class DeliveryOrderLogic extends GetxController {
         for (var l in labels) {
           if (l.factoryName != scannedChecked.first.factoryName) {
             differentFactory.add(l);
-          } else if (l.orderType != scannedChecked.first.orderType) {
+          }
+          if (l.orderType != scannedChecked.first.orderType) {
             differentOrderType.add(l);
-          } else if (l.customsDeclarationType !=
+          }
+          if (l.customsDeclarationType !=
               scannedChecked.first.customsDeclarationType) {
             differentCustomsDeclarationType.add(l);
           }
         }
+
         if (differentFactory.isNotEmpty) {
           errorDialog(
             content:

@@ -6,6 +6,10 @@ import 'package:jd_flutter/utils/web_api.dart';
 
 import 'picker_item.dart';
 
+/// 选择器数据源类型（决定默认按钮文案与拉取数据的接口）
+///
+/// 使用说明：业务侧一般无需直接传该值，而是在使用具体控制器时通过 `super(PickerType.xxx)` 指定；
+/// [ghost] 为占位类型（无数据、按钮显示默认文案）。
 enum PickerType {
   ghost,
   sapSupplier,
@@ -31,14 +35,30 @@ enum PickerType {
   endDate,
   mesStockList,
   mesBillStockList,
+  mesProductionStockList,
   sapDestination,
   sapDivision
 }
 
+/// 选择器控制器基类：负责按 [PickerType] 拉取候选数据并提供默认按钮文案
+///
+/// 使用说明：
+/// - 一般不直接使用，业务代码用其子类：[OptionsPickerController]、[LinkOptionsPickerController]、
+///   [DatePickerController]、[CheckBoxPickerController]；
+/// - [getButtonName] 会根据类型返回多语言按钮文案（如「供应商」「工厂」），
+///   子类可用 `buttonName` 覆盖；
+/// - [hasAll] 为 true 时会在候选列表首位插入「全部」选项；
+/// - [getDataList] 按类型分发到对应的 `getXxx()` 接口方法，子类通过 `getData` 传入自定义取数逻辑。
 abstract class PickerController {
+  /// 数据源类型（默认文案与默认取数依据）
   late PickerType pickerType;
+
+  /// 是否在候选列表首位加入「全部」选项
   late bool hasAll;
 
+  /// 创建控制器
+  ///
+  /// [pickerType] 数据源类型；[hasAll] 是否加入「全部」选项，默认 false。
   PickerController(this.pickerType, {this.hasAll = false});
 
   String getButtonName() {
@@ -88,6 +108,8 @@ abstract class PickerController {
       case PickerType.mesStockList:
         return 'picker_type_mes_stock_list'.tr;
       case PickerType.mesBillStockList:
+        return 'picker_type_order_stock_list'.tr;
+      case PickerType.mesProductionStockList:
         return 'picker_type_order_stock_list'.tr;
       case PickerType.sapDestination:
         return 'picker_type_sap_destination'.tr;
@@ -140,6 +162,8 @@ abstract class PickerController {
         return getMesStockList();
       case PickerType.mesBillStockList:
         return getOrderStockList();
+      case PickerType.mesProductionStockList:
+        return getProductionStockList();
       case PickerType.sapDestination:
         return getSapDestination();
       case PickerType.sapDivision:
@@ -155,7 +179,8 @@ abstract class PickerController {
     if (response.resultCode == resultSuccess) {
       try {
         List<PickerItem> list = [
-          if (hasAll) PickerSapSupplier(name: 'common_all'.tr, supplierNumber: '')
+          if (hasAll)
+            PickerSapSupplier(name: 'common_all'.tr, supplierNumber: '')
         ];
         list.addAll(await compute(
           parseJsonToList,
@@ -254,7 +279,8 @@ abstract class PickerController {
       try {
         List<PickerItem> list = [
           if (hasAll)
-            PickerSapDepartment(name: 'common_all'.tr, departmentId: 0, number: '')
+            PickerSapDepartment(
+                name: 'common_all'.tr, departmentId: 0, number: '')
         ];
         list.addAll(await compute(
           parseJsonToList,
@@ -280,7 +306,8 @@ abstract class PickerController {
       try {
         List<PickerItem> list = [
           if (hasAll)
-            PickerMesWorkShop(name: 'common_all'.tr, number: '', processFlowId: 0)
+            PickerMesWorkShop(
+                name: 'common_all'.tr, number: '', processFlowId: 0)
         ];
         list.addAll(await compute(
           parseJsonToList,
@@ -309,7 +336,8 @@ abstract class PickerController {
       try {
         List<PickerItem> list = [
           if (hasAll)
-            PickerMesDepartment(name: 'common_all'.tr, number: '', departmentId: 0)
+            PickerMesDepartment(
+                name: 'common_all'.tr, number: '', departmentId: 0)
         ];
         list.addAll(await compute(
           parseJsonToList,
@@ -336,7 +364,11 @@ abstract class PickerController {
         List<PickerItem> list = [
           if (hasAll)
             PickerMesOrganization(
-                itemId: 0, code: '', name: 'common_all'.tr, number: '', adminOrganizeId: 0)
+                itemId: 0,
+                code: '',
+                name: 'common_all'.tr,
+                number: '',
+                adminOrganizeId: 0)
         ];
         list.addAll(await compute(
           parseJsonToList,
@@ -414,7 +446,8 @@ abstract class PickerController {
     if (response.resultCode == resultSuccess) {
       try {
         List<PickerItem> list = [
-          if (hasAll) PickerMesProductionReportType(itemID: 0, itemName: 'common_all'.tr)
+          if (hasAll)
+            PickerMesProductionReportType(itemID: 0, itemName: 'common_all'.tr)
         ];
         list.addAll(await compute(
           parseJsonToList,
@@ -482,7 +515,8 @@ abstract class PickerController {
       try {
         List<PickerItem> list = [
           if (hasAll)
-            PickerSapWorkCenterNew(name: 'common_all'.tr, number: '', departmentID: -1)
+            PickerSapWorkCenterNew(
+                name: 'common_all'.tr, number: '', departmentID: -1)
         ];
         list.addAll(await compute(
           parseJsonToList,
@@ -698,11 +732,28 @@ abstract class PickerController {
   }
 
   //获取单据对应仓库列表
-  Future getOrderStockList() async {
-    var response = await httpGet(method: webApiPickerOrderStockList, params: {
-      'UserID': userInfo?.userID,
-      'ReportType': 1,
-    });
+  Future getOrderStockList() async => _formatMesStockData(
+        await httpGet(
+          method: webApiPickerOrderStockList,
+          params: {
+            'UserID': userInfo?.userID,
+            'ReportType': 1,
+          },
+        ),
+      );
+
+  //获取生产扫码入库对应仓库列表
+  Future getProductionStockList() async => _formatMesStockData(
+        await httpGet(
+          method: webApiPickerOrderStockList,
+          params: {
+            'UserID': userInfo?.userID,
+            'ReportType': 106,
+          },
+        ),
+      );
+
+  Future _formatMesStockData(BaseData response) async {
     if (response.resultCode == resultSuccess) {
       try {
         List<PickerItem> list = [];
@@ -755,7 +806,8 @@ abstract class PickerController {
     if (response.resultCode == resultSuccess) {
       try {
         List<PickerItem> list = [
-          if (hasAll) PickerSapDivision(divisionId: '', divisionName: 'common_none'.tr)
+          if (hasAll)
+            PickerSapDivision(divisionId: '', divisionName: 'common_none'.tr)
         ];
         list.addAll(await compute(
           parseJsonToList,
@@ -775,24 +827,72 @@ abstract class PickerController {
   }
 }
 
+/// 单列选择器控制器（配合 `OptionsPicker` 使用）
+///
+/// 使用说明：
+/// - 创建时不会立刻请求数据，`OptionsPicker` 构造时才调用 [getData]；
+/// - [saveKey] 非空时按选项 `pickerId()` 持久化上次选择，下次进入自动回选；
+/// - [initId] 非空时优先按该编号定位选中项（优先级高于 [saveKey] 的缓存值）；
+/// - [onSelected] 在初始化/回选时触发一次，[onChanged] 在用户主动切换时触发；
+/// - [search] 按 `toShow()` 做忽略大小写的包含匹配。
+///
+/// 示例：
+/// ```dart
+/// final factoryPicker = OptionsPickerController(
+///   PickerType.sapFactory,
+///   saveKey: 'sap_factory',
+///   onChanged: (item) => query(),
+/// );
+/// ```
 class OptionsPickerController extends PickerController {
+  /// 当前选中项名称（响应式，可直接展示）
   var selectedName = ''.obs;
+
+  /// 当前选中项编号（响应式）
   var selectedId = ''.obs;
+
+  /// 加载中/加载失败的提示文案（空串表示有数据或加载成功）
   var loadingError = ''.obs;
+
+  /// 是否可用，false 时 `OptionsPicker` 点击不响应且按钮置灰
   var enable = true.obs;
+
+  /// 当前搜索关键字
   String searchText = '';
+
+  /// 本地持久化 key，为空表示不缓存选择
   final String? saveKey;
+
+  /// 自定义按钮文字，为空时按 [pickerType] 生成多语言文案
   final String? buttonName;
+
+  /// 自定义取数逻辑，返回 `List<PickerItem>` 或错误文案 String；为空走默认接口
   final Future Function()? dataList;
+
+  /// 全量候选数据
   List<PickerItem> pickerData = [];
+
+  /// 当前展示（过滤后）的候选数据
   RxList<PickerItem> pickerItems = <PickerItem>[].obs;
+
+  /// 当前选中项在 `pickerData` 中的下标
   var selectItem = 0;
+
+  /// 用户主动切换选项后的回调
   final Function(PickerItem)? onChanged;
+
+  /// 初始化/回选完成时的回调（含首次加载）
   final Function(PickerItem)? onSelected;
+
+  /// 期望初始选中的编号
   String initId;
 
+  /// 数据是否已就绪（有候选项）
   bool isReady() => pickerItems.isNotEmpty;
 
+  /// 创建单列选择器控制器
+  ///
+  /// [pickerType] 数据源类型；[hasAll] 是否加「全部」；其余参数见各字段说明。
   OptionsPickerController(
     super.pickerType, {
     super.hasAll,
@@ -874,23 +974,65 @@ class OptionsPickerController extends PickerController {
   }
 }
 
+/// 二级联动选择器控制器（配合 `LinkOptionsPicker` 使用）
+///
+/// 使用说明：
+/// - 数据项需为 `LinkPickerItem`（主项带 `subList()` 子项）；
+/// - [pickerItems1] 为主项列表，[pickerItems2] 为当前主项下的子项列表；
+/// - 选中结果通过 [onChanged] / [onSelected] 以「主项 + 子项」两个参数抛出；
+/// - [saveKey] 同时缓存主项与子项编号，下次进入自动回选。
+///
+/// 示例：
+/// ```dart
+/// final fwPicker = LinkOptionsPickerController(
+///   PickerType.sapFactoryWarehouse,
+///   saveKey: 'factory_warehouse',
+/// );
+/// ```
 class LinkOptionsPickerController extends PickerController {
+  /// 当前选中项名称（响应式展示用）
   var selectedName = ''.obs;
+
+  /// 加载提示/错误文案
   var loadingError = ''.obs;
+
+  /// 是否可用
   var enable = true.obs;
+
+  /// 全量主项数据
   List<LinkPickerItem> pickerData = [];
+
+  /// 主项列表（响应式，随搜索变化）
   RxList<PickerItem> pickerItems1 = <PickerItem>[].obs;
+
+  /// 当前主项对应的子项列表
   RxList<PickerItem> pickerItems2 = <PickerItem>[].obs;
+
+  /// 搜索关键字
   String searchText = '';
+
+  /// 当前主项下标
   var selectItem1 = 0;
+
+  /// 当前子项下标
   var selectItem2 = 0;
 
+  /// 本地持久化 key
   final String? saveKey;
+
+  /// 自定义按钮文字
   final String? buttonName;
+
+  /// 自定义取数逻辑
   final Future? dataList;
+
+  /// 用户切换后的回调（主项, 子项）
   final Function(PickerItem, PickerItem)? onChanged;
+
+  /// 初始化/回选完成回调（主项, 子项）
   final Function(PickerItem, PickerItem)? onSelected;
 
+  /// 数据是否已就绪
   bool isReady() => pickerData.isNotEmpty;
 
   LinkOptionsPickerController(
@@ -1020,19 +1162,56 @@ class LinkOptionsPickerController extends PickerController {
   }
 }
 
+/// 日期选择控制器（配合 `DatePicker` 使用）
+///
+/// 使用说明：
+/// - 默认可选区间为「去年今天 ~ 今天+7 天」，可通过 [firstDate]/[lastDate] 覆盖；
+/// - [initDate] 传毫秒时间戳时优先作为初始值；否则读取 [saveKey] 缓存，都没有则用当前时间；
+/// - 若初始值早于 [firstDate]，会自动收敛到 [firstDate]；
+/// - [onSelected] 在构造完成时触发一次，[onChanged] 在用户选择后触发；
+/// - 提供 `getDateFormatYMD()` / `getDateFormatSapYMD()` 便于取格式化字符串。
+///
+/// 示例：
+/// ```dart
+/// final startPicker = DatePickerController(
+///   PickerType.startDate,
+///   saveKey: 'query_start_date',
+///   lastDate: DateTime.now(),
+/// );
+/// ```
 class DatePickerController extends PickerController {
+  /// 当前选中的日期（响应式）
   Rx<DateTime> pickDate = DateTime.now().obs;
+
+  /// 是否可用
   var enable = true.obs;
+
+  /// 本地持久化 key（毫秒时间戳）
   final String? saveKey;
+
+  /// 最小可选日期，默认一年前
   DateTime firstDate = DateTime(
       DateTime.now().year - 1, DateTime.now().month, DateTime.now().day);
+
+  /// 最大可选日期，默认今天 +7 天
   DateTime lastDate = DateTime(
       DateTime.now().year, DateTime.now().month, DateTime.now().day + 7);
+
+  /// 自定义按钮文字
   final String? buttonName;
+
+  /// 初始日期（毫秒时间戳），为 0 时读取缓存
   int initDate;
+
+  /// 用户选择后的回调
   Function(DateTime)? onChanged;
+
+  /// 初始化完成时的回调
   Function(DateTime)? onSelected;
 
+  /// 创建日期选择控制器
+  ///
+  /// [pickerType] 一般为 `PickerType.date/startDate/endDate`；其余参数见各字段说明。
   DatePickerController(
     super.pickerType, {
     this.saveKey,
@@ -1090,21 +1269,62 @@ class DatePickerController extends PickerController {
   }
 }
 
+/// 多选选择器控制器（配合 `CheckBoxPicker` 使用）
+///
+/// 使用说明：
+/// - 候选项需为 `PickerMesMoldingPackArea`（内部带可变 `isChecked` 标记）；
+/// - [selectedIds] 保存已选项编号列表，[selectedText] 用于按钮上展示已选名称（空格拼接）；
+/// - [saveKey] 非空时按编号列表持久化；首次加载无缓存时会默认勾选第一项；
+/// - 支持全选/取消全选（[refreshCheckedList]）与单项勾选（[refreshCheckedItem]）；
+/// - 注意：`select()` 在未勾选任何项时会因截取字符串抛异常，调用前请保证至少一项被选中。
+///
+/// 示例：
+/// ```dart
+/// final packAreaPicker = CheckBoxPickerController(
+///   PickerType.mesMoldingPackAreaReportType,
+///   saveKey: 'pack_area',
+/// );
+/// ```
 class CheckBoxPickerController extends PickerController {
+  /// 是否全选（响应式，驱动全选按钮状态）
   var isSelectAll = false.obs;
+
+  /// 已选项名称拼接文本（响应式，展示在按钮上）
   var selectedText = 'CheckBox'.obs;
+
+  /// 已选项编号列表
   var selectedIds = <String>[];
+
+  /// 加载提示/错误文案
   var loadingError = ''.obs;
+
+  /// 是否可用
   var enable = true.obs;
+
+  /// 全量候选数据
   var checkboxData = <PickerItem>[];
+
+  /// 当前展示（过滤后）的候选数据
   var checkboxItems = <PickerItem>[].obs;
 
+  /// 本地持久化 key
   final String? saveKey;
+
+  /// 自定义按钮文字
   final String? buttonName;
+
+  /// 自定义取数逻辑
   final Future? dataList;
+
+  /// 用户确认后的回调，参数为已选编号列表
   final Function(List<String>)? onChanged;
+
+  /// 初始化/回选完成回调，参数为已选编号列表
   final Function(List<String>)? onSelected;
 
+  /// 创建多选控制器
+  ///
+  /// [pickerType] 数据源类型；其余参数见各字段说明。
   CheckBoxPickerController(
     super.pickerType, {
     this.saveKey,

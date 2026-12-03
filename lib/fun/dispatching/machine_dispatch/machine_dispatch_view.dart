@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/feishu_authorize.dart';
 import 'machine_dispatch_logic.dart';
 
+/// 机台派工页：扫描机台/工单完成派工
+///
+/// 使用说明：作为独立路由打开；可进入派工报表、交接与历史记录页。
 class MachineDispatchPage extends StatefulWidget {
   const MachineDispatchPage({super.key});
 

@@ -5,6 +5,9 @@ import 'package:jd_flutter/utils/extension_util.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 机台派工-历史记录页：查看历史派工记录
+///
+/// 使用说明：作为独立路由打开；点击记录进入明细页。
 class MachineDispatchHistoryPage extends StatefulWidget {
   const MachineDispatchHistoryPage({super.key});
 
@@ -66,6 +69,9 @@ class _MachineDispatchHistoryPageState
   }
 }
 
+/// 机台派工-历史记录明细页
+///
+/// 使用说明：作为独立路由打开；展示单条历史派工的全部明细。
 class MachineDispatchHistoryDetailPage extends StatefulWidget {
   const MachineDispatchHistoryDetailPage({super.key});
 

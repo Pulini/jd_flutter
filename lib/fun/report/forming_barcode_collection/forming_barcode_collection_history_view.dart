@@ -5,6 +5,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 
 import 'forming_barcode_collection_logic.dart';
 
+/// 成型条码采集-历史记录页：查看已采集的条码记录
+///
+/// 使用说明：作为独立路由打开，复用采集页的 logic/state。
 class FormingBarcodeCollectionHistoryPage extends StatefulWidget {
   const FormingBarcodeCollectionHistoryPage({super.key});
 

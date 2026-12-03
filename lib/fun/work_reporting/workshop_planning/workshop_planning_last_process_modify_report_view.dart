@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 末道工序-修改报工页：修改已报工的物料/工序/人员数量
+///
+/// 使用说明：作为独立路由打开，复用 `WorkshopPlanningLogic`；保存后返回上一页。
 class LastProcessModifyReportPage extends StatefulWidget {
   const LastProcessModifyReportPage({super.key});
 
@@ -173,6 +176,9 @@ class _LastProcessModifyReportPageState
   }
 }
 
+/// 修改报工-物料项
+///
+/// 使用说明：[data] 为物料报工数据，[logic] 用于联动刷新。
 class _ModifyReportMaterialItem extends StatefulWidget {
   final LastProcessReportMaterialInfo data;
   final WorkshopPlanningLogic logic;
@@ -238,6 +244,9 @@ class _ModifyReportMaterialItemState
   }
 }
 
+/// 修改报工-工序项
+///
+/// 使用说明：[data] 为末道工序报工信息。
 class _ModifyReportProcessItem extends StatelessWidget {
   final WorkshopPlanningLastProcessInfo data;
 
@@ -327,6 +336,9 @@ class _ModifyReportProcessItem extends StatelessWidget {
   }
 }
 
+/// 修改报工-人员项
+///
+/// 使用说明：[data] 为人员报工数据，[logic] 用于联动刷新。
 class _ModifyReportWorkerItem extends StatefulWidget {
   final WorkshopPlanningWorkerInfo data;
   final WorkshopPlanningLogic logic;

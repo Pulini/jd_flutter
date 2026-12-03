@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 import 'package:rotated_corner_decoration/rotated_corner_decoration.dart';
 
+/// 工序派工单列表页：查询派工单并进入明细
+///
+/// 使用说明：作为独立路由打开（内部 `Get.put(ProcessDispatchLogic())`）。
 class ProcessDispatchPage extends StatefulWidget {
   const ProcessDispatchPage({super.key});
 

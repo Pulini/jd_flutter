@@ -14,6 +14,9 @@ import 'package:jd_flutter/widget/worker_check_widget.dart';
 import 'sale_scan_out_warehouse_logic.dart';
 import 'sale_scan_out_warehouse_state.dart';
 
+/// 销售扫码出库页：扫描销售出库单条码完成出库
+///
+/// 使用说明：作为独立路由打开；扫码去重与提交在 `SaleScanOutWarehouseLogic`。
 class SaleScanOutWarehousePage extends StatefulWidget {
   const SaleScanOutWarehousePage({super.key});
 
@@ -22,6 +25,7 @@ class SaleScanOutWarehousePage extends StatefulWidget {
       _SaleScanOutWarehousePageState();
 }
 
+/// 销售扫码出库页状态：维护扫码列表与出库提交
 class _SaleScanOutWarehousePageState extends State<SaleScanOutWarehousePage> {
   final SaleScanOutWarehouseLogic logic = Get.put(SaleScanOutWarehouseLogic());
   final SaleScanOutWarehouseState state =

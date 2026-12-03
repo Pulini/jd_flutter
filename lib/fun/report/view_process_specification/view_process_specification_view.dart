@@ -8,6 +8,9 @@ import 'package:jd_flutter/widget/web_page.dart';
 
 import 'view_process_specification_logic.dart';
 
+/// 查看工序规格页：按工序展示作业规格（工艺参数）
+///
+/// 使用说明：作为独立路由打开（内部 `Get.put(ViewProcessSpecificationLogic())`）；内容只读。
 class ViewProcessSpecificationPage extends StatefulWidget {
   const ViewProcessSpecificationPage({super.key});
 

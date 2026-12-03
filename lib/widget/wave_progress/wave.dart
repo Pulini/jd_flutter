@@ -2,11 +2,24 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+/// 波浪填充动画（液面效果），作为液体进度条的底层绘制单元
+///
+/// 使用说明：
+/// - [value] 为液面高度比例（0.0 ~ 1.0），为 null 时按 0 处理；
+/// - [color] 液体颜色；[direction] 波浪流动方向（横向/纵向）；
+/// - 内部 `AnimationController` 以 2 秒循环往复，无需手动驱动；
+/// - 一般由 `CircularProgress` / `LinearProgress` / `CustomProgress` 内部使用，不建议直接嵌入页面。
 class Wave extends StatefulWidget {
+  /// 填充比例 0.0 ~ 1.0（为 null 视为 0）
   final double? value;
+
+  /// 液体颜色
   final Color color;
+
+  /// 波浪流动方向
   final Axis direction;
 
+  /// 创建波浪填充
   const Wave({
     super.key,
     required this.value,
@@ -18,6 +31,7 @@ class Wave extends StatefulWidget {
   State<Wave> createState() => _WaveState();
 }
 
+/// 波浪动画状态：驱动 2 秒循环动画，把动画值传给裁剪器实现流动感
 class _WaveState extends State<Wave> with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
 
@@ -59,6 +73,7 @@ class _WaveState extends State<Wave> with SingleTickerProviderStateMixin {
   }
 }
 
+/// 波浪裁剪器：按 [value] 计算液面高度，并按 [animationValue] 与正弦曲线生成起伏波形
 class _WaveClipper extends CustomClipper<Path> {
   final double animationValue;
   final double? value;

@@ -8,6 +8,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// 水电超耗页：录入并上报水电超耗数据
+///
+/// 使用说明：作为独立路由打开；可进入超耗处理列表页。
 class HydroelectricExcessPage extends StatefulWidget {
   const HydroelectricExcessPage({super.key});
 

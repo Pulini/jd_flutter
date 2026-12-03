@@ -8,6 +8,9 @@ import 'package:jd_flutter/fun/warehouse/in/sap_purchase_stock_in/sap_purchase_s
 import 'package:jd_flutter/utils/extension_util.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 
+/// SAP 采购入库-送货单核对页：核对送货单与实际收货
+///
+/// 使用说明：作为独立路由打开；核对通过后回到入库页继续提交。
 class SapPurchaseStockInCheckPage extends StatefulWidget {
   const SapPurchaseStockInCheckPage({super.key});
 

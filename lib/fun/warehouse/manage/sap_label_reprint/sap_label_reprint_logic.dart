@@ -40,12 +40,31 @@ class SapLabelReprintLogic extends GetxController {
   void printLabel() {
     var selected = state.labelList.where((v) => v.isSelected.value).toList();
     if (selected.isNotEmpty) {
-      Get.to(() => PreviewWebLabelList(
-            labelCodes: selected.map((v) =>{
-              'BQID':v.labelID ?? '',
-              'ZBQLX':v.labelType ?? '',
-            }).toList(),
-          ));
+      var list = selected
+          .map((v) => {'BQID': v.labelID ?? '', 'ZBQLX': v.labelType ?? ''})
+          .toList();
+      if (selected.any((v) => v.isBoxLabel)) {
+        askDialog(
+          title: 'sap_label_reprint_print_options'.tr,
+          content: 'sap_label_reprint_print_material_confirm'.tr,
+          confirmText: 'sap_label_reprint_yes'.tr,
+          confirm: () => Get.to(
+            () => PreviewWebLabelList(
+              labelCodes: list,
+              hasMaterialList: 1,
+            ),
+          ),
+          cancelText: 'sap_label_reprint_no'.tr,
+          cancel: () => Get.to(
+            () => PreviewWebLabelList(
+              labelCodes: list,
+              hasMaterialList: 0,
+            ),
+          ),
+        );
+      } else {
+        Get.to(() => PreviewWebLabelList(labelCodes: list, hasMaterialList: 0));
+      }
     } else {
       errorDialog(content: 'sap_label_reprint_no_printable_label'.tr);
     }
@@ -56,7 +75,9 @@ class SapLabelReprintLogic extends GetxController {
       state.labelList.every((v) => v.isSelected.value);
 
   void cleanLabels() {
-    askDialog(content: 'sap_label_reprint_clear_labels_confirm'.tr, confirm: () => state.labelList.clear());
+    askDialog(
+        content: 'sap_label_reprint_clear_labels_confirm'.tr,
+        confirm: () => state.labelList.clear());
   }
 
   void selectAll(bool isSelect) {

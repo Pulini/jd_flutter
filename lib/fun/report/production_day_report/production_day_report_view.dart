@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/spinner_widget.dart';
 
 import 'production_day_report_logic.dart';
 
+/// 生产日报表页：按日统计产量与目标
+///
+/// 使用说明：作为独立路由打开；日期区间由 `DatePickerController` 选择。
 class ProductionDayReportPage extends StatefulWidget {
   const ProductionDayReportPage({super.key});
 

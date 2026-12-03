@@ -15,6 +15,9 @@ import 'package:jd_flutter/utils/extension_util.dart';
 import 'new_carton_label_scan_logic.dart';
 import 'new_carton_label_scan_state.dart';
 
+/// 新箱标签扫描页：扫描外箱/内箱标签完成装箱（新版接口）
+///
+/// 使用说明：作为独立路由打开；含尾数清理、结案、优先级与进度入口。
 class NewCartonLabelScanPage extends StatefulWidget {
   const NewCartonLabelScanPage({super.key});
 
@@ -477,6 +480,9 @@ class _NewCartonLabelScanPageState extends State<NewCartonLabelScanPage> {
   }
 }
 
+/// 内箱标签项（新版箱标扫描主页面）
+///
+/// 使用说明：[data] 为箱内标签尺寸明细数据。
 class _CartonInsideLabelItem extends StatelessWidget {
   final LinkDataSizeNewList data;
 

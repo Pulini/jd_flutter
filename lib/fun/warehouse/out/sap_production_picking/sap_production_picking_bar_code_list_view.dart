@@ -4,6 +4,9 @@ import 'package:jd_flutter/fun/warehouse/out/sap_production_picking/sap_producti
 import 'package:jd_flutter/fun/warehouse/out/sap_production_picking/sap_production_picking_state.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 
+/// SAP 生产领料-已扫条码列表页
+///
+/// 使用说明：作为独立路由打开；展示本次已扫描条码清单。
 class BarCodeListPage extends StatefulWidget {
   const BarCodeListPage({super.key});
 
@@ -11,6 +14,7 @@ class BarCodeListPage extends StatefulWidget {
   State<BarCodeListPage> createState() => _BarCodeListPageState();
 }
 
+/// 已扫条码列表页状态：维护条码列表
 class _BarCodeListPageState extends State<BarCodeListPage> {
   final SapProductionPickingLogic logic = Get.find<SapProductionPickingLogic>();
   final SapProductionPickingState state =

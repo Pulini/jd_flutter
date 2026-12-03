@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'carton_label_scan_logic.dart';
 import 'carton_label_scan_state.dart';
 
+/// 箱标签扫描-尾数清理扫码页：逐张扫描需要清理的尾数箱标
+///
+/// 使用说明：作为独立路由打开；扫描到的内箱标签会累加到清理列表。
 class CartonLabelScanClearTailDetailPage extends StatefulWidget {
   const CartonLabelScanClearTailDetailPage({super.key});
 
@@ -163,6 +166,9 @@ class _CartonLabelScanClearTailDetailPageState
   }
 }
 
+/// 内箱标签项（尾数清理用）
+///
+/// 使用说明：[data] 为箱内标签尺寸明细数据。
 class _CartonInsideLabelItem extends StatelessWidget {
   final MantissaDataSizeList data;
 

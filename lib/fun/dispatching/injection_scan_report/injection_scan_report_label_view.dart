@@ -4,6 +4,9 @@ import 'package:jd_flutter/bean/http/response/show_process_barcode_info.dart';
 import 'package:jd_flutter/fun/dispatching/injection_scan_report/injection_scan_report_logic.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 
+/// 注塑扫码报工-标签页：查看并打印本次生成的标签
+///
+/// 使用说明：作为独立路由打开，复用 `InjectionScanReportLogic`。
 class InjectionScanReportLabelPage extends StatefulWidget {
   const InjectionScanReportLabelPage({super.key});
 
@@ -55,6 +58,7 @@ class _InjectionScanReportLabelPageState extends State<InjectionScanReportLabelP
   }
 }
 
+/// 注塑报工标签项（点击可预览/打印）
 class _InjectionScanReportLabelItem extends StatelessWidget {
   final ShowProcessBarcodeInfo data;
 

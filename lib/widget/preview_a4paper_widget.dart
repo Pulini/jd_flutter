@@ -12,10 +12,29 @@ import 'package:image/image.dart' as img;
 import 'custom_widget.dart';
 import '../utils/printer/online_print_util.dart';
 
+/// A4 纸打印预览页：把传入的 Widget 逐页截图后用于打印
+///
+/// 使用说明：
+/// - 进入页面后会把 [paperWidgets] 每一项包进 [WidgetsToImage] 截图，并缩放到 A4 尺寸（2380×3368）后转 base64；
+/// - 截图完成后 AppBar 右侧出现「网络打印」与「本机打印」两个按钮；截图未完成时显示加载圈；
+/// - 页面为单例保护：重复 push 时会自动返回并提示“标签预览页面已经打开”；
+/// - 页面需作为独立路由打开（内部使用 `pageBody` + `Get.back()`）。
+///
+/// 示例：
+/// ```dart
+/// Get.to(() => PreviewA4Paper(
+///   isRotate90: true,
+///   paperWidgets: [buildPageOne(), buildPageTwo()],
+/// ));
+/// ```
 class PreviewA4Paper extends StatefulWidget {
+  /// 是否把每页内容旋转 90 度后再截图（横向内容打印到纵向纸张时使用）
   final bool isRotate90;
+
+  /// 待打印的页面内容列表，每一项为一页 A4
   final List<Widget> paperWidgets;
 
+  /// 创建 A4 打印预览页
   const PreviewA4Paper({
     super.key,
     this.isRotate90 = false,
@@ -32,6 +51,7 @@ class _PreviewA4PaperState extends State<PreviewA4Paper> {
   var a4PaperByteList = <Uint8List>[].obs;
   static bool _isAlreadyOpen = false;
 
+  /// 调用原生打印通道（`channelPrinter` 的 `PrintFile` 方法）打印已截图的 A4 页面
   Future<void> printA4Paper() async {
     if (a4PaperBase64List.isEmpty) return;
     const MethodChannel(channelPrinter)
@@ -43,6 +63,7 @@ class _PreviewA4PaperState extends State<PreviewA4Paper> {
     });
   }
 
+  /// 把截图统一缩放到 A4 打印分辨率（2380×3368）并重新编码为 PNG
   Future<Uint8List> a4PaperImageResize(Uint8List image) async {
     var reImage = img.copyResize(
       img.decodeImage(image)!,

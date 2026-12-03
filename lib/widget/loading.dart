@@ -4,14 +4,33 @@ import 'package:back_button_interceptor/back_button_interceptor.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+/// 全局加载弹窗控制器（基于 `Get.showOverlay`，单例）
+///
+/// 使用说明：
+/// - 通过 `LoadingController()` 获取唯一实例，务必 `show()` 与 `dismiss()` 成对调用；
+/// - 重复 `show()` 只会更新文案，不会重复叠加弹窗；
+/// - 显示期间会拦截系统返回键（`BackButtonInterceptor`），关闭时自动解除拦截；
+/// - 与 [LoadingSingleton] 的区别：本类用 GetX Overlay 实现，可直接在无 Navigator 场景使用。
+///
+/// 示例：
+/// ```dart
+/// LoadingController().show('提交中...');
+/// await logic.submit();
+/// LoadingController().dismiss();
+/// ```
 class LoadingController {
   static final LoadingController _instance = LoadingController._internal();
+
+  /// 获取全局唯一实例
   factory LoadingController() => _instance;
   LoadingController._internal();
   _LoadingOverlayState? _overlayState;
   bool _isShowing = false;
   static Completer? _currentCompleter;
 
+  /// 显示加载弹窗；已显示时仅更新文案
+  ///
+  /// [text] 为弹窗提示文字，可为 null（只显示加载圈）。
   void show(String? text) {
     if (_isShowing) {
       _updateText(text);
@@ -36,6 +55,7 @@ class LoadingController {
     // 直接调用 state 的更新方法
     _overlayState?._updateText(text);
   }
+  /// 关闭加载弹窗并解除返回键拦截；未显示时调用无副作用
   void dismiss() {
     if(!_isShowing)return;
     BackButtonInterceptor.remove(myInterceptor);
@@ -43,6 +63,8 @@ class LoadingController {
     _overlayState=null;
     _isShowing = false;
   }
+
+  /// 返回键拦截：加载弹窗显示期间返回 true（消费返回事件）
   bool myInterceptor(bool stopDefaultButtonEvent, RouteInfo info) {
     debugPrint("-----BACK BUTTON intercepted by Loading-----");
     // 当loading显示时，完全拦截返回键，不执行任何操作
@@ -50,9 +72,22 @@ class LoadingController {
   }
 }
 
+/// 全局加载弹窗控制器（基于 `OverlayEntry` 直接插入 Overlay，单例）
+///
+/// 使用说明：
+/// - 与 [LoadingController] 功能等价，区别是绕开 GetX 的 `showOverlay`，直接向 `Overlay` 插入条目；
+/// - 同样支持重复 `show()` 只更新文案、显示期间拦截返回键；
+/// - 使用前需确保 `Get.overlayContext` 可用（通常在页面内调用）。
+///
+/// 示例：
+/// ```dart
+/// LoadingSingleton().show('加载中...');
+/// LoadingSingleton().dismiss();
+/// ```
 class LoadingSingleton {
   static final LoadingSingleton _instance = LoadingSingleton._internal();
 
+  /// 获取全局唯一实例
   factory LoadingSingleton() => _instance;
 
   LoadingSingleton._internal();
@@ -60,8 +95,12 @@ class LoadingSingleton {
   OverlayEntry? _overlayEntry;
   _LoadingOverlayState? _overlayState;
 
+  /// 当前是否正在显示加载弹窗
   bool get isShowing => _overlayEntry != null;
 
+  /// 显示加载弹窗；已显示时仅更新文案
+  ///
+  /// [text] 为弹窗提示文字，可为 null。
   void show(String? text) {
     if (_overlayEntry != null) {
       // 如果已经显示，则更新文本
@@ -82,6 +121,7 @@ class LoadingSingleton {
     _overlayState?._updateText(text);
   }
 
+  /// 关闭加载弹窗并解除返回键拦截；未显示时调用无副作用
   void dismiss() {
     if (isShowing) {
       _overlayEntry?.remove();
@@ -91,6 +131,7 @@ class LoadingSingleton {
     }
   }
 
+  /// 返回键拦截：加载弹窗显示期间返回 true（消费返回事件）
   bool myInterceptor(bool stopDefaultButtonEvent, RouteInfo info) {
     debugPrint("-----BACK BUTTON intercepted by Loading-----");
     // 当loading显示时，完全拦截返回键，不执行任何操作
@@ -98,16 +139,23 @@ class LoadingSingleton {
   }
 }
 
+/// 加载弹窗内部实现：半透明遮罩 + 白色圆角卡片（加载圈 + 文案）
+///
+/// 使用说明：仅供本文件的 [LoadingController] / [LoadingSingleton] 内部使用，外部请勿直接引用。
 class _LoadingOverlay extends StatefulWidget {
   const _LoadingOverlay(this.content, this.stateSetter);
 
+  /// 弹窗提示文字
   final String? content;
+
+  /// State 回调，用于把内部 State 暴露给控制器以便后续动态改文案
   final Function(_LoadingOverlayState state) stateSetter;
 
   @override
   State<_LoadingOverlay> createState() => _LoadingOverlayState();
 }
 
+/// 加载弹窗状态：负责背景遮罩淡入动画与文案热更新
 class _LoadingOverlayState extends State<_LoadingOverlay>
     with SingleTickerProviderStateMixin {
   late AnimationController _ctrl;
@@ -130,7 +178,7 @@ class _LoadingOverlayState extends State<_LoadingOverlay>
     _ctrl.forward();
   }
 
-  // 提供一个方法来更新文本
+  /// 更新弹窗文案（文案相同或已销毁时不触发重建）
   void _updateText(String? text) {
     if (_currentText != text && mounted) {
       setState(() {

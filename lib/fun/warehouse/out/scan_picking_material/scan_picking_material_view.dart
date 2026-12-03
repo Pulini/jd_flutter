@@ -12,6 +12,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'scan_picking_material_logic.dart';
 import 'scan_picking_material_state.dart';
 
+/// 扫码领料页：扫描标签领取物料
+///
+/// 使用说明：作为独立路由打开；扫码校验与提交在 `ScanPickingMaterialLogic`。
 class ScanPickingMaterialPage extends StatefulWidget {
   const ScanPickingMaterialPage({super.key});
 
@@ -20,6 +23,7 @@ class ScanPickingMaterialPage extends StatefulWidget {
       _ScanPickingMaterialPageState();
 }
 
+/// 扫码领料页状态：维护扫描列表与提交
 class _ScanPickingMaterialPageState extends State<ScanPickingMaterialPage> {
   final ScanPickingMaterialLogic logic = Get.put(ScanPickingMaterialLogic());
   final ScanPickingMaterialState state =

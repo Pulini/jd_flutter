@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 import 'property_logic.dart';
 
+/// 资产管理列表页：查询资产并进入详情
+///
+/// 使用说明：作为独立路由打开；页面内使用 `WiFiManager` 做网络环境判断。
 class PropertyPage extends StatefulWidget {
   const PropertyPage({super.key});
 

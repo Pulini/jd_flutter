@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/view_photo.dart';
 import 'part_label_print_logic.dart';
 import 'part_label_print_state.dart';
 
+/// 零件标签打印页：选择未打印/已打印标签并推送打印
+///
+/// 使用说明：作为独立路由打开；打印状态由 `part_dispatch_label_printed` 系列文案区分。
 class PartLabelPrintPage extends StatefulWidget {
   const PartLabelPrintPage({super.key});
 
@@ -215,6 +218,9 @@ class _PartLabelPrintPageState extends State<PartLabelPrintPage> {
   }
 }
 
+/// 零件标签打印列表项
+///
+/// 使用说明：[label] 为标签数据，[viewLabel] 为查看标签预览回调。
 class _PartLabelItem extends StatelessWidget {
   final PartLabelInfo label;
   final Function viewLabel;

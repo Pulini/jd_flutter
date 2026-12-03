@@ -15,6 +15,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'purchase_order_warehousing_logic.dart';
 import 'purchase_order_warehousing_state.dart';
 
+/// 采购订单入库页：查询采购订单、勾选明细并提交入库
+///
+/// 使用说明：作为独立路由打开；支持修改收货数量（`distributionController`）与标签绑定入口。
 class PurchaseOrderWarehousingPage extends StatefulWidget {
   const PurchaseOrderWarehousingPage({super.key});
 
@@ -236,6 +239,9 @@ class _PurchaseOrderWarehousingPageState
   }
 }
 
+/// 采购订单列表项（含收货数量输入）
+///
+/// 使用说明：[data] 为订单主信息，[logic] 用于提交，[distributionController] 控制收货数量输入。
 class _PurchaseOrderWarehousingItem extends StatelessWidget {
   final PurchaseOrderInfo data;
   final PurchaseOrderWarehousingLogic logic;
@@ -403,6 +409,9 @@ class _PurchaseOrderWarehousingItem extends StatelessWidget {
   }
 }
 
+/// 采购订单明细子项
+///
+/// 使用说明：[data] 为明细数据，[hasCheckBox] 控制是否显示勾选框。
 class _PurchaseOrderWarehousingSubItem extends StatelessWidget {
   final PurchaseOrderDetailsInfo data;
   final bool hasCheckBox;

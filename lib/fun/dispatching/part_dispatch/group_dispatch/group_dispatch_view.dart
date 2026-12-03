@@ -13,6 +13,9 @@ import 'group_dispatch_dialog.dart';
 import 'group_dispatch_logic.dart';
 import 'group_dispatch_state.dart';
 
+/// 班组派工页：按班组分配生产任务
+///
+/// 使用说明：作为独立路由打开；提交后任务进入班组待生产队列。
 class GroupDispatchPage extends StatefulWidget {
   const GroupDispatchPage({super.key});
 

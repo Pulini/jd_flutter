@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'sap_sales_shipment_logic.dart';
 import 'sap_sales_shipment_state.dart';
 
+/// SAP 销售出货页：查询销售出货单并扫描标签出货
+///
+/// 使用说明：作为独立路由打开；可进入托盘明细视图。
 class SapSalesShipmentPage extends StatefulWidget {
   const SapSalesShipmentPage({super.key});
 
@@ -20,6 +23,7 @@ class SapSalesShipmentPage extends StatefulWidget {
   State<SapSalesShipmentPage> createState() => _SapSalesShipmentPageState();
 }
 
+/// 销售出货页状态：维护出货单与标签扫描
 class _SapSalesShipmentPageState extends State<SapSalesShipmentPage> {
   final SapSalesShipmentLogic logic = Get.put(SapSalesShipmentLogic());
   final SapSalesShipmentState state = Get.find<SapSalesShipmentLogic>().state;

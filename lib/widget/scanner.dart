@@ -142,17 +142,33 @@ class _AppScannerState extends State<AppScanner> with WidgetsBindingObserver {
   }
 }
 
+/// 扫码页（独立路由）：识别成功后自动 `Get.back(result: 条码内容)` 回传
+///
+/// 使用说明：
+/// - 打开方式：`final code = await Get.to(() => const Scanner());`，返回值即扫码结果；
+/// - 页面自带 AppBar，并根据设备方向自动旋转相机画面（`quarterTurns` 由 `NativeDeviceOrientationCommunicator` 驱动）；
+/// - 使用前需在入口申请相机权限；
+/// - 内部已处理“Impeller 偶发多次回调”问题：仅当当前路由仍是本页时才回传结果。
+///
+/// 示例：
+/// ```dart
+/// var code = await Get.to(() => const Scanner(title: '扫描标签'));
+/// ```
 class Scanner extends StatefulWidget {
+  /// 创建扫码页
   const Scanner({super.key, this.title});
 
+  /// AppBar 标题，为空时使用多语言文案「扫描二维码」
   final String? title;
 
+  /// 当前类名，用于路由判断（内部防止重复回调）
   String getClassName() => runtimeType.toString();
 
   @override
   State<Scanner> createState() => _ScannerState();
 }
 
+/// 扫码页状态：监听设备方向并驱动相机画面旋转，扫码成功后回传结果
 class _ScannerState extends State<Scanner> {
   var nativeDeviceOrientationCommunicator =
       NativeDeviceOrientationCommunicator();
@@ -168,6 +184,7 @@ class _ScannerState extends State<Scanner> {
     },
   );
 
+  /// 按设备方向更新相机画面的旋转角度（0/1/2/3 个 90°）
   void _setOrientation(NativeDeviceOrientation orientation) {
     if (orientation == NativeDeviceOrientation.landscapeLeft) {
       quarterTurns.value = 3;
@@ -219,8 +236,22 @@ class _ScannerState extends State<Scanner> {
   }
 }
 
+/// 弹窗式扫码：在 AlertDialog 中显示扫码预览，识别成功后关闭弹窗并回调一次
+///
+/// 使用说明：
+/// - 无需跳转页面，适合在当前页面快速补扫一个条码；
+/// - 内部有 `detected` 标记保证只回调一次；弹窗拦截返回键，需点右上角关闭按钮退出；
+/// - [title] 为空时标题使用多语言文案「请扫描二维码」。
+///
+/// 示例：
+/// ```dart
+/// scannerDialog(detect: (code) => logic.scan(code));
+/// ```
 void scannerDialog({
+  /// 弹窗标题，为空时使用默认多语言文案
   String? title,
+
+  /// 识别成功回调，参数为条码内容
   required Function(String code) detect,
 }) {
   var detected = false;
@@ -265,7 +296,19 @@ void scannerDialog({
   );
 }
 
-// adb shell am broadcast -a nlscan.action.SCANNER_RESULT --es SCAN_BARCODE1 D70472F507761FD1A4A5BAAC3ED5CE4B
+/// 注册 PDA 硬件扫码监听（PDA 扫码头扫到的内容通过原生通道回调）
+///
+/// 使用说明：
+/// - 在需要接收硬件扫码的页面 `initState` 中调用，页面销毁时务必调用 [closePdaScanner] 注销；
+/// - 支持两种原生方法：`PdaScanner`（单条）与 `AkxPdaScanner`（多条，逐条回调）；
+/// - 异常弹窗显示期间（`isErrorDialogShowing`）会自动忽略扫码，避免误触发；
+/// - 真机调试命令：
+///   `adb shell am broadcast -a nlscan.action.SCANNER_RESULT --es SCAN_BARCODE1 <code>`
+///
+/// 示例：
+/// ```dart
+/// pdaScanner(scan: (code) => logic.scan(code));
+/// ```
 void pdaScanner({required Function(String) scan}) {
   debugPrint('PdaScanner 注册监听');
   const MethodChannel(channelScan).setMethodCallHandler((call) {
@@ -289,6 +332,7 @@ void pdaScanner({required Function(String) scan}) {
   });
 }
 
+/// 取消 PDA 硬件扫码监听（清空原生通道处理器），与 [pdaScanner] 成对使用
 void closePdaScanner() {
   debugPrint('PdaScanner 取消监听');
   const MethodChannel(channelScan).setMethodCallHandler(null);

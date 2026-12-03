@@ -8,6 +8,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// SAP 包装扫描-标签明细页：展示某物料下的标签清单
+///
+/// 使用说明：作为独立路由打开；标签只读展示，可选中用于包装。
 class SapPackingScanLabelPage extends StatefulWidget {
   const SapPackingScanLabelPage({super.key});
 
@@ -16,6 +19,7 @@ class SapPackingScanLabelPage extends StatefulWidget {
       _SapPackingScanLabelPageState();
 }
 
+/// 标签明细页状态：维护标签列表与选中状态
 class _SapPackingScanLabelPageState extends State<SapPackingScanLabelPage> {
   final SapPackingScanLogic logic = Get.find<SapPackingScanLogic>();
   final SapPackingScanState state = Get.find<SapPackingScanLogic>().state;
@@ -85,6 +89,9 @@ class _SapPackingScanLabelPageState extends State<SapPackingScanLabelPage> {
   }
 }
 
+/// 包装扫描标签项
+///
+/// 使用说明：[data] 为单条物料标签信息。
 class _SapPackingScanLabelItem extends StatelessWidget {
   final PieceMaterialInfo data;
 

@@ -11,13 +11,21 @@ import 'package:jd_flutter/widget/dialogs.dart';
 
 import 'home_logic.dart';
 
+/// 我的/设置页（无参数）：展示用户信息并提供头像、语言、密码、退出登录等入口
+///
+/// 使用说明：
+/// - 作为底部导航的「我的」Tab 使用，数据来自 `Get.find<HomeLogic>().state`；
+/// - 头像点击走 `takePhoto` 上传；语言切换走 `changeLanguagePopup`；
+/// - 改密调用 `changePasswordDialog`；退出登录走 `LoginLogic.logout`。
 class UserSetting extends StatefulWidget {
+  /// 创建设置页
   const UserSetting({super.key});
 
   @override
   State<UserSetting> createState() => _UserSettingState();
 }
 
+/// 用户设置页状态：头像/语言/密码等设置项与退出登录
 class _UserSettingState extends State<UserSetting> {
   final logic = Get.find<HomeLogic>();
   final state = Get.find<HomeLogic>().state;

@@ -1059,6 +1059,9 @@ void createLabelSelect({
   );
 }
 
+/// 托盘选择弹层：展示可选托盘并回传选择结果
+///
+/// 使用说明：以底部弹层方式打开，确认后通过 `Get.back(托盘号)` 回传。
 class PickPallet extends StatelessWidget {
   const PickPallet({super.key, required this.controller});
 

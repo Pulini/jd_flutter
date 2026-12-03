@@ -11,6 +11,9 @@ import 'package:jd_flutter/utils/utils.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/view_photo.dart';
 
+/// 来料检验单-已签收页：展示已签收的检验单详情（只读）
+///
+/// 使用说明：作为独立路由打开，数据来自 `IncomingInspectionState`。
 class OrderSignedPage extends StatefulWidget {
   const OrderSignedPage({super.key});
 
@@ -152,6 +155,9 @@ class _OrderSignedPageState extends State<OrderSignedPage> {
   }
 }
 
+/// 检验单网络照片项（已签收页复用）
+///
+/// 使用说明：[item] 为照片信息，[state] 为检验单上下文。
 class _IncomingInspectionNetPhotoItem extends StatelessWidget {
   final PhotoBean item;
   final IncomingInspectionState state;

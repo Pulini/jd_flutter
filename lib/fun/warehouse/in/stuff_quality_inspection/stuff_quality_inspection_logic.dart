@@ -131,9 +131,9 @@ class StuffQualityInspectionLogic extends GetxController {
                 shortQualifiedController.text.toDoubleTry())
             .toFixed(3)
             .toShowString();
-    state.unqualifiedQuantity.value=qty;
-    if(qty==0){
-      ngController.text='';
+    state.unqualifiedQuantity.value = qty;
+    if (qty == 0) {
+      ngController.text = '';
     }
   }
 
@@ -165,9 +165,9 @@ class StuffQualityInspectionLogic extends GetxController {
                 shortQualifiedController.text.toDoubleTry())
             .toFixed(3)
             .toShowString();
-    state.shortQualifiedQty.value=qty;
-    if(qty==0){
-      ngController.text='';
+    state.shortQualifiedQty.value = qty;
+    if (qty == 0) {
+      ngController.text = '';
     }
   }
 
@@ -181,9 +181,8 @@ class StuffQualityInspectionLogic extends GetxController {
   void submitInspection(
     String inspectionType,
     String type,
-    String groupType,
-  {
-     List<InstructionInfo>? instructionList,
+    String groupType, {
+    List<InstructionInfo>? instructionList,
     required Function(String)? success,
   }) {
     //有异常信息走OA
@@ -340,11 +339,11 @@ class StuffQualityInspectionLogic extends GetxController {
             {
               'MATNR': state.inspectionsListData[0].materialCode,
               'ZDELINO': name[i],
-              'VBELNS':[
-                for(InstructionInfo item in instructionList??[])
+              'VBELNS': [
+                for (InstructionInfo item in instructionList ?? [])
                   {
-                    'VBELN':item.instruction,
-                    'ZTEMPREQTY':item.qty,
+                    'VBELN': item.instruction,
+                    'ZTEMPREQTY': item.qty,
                   }
               ]
             }
@@ -368,11 +367,11 @@ class StuffQualityInspectionLogic extends GetxController {
                   .toList()[i]
                   .materialCode,
               'ZDELINO': state.detailInfo!.deliveryNumber,
-              'VBELNS':[
-                for(InstructionInfo item in instructionList??[])
+              'VBELNS': [
+                for (InstructionInfo item in instructionList ?? [])
                   {
-                    'VBELN':item.instruction,
-                    'ZTEMPREQTY':item.qty,
+                    'VBELN': item.instruction,
+                    'ZTEMPREQTY': item.qty,
                   }
               ]
             }
@@ -424,36 +423,75 @@ class StuffQualityInspectionLogic extends GetxController {
                 //品检单列表走异常
                 var isLabel = !(state.inspectionsListData
                     .any((data) => data.barCode == ''));
-                submitInspectionToOAFromList(
-                    isLabel, inspectionType, type, groupType, success: (s) {
-                  success!.call(s);
-                });
+                if (isTestUrl()) {
+                  //测试库不走OA
+                  createInspectionFromList(isLabel, upInspectionType, upType,
+                      success: (s) {
+                    success!.call(s);
+                  });
+                } else {
+                  submitInspectionToOAFromList(
+                      isLabel, inspectionType, type, groupType, success: (s) {
+                    success!.call(s);
+                  });
+                }
               } else {
                 //暂收单详情走异常
                 var isLabel = !(state.detailInfo!.receipt!
                     .any((data) => data.barCode == ''));
-                submitInspectionToOAFromDetail(
-                    isLabel, inspectionType, type, groupType, success: (s) {
-                  success!.call(s);
-                });
+                if (isTestUrl()) {
+                  createInspectionFromDetail(isLabel, upInspectionType, upType,
+                      success: (s) {
+                    success!.call(s);
+                  });
+                } else {
+                  submitInspectionToOAFromDetail(
+                      isLabel, inspectionType, type, groupType, success: (s) {
+                    success!.call(s);
+                  });
+                }
               }
             }
           });
         }
       } else {
         if (state.fromInspectionType == '1') {
-          //选择了贴标
-          createInspectionFromList(false, inspectionType, type, success: (s) {
+          /* 张欣：改为统一先发OA后创建品检单
+            createInspectionFromList(false, inspectionType, type, success: (s) {
             success!.call(s);
           });
+          */
+          if (isTestUrl()) {//测试库不走OA
+            createInspectionFromList(false, inspectionType, type, success: (s) {
+              success!.call(s);
+            });
+          } else {
+            submitInspectionToOAFromList(false, inspectionType, type, groupType,
+                success: (s) {
+              success!.call(s);
+            });
+          }
         } else {
           msgDialog(
               content: response.message,
               back: () {
+                /* 张欣：改为统一先发OA后创建品检单
                 createInspectionFromDetail(false, inspectionType, type,
                     success: (s) {
                   success!.call(s);
                 });
+                */
+                if(isTestUrl()){//测试库不走OA
+                  createInspectionFromDetail(false, upInspectionType, upType,
+                      success: (s) {
+                        success!.call(s);
+                      });
+                }else {
+                  submitInspectionToOAFromDetail(
+                      false, inspectionType, type, groupType, success: (s) {
+                    success!.call(s);
+                  });
+                }
               });
         }
       }
@@ -596,7 +634,11 @@ class StuffQualityInspectionLogic extends GetxController {
           //选中的贴标和
           var qty = label.unqualified!;
           state.inspectionsListData
-              .where((v) => v.barCode == label.barCode&&label.instructions!.any((v2)=>v2.instruction==v.salesAndDistributionVoucherNumber)) //品检单数据和贴标匹配
+              .where((v) =>
+                  v.barCode == label.barCode &&
+                  label.instructions!.any((v2) =>
+                      v2.instruction ==
+                      v.salesAndDistributionVoucherNumber)) //品检单数据和贴标匹配
               .forEach((subData) {
             if (qty >= subData.inspectionQuantity.toDoubleTry()) {
               subData.unqualifiedQuantity = subData.inspectionQuantity;
@@ -614,7 +656,10 @@ class StuffQualityInspectionLogic extends GetxController {
         for (var label in state.labelData.where((v) => v.select).toList()) {
           var qty = label.short!;
           state.inspectionsListData
-              .where((v) => v.barCode == label.barCode&&label.instructions!.any((v2)=>v2.instruction==v.salesAndDistributionVoucherNumber))
+              .where((v) =>
+                  v.barCode == label.barCode &&
+                  label.instructions!.any((v2) =>
+                      v2.instruction == v.salesAndDistributionVoucherNumber))
               .forEach((subData) {
             if (qty >=
                 subData.inspectionQuantity
@@ -1227,7 +1272,10 @@ class StuffQualityInspectionLogic extends GetxController {
           for (var label in state.labelData.where((v) => v.select).toList()) {
             var qty = label.unqualified!;
             detailList
-                .where((v) => v.barCode == label.barCode&&label.instructions!.any((v2)=>v2.instruction==v.productionNumber))
+                .where((v) =>
+                    v.barCode == label.barCode &&
+                    label.instructions!
+                        .any((v2) => v2.instruction == v.productionNumber))
                 .forEach((subData) {
               if (qty >= subData.quantityTemporarilyReceived!) {
                 subData.unqualifiedQuantity =
@@ -1245,7 +1293,10 @@ class StuffQualityInspectionLogic extends GetxController {
           for (var label in state.labelData.where((v) => v.select).toList()) {
             var qty = label.short!;
             detailList
-                .where((v) => v.barCode == label.barCode&&label.instructions!.any((v2)=>v2.instruction==v.productionNumber))
+                .where((v) =>
+                    v.barCode == label.barCode &&
+                    label.instructions!
+                        .any((v2) => v2.instruction == v.productionNumber))
                 .forEach((subData) {
               if (qty >=
                   subData.quantityTemporarilyReceived!
@@ -1407,9 +1458,9 @@ class StuffQualityInspectionLogic extends GetxController {
 
     var items = <Map>[];
     var defectRepairCount = defectRepairCountController.text.toDoubleTry();
-    for (var item in detailList.where((v)=>v.isSelected.value)) {
+    for (var item in detailList.where((v) => v.isSelected.value)) {
       var drc = 0.0;
-      if (defectRepairCount > (item.quantityTemporarilyReceived??0.0)) {
+      if (defectRepairCount > (item.quantityTemporarilyReceived ?? 0.0)) {
         drc = (item.quantityTemporarilyReceived ?? 0.0);
         defectRepairCount = defectRepairCount.sub(drc);
       } else {
@@ -1793,15 +1844,16 @@ class StuffQualityInspectionLogic extends GetxController {
   }
 
   void inputDefectRepairQty(double qty) {
-    state.defectRepairQty.value=qty;
-    if(qty==0){
-      ngController.text='';
+    state.defectRepairQty.value = qty;
+    if (qty == 0) {
+      ngController.text = '';
     }
   }
 
   void countDefectRepair(double d) {
     defectRepairCountController.text = (1.0 - d.div(100.0))
         .mul(inspectionQuantityController.text.toDoubleTry())
+        .toFixed(2)
         .toShowString();
   }
 }

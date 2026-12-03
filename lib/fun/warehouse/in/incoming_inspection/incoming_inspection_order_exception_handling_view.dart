@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/view_photo.dart';
 
+/// 来料检验单-异常处置页：录入处置结果并上传照片
+///
+/// 使用说明：作为独立路由打开；处置结果与照片由 `IncomingInspectionLogic` 提交。
 class OrderExceptionHandlingPage extends StatefulWidget {
   const OrderExceptionHandlingPage({super.key});
 
@@ -181,6 +184,9 @@ class _OrderExceptionHandlingPageState
   }
 }
 
+/// 检验单网络照片项（异常处置页复用）
+///
+/// 使用说明：[item] 为照片信息，[state] 为检验单上下文。
 class _IncomingInspectionNetPhotoItem extends StatelessWidget {
   final PhotoBean item;
   final IncomingInspectionState state;

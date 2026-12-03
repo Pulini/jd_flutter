@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'part_label_manage_logic.dart';
 import 'part_label_manage_state.dart';
 
+/// 零件标签管理页：查询零件标签并批量打印
+///
+/// 使用说明：作为独立路由打开；可跳转打印页（`PartLabelPrintPage`）。
 class PartLabelManagePage extends StatefulWidget {
   const PartLabelManagePage({super.key});
 
@@ -108,6 +111,9 @@ class _PartLabelManagePageState extends State<PartLabelManagePage> {
   }
 }
 
+/// 零件标签列表项
+///
+/// 使用说明：[label] 为单条零件标签信息。
 class _LabelItem extends StatelessWidget {
   final PartLabelInfo label;
 

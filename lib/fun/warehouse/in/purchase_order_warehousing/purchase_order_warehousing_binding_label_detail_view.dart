@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/picker/picker_controller.dart';
 import 'package:jd_flutter/widget/picker/picker_view.dart';
 
+/// 采购订单入库-标签绑定明细页
+///
+/// 使用说明：作为独立路由打开；展示待绑定标签与库位/工号录入，确认后提交绑定。
 class PurchaseOrderWarehousingBindingLabelDetailPage extends StatefulWidget {
   const PurchaseOrderWarehousingBindingLabelDetailPage({super.key});
 
@@ -90,6 +93,9 @@ class _PurchaseOrderWarehousingBindingLabelDetailPageState
       _PurchaseOrderBindingLabelDetailItem(item: item);
 }
 
+/// 标签明细项
+///
+/// 使用说明：[item] 为标签字段字符串列表。
 class _PurchaseOrderBindingLabelDetailItem extends StatelessWidget {
   final List<String> item;
 

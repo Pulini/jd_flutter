@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'sap_injection_molding_stock_in_logic.dart';
 import 'sap_injection_molding_stock_in_state.dart';
 
+/// SAP 注塑入库页：扫描注塑件条码入库并查看汇总
+///
+/// 使用说明：作为独立路由打开；入库结果可跳转 `SapInjectionMoldingStockInReportPage` 查看汇总。
 class SapInjectionMoldingStockInPage extends StatefulWidget {
   const SapInjectionMoldingStockInPage({super.key});
 

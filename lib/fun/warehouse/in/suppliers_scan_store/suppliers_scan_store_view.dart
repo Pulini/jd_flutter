@@ -14,6 +14,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 import 'package:jd_flutter/widget/switch_button_widget.dart';
 
+/// 供应商扫码入库页：扫描供应商条码入库
+///
+/// 使用说明：作为独立路由打开；非法/重复条码通过 `showSnackBar` 警示。
 class SuppliersScanStorePage extends StatefulWidget {
   const SuppliersScanStorePage({super.key});
 

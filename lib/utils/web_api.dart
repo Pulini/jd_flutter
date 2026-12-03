@@ -1414,8 +1414,7 @@ const webApiPurchaseOrderReversal = 'api/Package/PurchaseOrderStockInPic_Off';
 const webApiSapGetQualityInspectionOrders = 'sap/zapp/ZFUN_APP_PJ_ORDERQUERY';
 
 //获取品检工单详情
-const webApiSapGetQualityInspectionOrderDetail =
-    'sap/zapp/ZFUN_APP_PJ_ORDERDETAILQUERY';
+const webApiSapGetQualityInspectionOrderDetail = 'sap/zapp/ZFUN_APP_PJ_ORDERDETAILQUERY';
 
 //添加品检异常记录
 const webApiSapAddAbnormalRecord = 'sap/zapp/ZFUN_APP_PJ_ORDERTESTADD';
@@ -1743,6 +1742,7 @@ const webApiGetProcessWorkCardInfo = 'api/ProcessWorkCard/GetProcessWorkCardInfo
 
 // 派工
 const webApiSaveProcessWorkCardInfo = 'api/ProcessWorkCard/SaveProcessWorkCardInfo';
+
 
 
 

@@ -18,15 +18,29 @@ import 'package:webview_flutter_android/webview_flutter_android.dart';
 /// - Web 端：使用 HtmlElementView 嵌入 iframe 加载 feishu.html
 ///   扫码后 feishu.html 在 iframe 内跳转到飞书授权页，
 ///   回调页 FeiShuCallBack.aspx 通过 postMessage 将 code 发回 Flutter
+/// 飞书登录面板：内嵌飞书授权 WebView，拿到 userId 后回调外层登录
+///
+/// 使用说明：
+/// - 页面内部初始化 WebView 并加载飞书授权地址，授权完成后从回调中解析 `userId`（或 code）；
+/// - 拿到标识后通过 [login] 抛给外层，由 `LoginLogic` 完成后续换取 token 与登录；
+/// - 该面板依赖平台实现类 `LarkWebHelper`（web 与非 web 各一份），注意条件导入。
+///
+/// 示例：
+/// ```dart
+/// LarkLoginWidget(login: (userId) => logic.loginByLark(userId))
+/// ```
 class LarkLoginWidget extends StatefulWidget {
+  /// 登录回调，参数为飞书用户标识
   final Function(String userId) login;
 
+  /// 创建飞书登录面板
   const LarkLoginWidget({super.key, required this.login});
 
   @override
   State<LarkLoginWidget> createState() => _LarkLoginWidgetState();
 }
 
+/// 飞书登录页状态：WebView 承载飞书授权页并回调 userId
 class _LarkLoginWidgetState extends State<LarkLoginWidget> {
   late final WebViewController webViewController;
 

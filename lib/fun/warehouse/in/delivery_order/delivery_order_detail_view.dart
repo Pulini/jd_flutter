@@ -7,6 +7,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'delivery_order_logic.dart';
 import 'delivery_order_state.dart';
 
+/// 送货单明细页：展示送货单下所有明细行
+///
+/// 使用说明：作为独立路由打开，明细数据来自 `DeliveryOrderLogic` 的当前单据 state。
 class DeliveryOrderDetailPage extends StatefulWidget {
   const DeliveryOrderDetailPage({super.key});
 
@@ -158,6 +161,9 @@ class _DeliveryOrderDetailPageState extends State<DeliveryOrderDetailPage> {
   }
 }
 
+/// 送货单明细行
+///
+/// 使用说明：[data] 为单条明细数据。
 class _DeliveryOrderDetailItem extends StatelessWidget {
   final DeliveryOrderDetailItemInfo data;
 

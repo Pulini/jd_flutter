@@ -9,6 +9,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'new_carton_label_scan_logic.dart';
 import 'new_carton_label_scan_state.dart';
 
+/// 新箱标签扫描-调整优先级页（新版）
+///
+/// 使用说明：作为独立路由打开；拖动/输入调整后保存新顺序。
 class NewCartonLabelScanPriorityPage extends StatefulWidget {
   const NewCartonLabelScanPriorityPage({super.key});
 
@@ -135,6 +138,9 @@ class _NewCartonLabelScanPriorityPageState
   }
 }
 
+/// 优先级设置的内箱标签项（新版）
+///
+/// 使用说明：[data] 为箱内标签数据。
 class _PriorityInsideLabelItem extends StatelessWidget {
   final LinkDataSizeNewList data;
 

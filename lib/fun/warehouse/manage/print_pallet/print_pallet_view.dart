@@ -11,6 +11,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'print_pallet_logic.dart';
 import 'print_pallet_state.dart';
 
+/// 打印托盘页：扫描托盘码并打印托盘标签
+///
+/// 使用说明：作为独立路由打开；托盘下的物料可展开查看并单独打印。
 class PrintPalletPage extends StatefulWidget {
   const PrintPalletPage({super.key});
 
@@ -131,6 +134,9 @@ class _PrintPalletPageState extends State<PrintPalletPage> {
   }
 }
 
+/// 打印托盘列表项
+///
+/// 使用说明：[index] 为行号，[state]/[logic] 用于联动与打印。
 class _PalletItem extends StatefulWidget {
   final int index;
   final PrintPalletState state;
@@ -145,6 +151,7 @@ class _PalletItem extends StatefulWidget {
   State<_PalletItem> createState() => _PalletItemState();
 }
 
+/// 打印托盘列表项状态：控制托盘下物料的展开/收起
 class _PalletItemState extends State<_PalletItem> {
 
   @override
@@ -196,6 +203,9 @@ class _PalletItemState extends State<_PalletItem> {
   }
 }
 
+/// 托盘下的物料项（可勾选打印）
+///
+/// 使用说明：[material] 为该托盘下的物料明细集合。
 class _PalletMaterialItem extends StatelessWidget {
   final List<SapPalletDetailInfo> material;
   const _PalletMaterialItem({required this.material});

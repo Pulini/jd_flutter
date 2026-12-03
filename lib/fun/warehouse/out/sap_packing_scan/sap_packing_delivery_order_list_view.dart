@@ -9,6 +9,9 @@ import 'package:jd_flutter/widget/picker/picker_controller.dart';
 import 'package:jd_flutter/widget/picker/picker_view.dart';
 
 
+/// SAP 包装扫描-送货单列表页：选择送货单进入包装扫描
+///
+/// 使用说明：作为独立路由打开；点击列表项回传所选送货单。
 class SapPackingDeliveryOrderListPage extends StatefulWidget {
   const SapPackingDeliveryOrderListPage({super.key});
 

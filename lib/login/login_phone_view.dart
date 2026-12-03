@@ -8,11 +8,33 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/field.dart';
 
+/// 手机号登录面板（手机号 + 密码 + 短信验证码，由登录页内嵌使用）
+///
+/// 使用说明：
+/// - 点击「获取验证码」会调用 [getVCode]，参数为当前手机号与「发送成功回调」，
+///   外层在接口成功时执行该回调以启动按钮倒计时；
+/// - 表单校验通过后通过 [login] 抛出手机号、密码与验证码；
+/// - [longClick] 为长按回调。
+///
+/// 示例：
+/// ```dart
+/// PhoneLoginWidget(
+///   login: (phone, pwd, code) => logic.loginByPhone(phone, pwd, code),
+///   getVCode: (phone, success) => logic.sendCode(phone, success),
+///   longClick: () => showLoginPick(),
+/// )
+/// ```
 class PhoneLoginWidget extends StatefulWidget {
+  /// 登录回调，参数为手机号、密码、验证码
   final Function(String phone, String password, String vCode) login;
+
+  /// 获取验证码回调，参数为手机号与发送成功后的回调
   final Function(String phone, Function() success) getVCode;
+
+  /// 长按回调
   final Function() longClick;
 
+  /// 创建手机号登录面板
   const PhoneLoginWidget({
     super.key,
     required this.login,
@@ -24,6 +46,7 @@ class PhoneLoginWidget extends StatefulWidget {
   State<PhoneLoginWidget> createState() => _PhoneLoginWidgetState();
 }
 
+/// 手机号登录页状态：手机号 + 密码 + 验证码表单与倒计时
 class _PhoneLoginWidgetState extends State<PhoneLoginWidget> {
   final phoneController =
       TextEditingController(text: spGet(spSaveLoginPhone) ?? '');

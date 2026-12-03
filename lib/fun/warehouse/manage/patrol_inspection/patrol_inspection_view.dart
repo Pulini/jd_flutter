@@ -11,6 +11,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'patrol_inspection_logic.dart';
 import 'patrol_inspection_state.dart';
 
+/// 巡检主页面：录入巡检结果（合格/异常）并提交
+///
+/// 使用说明：作为独立路由打开；异常项以栅格展示，可进入异常记录与汇总页。
 class PatrolInspectionPage extends StatefulWidget {
   const PatrolInspectionPage({super.key});
 
@@ -186,6 +189,9 @@ class _PatrolInspectionPageState extends State<PatrolInspectionPage> {
   }
 }
 
+/// 巡检合格项（含合格数量录入）
+///
+/// 使用说明：[logic] 用于提交合格结果。
 class _PatrolQualifiedItem extends StatelessWidget {
   final PatrolInspectionLogic logic;
   const _PatrolQualifiedItem({required this.logic});
@@ -215,6 +221,9 @@ class _PatrolQualifiedItem extends StatelessWidget {
   }
 }
 
+/// 巡检异常项栅格单元
+///
+/// 使用说明：[data] 为异常项数据，[state]/[logic] 用于联动与提交。
 class _PatrolAbnormalGridItem extends StatelessWidget {
   final PatrolInspectionAbnormalItemInfo data;
   final PatrolInspectionState state;
@@ -320,6 +329,9 @@ class _PatrolAbnormalGridItem extends StatelessWidget {
   }
 }
 
+/// 巡检类型/型号选择项
+///
+/// 使用说明：[index] 为行下标。
 class _PatrolTypeBodyItem extends StatelessWidget {
   final int index;
   final PatrolInspectionState state;

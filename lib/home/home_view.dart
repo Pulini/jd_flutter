@@ -16,13 +16,21 @@ import 'package:permission_handler/permission_handler.dart';
 import 'home_logic.dart';
 import 'home_setting_view.dart';
 
+/// 首页（无参数）：按权限展示功能入口，支持分组展开与下拉刷新
+///
+/// 使用说明：
+/// - 作为底部导航的首页 Tab 使用，`AutomaticKeepAliveClientMixin` 保证切换 Tab 不重建；
+/// - 数据由 `HomeLogic`/`HomeState` 提供（功能按钮列表、分组、未读消息数等）；
+/// - 支持 `EasyRefresh` 下拉刷新与侧边设置入口（[UserSetting]）。
 class HomePage extends StatefulWidget {
+  /// 创建首页
   const HomePage({super.key});
 
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
+/// 首页状态：加载功能按钮、分组展开/收起与下拉刷新
 class _HomePageState extends State<HomePage>
     with AutomaticKeepAliveClientMixin {
   final logic = Get.put(HomeLogic());
@@ -184,7 +192,23 @@ class _HomePageState extends State<HomePage>
   }
 }
 
+/// 首页功能子项（单功能按钮或可展开的分组）
+///
+/// 使用说明：
+/// - [isGroup] 为 true 时渲染为可展开的分组标题，点击切换展开/收起；
+/// - [item] 为功能按钮数据（名称、图标、路由等，来自 `HomeButton`）；
+/// - [checkUpData] 在点击时被调用，用于检查版本/权限等前置条件（由首页传入）。
+///
+/// 示例：
+/// ```dart
+/// HomeSubItem(
+///   isGroup: button.isGroup,
+///   item: button,
+///   checkUpData: () => logic.checkVersion(),
+/// )
+/// ```
 class HomeSubItem extends StatefulWidget {
+  /// 创建首页功能子项
   const HomeSubItem({
     super.key,
     required this.isGroup,
@@ -200,6 +224,7 @@ class HomeSubItem extends StatefulWidget {
   State<HomeSubItem> createState() => _HomeSubItemState();
 }
 
+/// 首页子项状态：分组项展开/收起动画与点击跳转
 class _HomeSubItemState extends State<HomeSubItem> {
   Color _color(HomeButton item) {
     return item.hasUpdate

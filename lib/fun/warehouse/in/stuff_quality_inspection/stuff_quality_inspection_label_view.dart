@@ -8,6 +8,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 
+/// 来料品质检验-不合格标签页：查看/打印不合格标签
+///
+/// 使用说明：作为独立路由打开；长按列表项可执行删除等操作。
 class StuffQualityInspectionLabelPage extends StatefulWidget {
   const StuffQualityInspectionLabelPage({super.key});
 
@@ -320,6 +323,9 @@ class _StuffQualityInspectionLabelPageState
   }
 }
 
+/// 不合格标签列表项
+///
+/// 使用说明：[data] 为标签数据，[position] 为行号，[onLongPress] 为长按回调。
 class _StuffQualityInspectionLabelItem extends StatelessWidget {
   final StuffQualityInspectionLabelInfo data;
   final int position;

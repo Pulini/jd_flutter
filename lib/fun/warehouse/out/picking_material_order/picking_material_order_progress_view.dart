@@ -7,6 +7,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 
+/// 领料单-备料进度页：展示各物料的备料进度
+///
+/// 使用说明：作为独立路由打开；进度以进度条形式展示。
 class PickingMaterialOrderProgressPage extends StatefulWidget {
   const PickingMaterialOrderProgressPage({super.key});
 
@@ -74,6 +77,9 @@ class _PickingMaterialOrderProgressPageState
   }
 }
 
+/// 备料进度项
+///
+/// 使用说明：[data] 为单条物料的备料进度数据。
 class _PickingMaterialOrderProgressItem extends StatelessWidget {
   final PickingMaterialOrderMaterialInfo data;
   final void Function(VoidCallback fn) setStateFn;

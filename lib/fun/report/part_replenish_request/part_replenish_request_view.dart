@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/view_photo.dart';
 import 'part_replenish_request_logic.dart';
 import 'part_replenish_request_state.dart';
 
+/// 零件补料申请页：查看零件余量并提交补料申请
+///
+/// 使用说明：作为独立路由打开；列表按零件分组，可展开查看尺寸明细与零件图片。
 class PartReplenishRequestPage extends StatefulWidget {
   const PartReplenishRequestPage({super.key});
 
@@ -108,6 +111,9 @@ class _PartReplenishRequestPageState extends State<PartReplenishRequestPage>
   }
 }
 
+/// 零件补料分组项
+///
+/// 使用说明：[data] 为零件信息（含尺寸列表）。
 class _PartReplenishItem extends StatelessWidget {
   final PartInfo data;
   const _PartReplenishItem({required this.data});
@@ -152,6 +158,9 @@ class _PartReplenishItem extends StatelessWidget {
   }
 }
 
+/// 零件尺寸明细项
+///
+/// 使用说明：[sizeItem] 为单个尺寸的余量/申请量数据。
 class _PartSizeItem extends StatelessWidget {
   final PartSizeInfo sizeItem;
   const _PartSizeItem({required this.sizeItem});
@@ -182,6 +191,9 @@ class _PartSizeItem extends StatelessWidget {
   }
 }
 
+/// 补料申请子项（尺寸 + 申请量录入）
+///
+/// 使用说明：[part] 为所属零件信息。
 class _PartReplenishSubItem extends StatelessWidget {
   final PartInfo part;
   const _PartReplenishSubItem({required this.part});
@@ -292,6 +304,9 @@ class _PartReplenishSubItem extends StatelessWidget {
   }
 }
 
+/// 零件图片展示项（固定尺寸的网络图）
+///
+/// 使用说明：[url] 图片地址；[width]/[height] 展示尺寸。
 class _PartPicture extends StatelessWidget {
   final String url;
   final double width;

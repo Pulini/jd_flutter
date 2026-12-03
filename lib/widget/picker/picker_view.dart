@@ -10,7 +10,19 @@ import 'package:marquee/marquee.dart';
 
 import 'picker_item.dart';
 
+/// 日期选择控件：左侧显示当前日期，右侧按钮弹出系统日期选择器
+///
+/// 使用说明：
+/// - 依赖 [DatePickerController]（其中定义了 `pickDate` / `firstDate` / `lastDate` 与按钮文案）；
+/// - 选择结果会写回控制器（`select(date)`），日期文本跟随 `pickDate` 自动刷新（内部 `Obx`）；
+/// - 可在控制器里设置最小/最大可选日期；按钮颜色随 `enable` 变化（不可用时置灰）。
+///
+/// 示例：
+/// ```dart
+/// DatePicker(pickerController: DatePickerController(buttonName: '选择'))
+/// ```
 class DatePicker extends StatelessWidget {
+  /// 创建日期选择控件
   const DatePicker({
     super.key,
     required this.pickerController,
@@ -19,9 +31,16 @@ class DatePicker extends StatelessWidget {
     this.bkgColor = Colors.black12,
   });
 
+  /// 日期选择控制器（保存选中日期与可选区间）
   final DatePickerController pickerController;
+
+  /// 控件高度，默认 40
   final double height;
+
+  /// 外边距，默认 5（同时影响内边距）
   final double margin;
+
+  /// 背景色，默认 `Colors.black12`
   final Color bkgColor;
 
   void _showOptions() {
@@ -88,7 +107,26 @@ var _titleButtonCancel = TextButton(
   ),
 );
 
+/// 单列滚轮选择控件：点击按钮弹出底部选择面板（带搜索、取消/确定）
+///
+/// 使用说明：
+/// - 依赖 [OptionsPickerController]（提供候选数据、缓存 key、`select(index)` 回调）；
+/// - 构造时会调用 `pickerController.getData()` 拉取/初始化候选数据，因此**必须在 build 阶段之外缓存实例**，
+///   避免每次重建都重复请求；
+/// - 面板内支持搜索过滤（`picker_search` 占位文案）、滚轮选择后会记住上次选择（控制器内持久化）；
+/// - `enable` 为 false 时点击不弹面板，按钮置灰。
+///
+/// 示例：
+/// ```dart
+/// final supplierPicker = OptionsPickerController<PickerSapSupplier>(
+///   getData: (list) => api.getSuppliers(list),
+///   saveKey: 'supplier',
+/// );
+/// // ...
+/// OptionsPicker(pickerController: supplierPicker)
+/// ```
 class OptionsPicker extends StatelessWidget {
+  /// 创建单列滚轮选择控件
   OptionsPicker({
     super.key,
     required this.pickerController,
@@ -99,9 +137,16 @@ class OptionsPicker extends StatelessWidget {
     pickerController.getData();
   }
 
+  /// 选项选择控制器
   final OptionsPickerController pickerController;
+
+  /// 控件高度，默认 40
   final double height;
+
+  /// 外边距，默认 5
   final double margin;
+
+  /// 背景色，默认 `Colors.black12`
   final Color bkgColor;
 
   void _showOptions() {
@@ -232,7 +277,20 @@ class OptionsPicker extends StatelessWidget {
   }
 }
 
+/// 二级联动滚轮选择控件（左右两列：主项 → 子项）
+///
+/// 使用说明：
+/// - 依赖 [LinkOptionsPickerController]，数据项需实现 `LinkPickerItem`（提供 `subList()`）；
+/// - 构造时调用 `getData()` 初始化数据，实例需在 build 外缓存（同 [OptionsPicker]）；
+/// - 搜索时会同时把两列滚动位置归零；确认时通过 `select(主项下标, 子项下标)` 回写控制器；
+/// - 未选子项时通常只取主项，具体取值逻辑由控制器决定。
+///
+/// 示例：
+/// ```dart
+/// LinkOptionsPicker(pickerController: factoryWarehousePicker)
+/// ```
 class LinkOptionsPicker extends StatelessWidget {
+  /// 创建二级联动选择控件
   LinkOptionsPicker({
     super.key,
     required this.pickerController,
@@ -243,9 +301,16 @@ class LinkOptionsPicker extends StatelessWidget {
     pickerController.getData();
   }
 
+  /// 二级联动选择控制器
   final LinkOptionsPickerController pickerController;
+
+  /// 控件高度，默认 40
   final double height;
+
+  /// 外边距，默认 5
   final double margin;
+
+  /// 背景色，默认 `Colors.black12`
   final Color bkgColor;
 
   Widget _pickerText(PickerItem data) => _PickerItemText(data: data);
@@ -405,6 +470,7 @@ class LinkOptionsPicker extends StatelessWidget {
   }
 }
 
+/// 选择项文字（文本超过 10 个字符时自动降到 12 号字，避免溢出）
 class _PickerItemText extends StatelessWidget {
   final PickerItem data;
 
@@ -419,12 +485,32 @@ class _PickerItemText extends StatelessWidget {
   }
 }
 
+/// 多选选择控件（底部弹出复选列表，支持搜索与全选状态回写）
+///
+/// 使用说明：
+/// - 依赖 [CheckBoxPickerController]，`initState` 时会调用 `search('')` 与 `getData()` 初始化；
+/// - 打开面板前会 `initSelectState()` 用已保存的选中项恢复勾选状态；
+/// - 确认时把勾选项列表回写控制器，全部未选会提示（`showSnackBar`）；
+/// - 目前数据项按 `PickerMesMoldingPackArea` 处理（内部包含 `isChecked` 标记）。
+///
+/// 示例：
+/// ```dart
+/// CheckBoxPicker(checkBoxController: packAreaController)
+/// ```
 class CheckBoxPicker extends StatefulWidget {
+  /// 多选控制器（保存候选项与已选集合）
   final CheckBoxPickerController checkBoxController;
+
+  /// 控件高度，默认 40
   final double height;
+
+  /// 外边距，默认 5
   final double margin;
+
+  /// 背景色，默认 `Colors.black12`
   final Color bkgColor;
 
+  /// 创建多选控件
   const CheckBoxPicker({
     super.key,
     required this.checkBoxController,
@@ -437,6 +523,7 @@ class CheckBoxPicker extends StatefulWidget {
   State<CheckBoxPicker> createState() => _CheckBoxPickerState();
 }
 
+/// 多选控件状态：负责初始化数据、弹出复选面板并把勾选结果回写控制器
 class _CheckBoxPickerState extends State<CheckBoxPicker> {
   CheckBoxPickerController get checkBoxController => widget.checkBoxController;
 

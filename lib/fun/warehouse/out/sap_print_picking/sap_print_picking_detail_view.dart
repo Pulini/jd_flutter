@@ -11,6 +11,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// SAP 打印领料-明细页：展示领料单并可执行领料
+///
+/// 使用说明：作为独立路由打开；确认后调用打印领料接口。
 class SapPrintPickingDetailPage extends StatefulWidget {
   const SapPrintPickingDetailPage({super.key});
 
@@ -19,6 +22,7 @@ class SapPrintPickingDetailPage extends StatefulWidget {
       _SapPrintPickingDetailPageState();
 }
 
+/// 打印领料明细页状态：维护明细列表与领料提交
 class _SapPrintPickingDetailPageState extends State<SapPrintPickingDetailPage> {
   final SapPrintPickingLogic logic = Get.find<SapPrintPickingLogic>();
   final SapPrintPickingState state = Get.find<SapPrintPickingLogic>().state;

@@ -14,6 +14,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'purchase_order_reversal_logic.dart';
 import 'purchase_order_reversal_state.dart';
 
+/// 采购订单冲销页：查询采购订单并执行冲销
+///
+/// 使用说明：作为独立路由打开；冲销前会二次确认，结果以弹窗提示。
 class PurchaseOrderReversalPage extends StatefulWidget {
   const PurchaseOrderReversalPage({super.key});
 
@@ -136,6 +139,9 @@ class _PurchaseOrderReversalPageState extends State<PurchaseOrderReversalPage> {
   }
 }
 
+/// 采购订单冲销列表项
+///
+/// 使用说明：[data] 为单条可冲销的采购订单数据。
 class _PurchaseOrderReversalItem extends StatelessWidget {
   final PurchaseOrderReversalInfo data;
   const _PurchaseOrderReversalItem({required this.data});

@@ -13,6 +13,9 @@ import 'package:jd_flutter/utils/web_api.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 来访登记-新增页：填写来访人信息并拍照
+///
+/// 使用说明：作为独立路由打开；照片走 `takePhoto` 拍照/选图，提交后返回列表。
 class VisitRegisterAddPage extends StatefulWidget {
   const VisitRegisterAddPage({super.key});
 

@@ -6,6 +6,9 @@ import 'package:jd_flutter/fun/warehouse/manage/patrol_inspection/patrol_inspect
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 巡检-异常记录列表页：按分组展示巡检异常记录
+///
+/// 使用说明：作为独立路由打开；支持展开分组查看明细。
 class PatrolInspectionAbnormalListPage extends StatefulWidget {
   const PatrolInspectionAbnormalListPage({super.key});
 
@@ -47,6 +50,9 @@ class _PatrolInspectionAbnormalListPageState
   }
 }
 
+/// 巡检异常记录分组项
+///
+/// 使用说明：[group] 为同组异常记录，[state]/[logic] 用于联动。
 class _PatrolAbnormalItem extends StatelessWidget {
   final List<PatrolInspectionAbnormalRecordInfo> group;
   final PatrolInspectionState state;
@@ -175,6 +181,9 @@ class _PatrolAbnormalItem extends StatelessWidget {
   }
 }
 
+/// 巡检异常记录明细项
+///
+/// 使用说明：[group] 为所属分组数据，[index] 为行下标。
 class _PatrolAbnormalSubItem extends StatelessWidget {
   final List<PatrolInspectionAbnormalRecordInfo> group;
   final int index;

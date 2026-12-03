@@ -6,6 +6,9 @@ import 'package:jd_flutter/fun/warehouse/manage/patrol_inspection/patrol_inspect
 import 'package:jd_flutter/utils/extension_util.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 
+/// 巡检-巡检汇总报表页：展示巡检项目与异常统计
+///
+/// 使用说明：作为独立路由打开；数据来自 `PatrolInspectionState`。
 class PatrolInspectionReportPage extends StatefulWidget {
   const PatrolInspectionReportPage({super.key});
 
@@ -180,6 +183,9 @@ class _PatrolInspectionReportPageState
   }
 }
 
+/// 巡检汇总报表分组项
+///
+/// 使用说明：[group] 为同组异常明细。
 class _PatrolReportItem extends StatelessWidget {
   final List<PatrolInspectionAbnormalRecordDetailInfo> group;
   const _PatrolReportItem({required this.group});
@@ -255,6 +261,9 @@ class _PatrolReportItem extends StatelessWidget {
   }
 }
 
+/// 巡检汇总报表明细项
+///
+/// 使用说明：[data] 为单条异常明细，[index] 为行号。
 class _PatrolReportSubItem extends StatelessWidget {
   final PatrolInspectionAbnormalRecordDetailInfo data;
   final int index;

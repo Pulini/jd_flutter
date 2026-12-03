@@ -14,6 +14,10 @@ import 'package:webview_flutter_android/webview_flutter_android.dart';
 
 import 'view_instruction_details_logic.dart';
 
+/// 查看作业指导书页：展示指定工序的指导书文件/图片
+///
+/// 使用说明：作为独立路由打开；选中的作业指导书与工序会分别以
+/// `_historyKey`、`_spinnerSelectKey` 为 key 持久化，下次进入自动恢复。
 class ViewInstructionDetailsPage extends StatefulWidget {
   const ViewInstructionDetailsPage({super.key});
 

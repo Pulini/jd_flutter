@@ -14,6 +14,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'picking_material_order_logic.dart';
 import 'picking_material_order_state.dart';
 
+/// 领料单列表页：查询领料单并进入备料进度/过账
+///
+/// 使用说明：作为独立路由打开；列表项可展开查看物料明细。
 class PickingMaterialOrderPage extends StatefulWidget {
   const PickingMaterialOrderPage({super.key});
 
@@ -123,6 +126,9 @@ class _PickingMaterialOrderPageState extends State<PickingMaterialOrderPage> {
   }
 }
 
+/// 领料单列表项
+///
+/// 使用说明：[index] 为行号，[data] 为领料单信息，[logic] 用于操作，[onQuery] 为查询回调。
 class _PickingOrderItem extends StatelessWidget {
   final int index;
   final PickingMaterialOrderInfo data;
@@ -328,6 +334,9 @@ class _PickingOrderItem extends StatelessWidget {
   }
 }
 
+/// 领料单物料明细子项
+///
+/// 使用说明：[data] 为单条物料信息。
 class _PickingSubItem extends StatelessWidget {
   final PickingMaterialOrderMaterialInfo data;
   const _PickingSubItem({required this.data});

@@ -38,7 +38,7 @@ class SapRelocationPickingState {
           for (var json in response.data) SapPalletDetailInfo.fromJson(json)
         ];
         for (var item in materialList) {
-          list.removeWhere((v) => v.labelCode == item.labelCode);
+          list.removeWhere((v) => v.labelNumber == item.labelNumber);
         }
         materialList.addAll(list);
       } else {
@@ -67,7 +67,7 @@ class SapRelocationPickingState {
         'GT_REQITEMS': [
           for(var item in materialList)
           {
-            'BQID': item.labelCode,
+            'BQID': item.labelNumber,
             'MENGE': item.pickQty,
           }
         ],

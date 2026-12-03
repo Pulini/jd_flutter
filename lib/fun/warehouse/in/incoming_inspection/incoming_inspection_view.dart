@@ -18,6 +18,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'incoming_inspection_logic.dart';
 import 'incoming_inspection_state.dart';
 
+/// 来料检验主页面：扫描/选择送货单并发起来料检验流程
+///
+/// 使用说明：作为独立路由打开；送货单按组展示，可继续添加物料后进入各状态处理页。
 class IncomingInspectionPage extends StatefulWidget {
   const IncomingInspectionPage({super.key});
 
@@ -242,6 +245,9 @@ class _IncomingInspectionPageState extends State<IncomingInspectionPage> {
   }
 }
 
+/// 送货单分组项（同一送货单下多条物料）
+///
+/// 使用说明：[group] 为分组数据，[logic] 用于联动刷新。
 class _InspectionDeliveryItem extends StatefulWidget {
   final List<List<InspectionDeliveryInfo>> group;
   final IncomingInspectionLogic logic;
@@ -299,6 +305,9 @@ class _InspectionDeliveryItemState extends State<_InspectionDeliveryItem> {
   }
 }
 
+/// 送货单分组内的物料子项
+///
+/// 使用说明：[item] 为同组物料列表，[logic] 用于操作。
 class _InspectionSubItem extends StatefulWidget {
   final List<InspectionDeliveryInfo> item;
   final IncomingInspectionLogic logic;
@@ -392,6 +401,9 @@ class _InspectionSubItemState extends State<_InspectionSubItem> {
   }
 }
 
+/// 「添加物料」按钮项
+///
+/// 使用说明：[item] 为当前送货单信息，点击后进入物料选择/扫码。
 class _InspectionAddMaterialItem extends StatefulWidget {
   final InspectionDeliveryInfo item;
   final VoidCallback onDelete;

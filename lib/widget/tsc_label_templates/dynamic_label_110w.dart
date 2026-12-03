@@ -14,6 +14,7 @@ var _smallStyle = const TextStyle(
 var _textPadding = const EdgeInsets.only(left: 3, right: 3);
 
 
+/// 左对齐带内边距的文本（110mm 动态模板内部使用）
 Widget _paddingTextLeft({
   required String text,
   required int flex,
@@ -29,6 +30,7 @@ Widget _paddingTextLeft({
   return flex == 0 ? container : Expanded(flex: flex, child: container);
 }
 
+/// 居中对齐带内边距的文本（110mm 动态模板内部使用）
 Widget _paddingTextCenter({
   required String text,
   required int flex,
@@ -146,6 +148,7 @@ List<Widget> _createSizeList({
   return tableList;
 }
 
+/// 标签外层容器：统一高度与白底，包裹标签内容列表
 Widget _labelContainer({double? labelHeight, required List<Widget> widgets}) =>
     Container(
       color: Colors.white,
@@ -167,6 +170,7 @@ Widget _labelContainer({double? labelHeight, required List<Widget> widgets}) =>
 ///动态格式 1098无尺码物料
 ///110 x N（高度由内容决定）
 ///物料列表格式 [['物料编码','物料规格','装箱数量','报关单位'],['物料编码','物料规格','装箱数量','报关单位']]
+/// 110mm 动态物料标签（标签类型 1098）
 Widget dynamicMaterialLabel1098({
   //缅甸标
   required String labelID, //标签ID
@@ -334,6 +338,7 @@ Widget dynamicMaterialLabel1098({
 ///动态格式 1098尺码物料小标
 ///110 x N（高度由内容决定）
 ///物料列表格式 [['物料编码','物料规格'],['物料编码','物料规格'],['物料编码','物料规格']]
+/// 110mm 动态尺寸物料标签（标签类型 1098 / 1003）
 Widget dynamicSizeMaterialLabel1098n1003({
   required String labelID, //标签ID
   required String orderType, //工厂编号 订单类型
@@ -518,6 +523,7 @@ Widget dynamicSizeMaterialLabel1098n1003({
 ///动态格式物料外箱标
 ///110 x N（高度由内容决定）
 ///物料列表格式 [['物料编码','物料名称','数量','单位'],['物料编码','物料名称','数量','单位'],['物料编码','物料名称','数量','单位']]
+/// 110mm 外箱标签（标签类型 1095 / 1096）
 Widget dynamicOutBoxLabel1095n1096({
   required String productName, //品名
   required String companyOrderType, //公司订单类型
@@ -663,6 +669,7 @@ Widget dynamicOutBoxLabel1095n1096({
 ///动态格式物料小标
 ///110 x N（高度由内容决定）
 ///物料列表格式 [['物料编码','物料名称','数量','单位'],['物料编码','物料名称','数量','单位'],['物料编码','物料名称','数量','单位']]
+/// 110mm 内箱标签（标签类型 1095 / 1096）
 Widget dynamicInBoxLabel1095n1096({
   ////印尼标
   required String productName, //品名
@@ -792,6 +799,7 @@ Widget dynamicInBoxLabel1095n1096({
 ///动态格式尺码物料标
 ///110 x N（高度由内容决定）
 ///物料列表格式 [['物料编码','物料名称','数量','单位'],['物料编码','物料名称','数量','单位'],['物料编码','物料名称','数量','单位']]
+/// 110mm 动态尺寸物料标签（标签类型 1095 / 1096 / 1002）
 Widget dynamicSizeMaterialLabel1095n1096n1002({
   required String labelID, //二维码ID
   required String productName, //品名
@@ -971,6 +979,7 @@ Widget dynamicSizeMaterialLabel1095n1096n1002({
 ///
 ///110 x N（高度由内容决定）
 ///物料列表格式 [['物料编码','物料名称','数量','单位'],['物料编码','物料名称','数量','单位'],['物料编码','物料名称','数量','单位']]
+/// 110mm 国内物料标签
 Widget dynamicDomesticMaterialLabel({
   required String labelID, //二维码ID
   required String productName, //品名
@@ -1138,6 +1147,7 @@ Widget dynamicDomesticMaterialLabel({
 /// 标准物料清单  [['物料编码','单位',[件1数量,件2数量,...]],...]
 /// 混装物料清单  [[['物料编码',数量,'单位'],['物料编码',数量,'单位']],...]
 ///110 x N（高度由内容决定）
+/// 110mm 托盘明细标签
 Widget dynamicPalletDetail({
   required String palletNo, //托盘号
   required List<List> materialList, //标准物料清单
@@ -1616,6 +1626,7 @@ List<Widget> getTableWidget({required List table}) {
 ///动态格式 国内物料标  单尺码 多尺码 无尺码
 /// 表格列表
 ///110 x N（高度由内容决定）
+/// 110mm 托盘尺寸物料明细标签
 Widget dynamicPalletSizeMaterialDetail({
   required String palletNo, //托盘号
   required List<List> tableList, //表格列表

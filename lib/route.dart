@@ -51,9 +51,11 @@ import 'package:jd_flutter/fun/warehouse/in/suppliers_scan_store/suppliers_scan_
 import 'package:jd_flutter/fun/warehouse/in/temporary_order/temporary_order_view.dart';
 import 'package:jd_flutter/fun/warehouse/manage/carton_label_scan/carton_label_scan_view.dart';
 import 'package:jd_flutter/fun/warehouse/manage/new_carton_label_scan/new_carton_label_scan_view.dart';
+import 'package:jd_flutter/fun/warehouse/manage/pallet_check/pallet_check_view.dart';
 import 'package:jd_flutter/fun/warehouse/manage/part_label_manage/part_label_manage/part_label_manage_view.dart';
 import 'package:jd_flutter/fun/warehouse/manage/part_label_manage/part_label_print/part_label_print_view.dart';
 import 'package:jd_flutter/fun/warehouse/manage/patrol_inspection/patrol_inspection_view.dart';
+import 'package:jd_flutter/fun/warehouse/manage/pre_loaded_container/pre_loaded_container_view.dart';
 import 'package:jd_flutter/fun/warehouse/manage/print_pallet/print_pallet_view.dart';
 import 'package:jd_flutter/fun/warehouse/manage/quality_inspection/quality_inspection_view.dart';
 import 'package:jd_flutter/fun/warehouse/manage/sap_carton_label_binding/sap_carton_label_binding_view.dart';
@@ -433,7 +435,7 @@ class RouteConfig {
   //生产扫码入库
   static Routes productionScanWarehouse = Routes(
     '/production_scan_warehouse',
-    201,
+    203,
     const ProductionScanWarehousePage(),
   );
 
@@ -538,14 +540,14 @@ class RouteConfig {
   //送货单列表
   static Routes deliveryOrder = Routes(
     '/delivery_order',
-    213,
+    214,
     const DeliveryOrderPage(),
   );
 
   //仓库暂收单
   static Routes temporaryOrder = Routes(
     '/temporary_order',
-    216,
+    218,
     const TemporaryOrderPage(),
   );
 
@@ -587,7 +589,7 @@ class RouteConfig {
   //品检单列表
   static Routes qualityInspectionList = Routes(
     '/quality_inspection_list',
-    217,
+    219,
     const QualityInspectionListPage(),
   );
 
@@ -626,18 +628,17 @@ class RouteConfig {
     const SapPackingScanReversePage(),
   );
 
-
   //SAP外箱标绑定
   static Routes sapCartonLabelBinding = Routes(
     '/sap_carton_label_binding',
-    202,
+    203,
     const SapCartonLabelBindingPage(),
   );
 
   //SAP内标拆分
   static Routes sapInnerBoxLabelSplit = Routes(
     '/sap_inner_box_label_split',
-    201,
+    202,
     const SapInnerBoxLabelSplitPage(),
   );
 
@@ -665,14 +666,14 @@ class RouteConfig {
   //SAP标签重打
   static Routes sapLabelReprint = Routes(
     '/sap_label_reprint',
-    204,
+    206,
     const SapLabelReprintPage(),
   );
 
   //打印托盘清单
   static Routes printPallet = Routes(
     '/print_pallet',
-    207,
+    208,
     const PrintPalletPage(),
   );
 
@@ -751,6 +752,20 @@ class RouteConfig {
     '/group_dispatch',
     205,
     const GroupDispatchPage(),
+  );
+
+  //托盘核验
+  static Routes palletCheck = Routes(
+    '/pallet_check',
+    201,
+    const PalletCheckPage(),
+  );
+
+  //SAP装柜备货
+  static Routes preLoadedContainer = Routes(
+    '/pre_loaded_container',
+    200,
+    const PreLoadedContainerPage(),
   );
 
   //本地功能入口列表
@@ -847,6 +862,8 @@ class RouteConfig {
     partLabelManagePage,
     orderProductionTable,
     groupDispatch,
+    palletCheck,
+    preLoadedContainer,
   ];
 
   static List<GetPage> appRoutes = [
@@ -1230,6 +1247,14 @@ class RouteConfig {
     GetPage(
       name: groupDispatch.name,
       page: () => groupDispatch.page,
+    ),
+    GetPage(
+      name: palletCheck.name,
+      page: () => palletCheck.page,
+    ),
+    GetPage(
+      name: preLoadedContainer.name,
+      page: () => preLoadedContainer.page,
     ),
   ];
 }

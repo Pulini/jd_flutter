@@ -16,6 +16,9 @@ import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/picker/picker_controller.dart';
 import 'package:jd_flutter/widget/picker/picker_view.dart';
 
+/// 来料检验单列表页：按状态（待检验/待处理/已签收/已关闭）分类查看检验单
+///
+/// 使用说明：作为独立路由打开；顶部为状态页签，点击列表项进入对应处理页。
 class IncomingInspectionOrdersPage extends StatefulWidget {
   const IncomingInspectionOrdersPage({super.key});
 
@@ -200,6 +203,9 @@ class _IncomingInspectionOrdersPageState
   }
 }
 
+/// 检验单列表项
+///
+/// 使用说明：[item] 为单条检验单，[logic] 用于触发详情跳转/操作。
 class _InspectionOrderItem extends StatelessWidget {
   final InspectionOrderInfo item;
   final IncomingInspectionLogic logic;

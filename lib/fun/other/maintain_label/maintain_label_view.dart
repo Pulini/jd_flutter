@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/switch_button_widget.dart';
 import 'maintain_label_dialogs.dart';
 import 'maintain_label_logic.dart';
 
+/// 维修单标签页：查询维修单并生成标签
+///
+/// 使用说明：作为独立路由打开；可进入组合标签（`MaintainLabelCreateMixPage`）与自定义标签（`MaintainLabelCreateCustomPage`）创建页。
 class MaintainLabelPage extends StatefulWidget {
   const MaintainLabelPage({super.key});
 

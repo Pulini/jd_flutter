@@ -9,6 +9,9 @@ import 'package:jd_flutter/widget/picker/picker_controller.dart';
 import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'molding_pack_area_report_logic.dart';
 
+/// 注塑包装区域报表页：按包装区域统计产量
+///
+/// 使用说明：作为独立路由打开；可进入区域明细报表。
 class MoldingPackAreaReportPage extends StatefulWidget {
   const MoldingPackAreaReportPage({super.key});
 

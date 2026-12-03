@@ -11,6 +11,11 @@ import 'package:rotated_corner_decoration/rotated_corner_decoration.dart';
 import 'part_dispatch_label_list_logic.dart';
 import 'part_dispatch_label_list_state.dart';
 
+/// 零件派工标签列表页：展示并推送零件标签
+///
+/// 使用说明：按零件 id 或包装单 id 查询：
+/// - [partIds] 零件 id 串（逗号分隔）；
+/// - [packOrderId] 包装单 id；两者至少传一个。
 class PartDispatchLabelListPage extends StatefulWidget {
   const PartDispatchLabelListPage({
     super.key,
@@ -175,6 +180,9 @@ class _PartDispatchLabelListPageState extends State<PartDispatchLabelListPage> {
   }
 }
 
+/// 零件派工标签列表项
+///
+/// 使用说明：[index] 为行号，[logic]/[state] 用于联动刷新。
 class _PartDispatchLabelListItem extends StatelessWidget {
   final int index;
   final PartDispatchLabelListLogic logic;

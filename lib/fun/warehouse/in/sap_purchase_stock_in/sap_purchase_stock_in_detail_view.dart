@@ -6,6 +6,9 @@ import 'package:jd_flutter/fun/warehouse/in/sap_purchase_stock_in/sap_purchase_s
 import 'package:jd_flutter/utils/extension_util.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 
+/// SAP 采购入库-送货单明细页：展示送货单明细行
+///
+/// 使用说明：作为独立路由打开；仅展示，不提供编辑。
 class SapPurchaseStockInDetailPage extends StatefulWidget {
   const SapPurchaseStockInDetailPage({super.key});
 

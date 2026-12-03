@@ -98,6 +98,7 @@ List<List<String>> _labelTableFormat({
   return result;
 }
 
+/// 构建 75mm 动态标签的状态表格区域（内部通用）
 Widget _createTableWidget({
   required String titleText,
   required String totalText,
@@ -152,6 +153,7 @@ Widget _createTableWidget({
 
 ///动态格式标签模版
 ///75 x N（高度由内容决定）
+/// 75mm 宽动态标签通用模板：头部信息 + 明细表格 + 底部信息
 Widget _dynamicLabelTemplate75xN({
   required String qrCode,
   Widget? title,
@@ -242,6 +244,7 @@ Widget _dynamicLabelTemplate75xN({
 
 ///动态格式标签模版
 ///75 x N（高度由内容决定）
+/// 75mm 宽零件动态标签通用模板（零件场景精简版）
 Widget _dynamicPartLabelTemplate75xN({
   required String qrCode,
   String? qrCodeTips,
@@ -353,6 +356,7 @@ Widget _dynamicPartLabelTemplate75xN({
 }
 
 ///标签维护尺码物料中文标
+/// 75mm 维修单-尺寸物料-中文动态标签
 Widget maintainLabelSizeMaterialChineseDynamicLabel({
   required String barCode,
   required String factoryType,
@@ -439,6 +443,7 @@ Widget maintainLabelSizeMaterialChineseDynamicLabel({
     );
 
 ///标签维护尺码物料英文标
+/// 75mm 维修单-尺寸物料-英文动态标签
 Widget maintainLabelSizeMaterialEnglishDynamicLabel({
   required String barCode,
   required String factoryType,
@@ -565,6 +570,7 @@ Widget maintainLabelSizeMaterialEnglishDynamicLabel({
     );
 
 ///贴标维护混合中文标签
+/// 75mm 维修单-组合物料-中文动态标签
 Widget maintainLabelMixChineseDynamicLabel({
   required String barCode,
   required String factoryType,
@@ -644,6 +650,7 @@ Widget maintainLabelMixChineseDynamicLabel({
     );
 
 ///贴标维护混合英文标签
+/// 75mm 维修单-组合物料-英文动态标签
 Widget maintainLabelMixEnglishDynamicLabel({
   required String barCode,
   required String factoryType,
@@ -790,6 +797,7 @@ List<String> _splitByFullWidthChars(String text, int charCount) {
 }
 
 ///部件动态标
+/// 75mm 零件动态标签
 Widget partDynamicLabel({
   required String qrCode,
   required String qrCodeTips,

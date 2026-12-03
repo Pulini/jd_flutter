@@ -7,6 +7,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 部件交接汇总页：汇总本次交接的部件与数量
+///
+/// 使用说明：作为独立路由打开（读 `Get.find<ComponentHandoverLogic>()`），数据只读。
 class ComponentHandoverSummaryPage extends StatefulWidget {
   const ComponentHandoverSummaryPage({super.key});
 

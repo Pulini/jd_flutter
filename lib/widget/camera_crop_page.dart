@@ -8,12 +8,32 @@ import 'package:image/image.dart' as img;
 import 'package:jd_flutter/widget/combination_button_widget.dart';
 
 /// 带框选裁剪的相机拍照页面
+/// 相机取景裁剪页：全屏预览 + 中间矩形取景框，拍照后按取景框裁剪
+///
+/// 使用说明：
+/// - 作为独立路由打开，拍摄并裁剪完成后通过 `Get.back(result: 图片字节)` 回传（void 回调）；
+/// - [frameWidth] / [frameHeight] 为取景框逻辑像素尺寸，拍照结果按此比例裁剪；
+/// - [quality] 为输出 JPEG 压缩质量（0~100）；
+/// - 取景框外有半透明遮罩与橙色四角装饰，[hintText] 可自定义操作提示。
+///
+/// 示例：
+/// ```dart
+/// var bytes = await Get.to(() => const CameraCropPage(frameWidth: 560, frameHeight: 160));
+/// ```
 class CameraCropPage extends StatelessWidget {
+  /// 取景框宽度（逻辑像素）
   final double frameWidth;
+
+  /// 取景框高度（逻辑像素）
   final double frameHeight;
+
+  /// 输出图片压缩质量，0~100
   final int quality;
+
+  /// 取景框下方操作提示文字
   final String? hintText;
 
+  /// 创建相机裁剪页
   const CameraCropPage({
     super.key,
     this.frameWidth = 560,
@@ -143,9 +163,17 @@ class CameraCropPage extends StatelessWidget {
 }
 
 /// Getx 控制器
+/// 相机裁剪页控制器：负责相机初始化/释放、拍照与按取景框裁剪
+///
+/// 使用说明：由 [CameraCropPage] 内部 `GetBuilder` 创建，一般无需外部实例化。
 class CameraCropController extends GetxController {
+  /// 取景框宽度（逻辑像素）
   final double frameWidth;
+
+  /// 取景框高度（逻辑像素）
   final double frameHeight;
+
+  /// 输出图片压缩质量，0~100
   final int quality;
 
   CameraController? controller;
@@ -310,8 +338,12 @@ class CameraCropController extends GetxController {
 }
 
 /// 半透明遮罩组件
+/// 取景遮罩：取景框以外区域铺半透明黑色，突出中间可扫描/拍摄范围
 class _CameraOverlay extends StatelessWidget {
+  /// 取景框宽度（逻辑像素）
   final double frameWidth;
+
+  /// 取景框高度（逻辑像素）
   final double frameHeight;
 
   const _CameraOverlay({
@@ -386,10 +418,18 @@ class _CameraOverlay extends StatelessWidget {
 }
 
 /// 四角装饰
+/// 取景框四角装饰（橙色 L 形角标），用于提示有效取景范围
 class _CornerDecorations extends StatelessWidget {
+  /// 取景框左边界位置
   final double left;
+
+  /// 取景框上边界位置
   final double top;
+
+  /// 取景框宽度
   final double frameWidth;
+
+  /// 取景框高度
   final double frameHeight;
 
   const _CornerDecorations({

@@ -15,6 +15,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/picker/picker_controller.dart';
 import 'package:jd_flutter/widget/picker/picker_view.dart';
 
+/// 末道工序报工页：录入物料/工序/人员并提交末道工序报工
+///
+/// 使用说明：作为独立路由打开，复用 `WorkshopPlanningLogic`；可进入报工记录与修改报工页。
 class WorkshopPlanningLastProcessPage extends StatefulWidget {
   const WorkshopPlanningLastProcessPage({super.key});
 
@@ -231,6 +234,9 @@ class _WorkshopPlanningLastProcessPageState
   }
 }
 
+/// 末道工序-物料项
+///
+/// 使用说明：[data] 为物料数据，[logic] 用于联动。
 class _LastProcessMaterialItem extends StatefulWidget {
   final WorkshopPlanningMaterialInfo data;
   final WorkshopPlanningLogic logic;
@@ -296,6 +302,9 @@ class _LastProcessMaterialItemState extends State<_LastProcessMaterialItem> {
   }
 }
 
+/// 末道工序-工序项
+///
+/// 使用说明：[data] 为当前报工的工序信息。
 class _LastProcessProcessItem extends StatelessWidget {
   final WorkshopPlanningLastProcessInfo data;
 
@@ -385,6 +394,10 @@ class _LastProcessProcessItem extends StatelessWidget {
   }
 }
 
+/// 末道工序-人员项（可切换工序与日期）
+///
+/// 使用说明：[data] 为人员数据；[logic] 用于联动；
+/// [opcProcessFlow] 为工序选择器；[dpcDate] 为日期选择器。
 class _LastProcessWorkerItem extends StatefulWidget {
   final WorkshopPlanningWorkerInfo data;
   final WorkshopPlanningLogic logic;

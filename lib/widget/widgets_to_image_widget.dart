@@ -5,12 +5,33 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
-//控件转图片byte
+/// 把任意 Widget 截成 PNG 图片字节（用于标签/票据渲染后打印）
+///
+/// 使用说明：
+/// - 内部用 `RepaintBoundary` 包裹 [child]，在首帧绘制完成后自动截图并通过 [image] 回调抛出；
+/// - 截图前会等待绘制完成（`debugNeedsPaint` 为 true 时延迟 30ms 重试），失败时降级用 `toImageSync` 重试；
+/// - 回调参数为 Map：`image`(Uint8List PNG 字节)、`width`、`height`、`pixelRatio`（取自设备 DPR）；
+/// - [isRotate90] 为 true 时输出图片会顺时针旋转 90°（宽高互换）；
+/// - 本控件只负责截图，不会显示进度或阻塞 UI，通常放在列表中被裁切展示。
+///
+/// 示例：
+/// ```dart
+/// WidgetsToImage(
+///   image: (map) async => await printLabel(map['image']),
+///   child: const MyLabelWidget(),
+/// )
+/// ```
 class WidgetsToImage extends StatefulWidget {
+  /// 需要被截图的控件
   final Widget child;
+
+  /// 是否把截图旋转 90 度（宽高互换）
   final bool isRotate90;
+
+  /// 截图完成回调，Map 内含 `image`/`width`/`height`/`pixelRatio`
   final Function(Map<String, dynamic>) image;
 
+  /// 创建控件转图片组件
   const WidgetsToImage({
     super.key,
     required this.child,

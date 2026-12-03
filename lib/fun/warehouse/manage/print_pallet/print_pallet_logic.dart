@@ -236,6 +236,7 @@ class PrintPalletLogic extends GetxController {
     state.deleteLabel(
       list: list,
       success: (msg) {
+        successDialog(content: msg);
         for (var p in state.palletList) {
           p.removeWhere((v) => v.isSelect.value);
         }

@@ -6,6 +6,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 
 import 'molding_scan_bulletin_report_logic.dart';
 
+/// 注塑扫描看板-全屏视图
+///
+/// 使用说明：由看板页内嵌切换，不单独作为路由打开。
 class MoldingScanBulletinReportMaximize extends StatefulWidget {
   const MoldingScanBulletinReportMaximize({super.key});
 

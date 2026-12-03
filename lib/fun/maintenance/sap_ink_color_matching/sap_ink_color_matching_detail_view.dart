@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/edit_text_widget.dart';
 
 import 'sap_ink_color_matching_logic.dart';
 
+/// SAP 油墨配色-明细页：查看配色单明细并录入配色结果
+///
+/// 使用说明：作为独立路由打开，复用 `SapInkColorMatchingLogic`。
 class SapInkColorMatchingDetailPage extends StatefulWidget {
   const SapInkColorMatchingDetailPage({super.key});
 

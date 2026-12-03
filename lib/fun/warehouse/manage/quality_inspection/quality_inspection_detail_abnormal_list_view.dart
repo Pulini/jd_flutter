@@ -7,6 +7,9 @@ import 'package:jd_flutter/fun/warehouse/manage/quality_inspection/quality_inspe
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 品质检验-异常记录列表页：按分组展示检验异常记录
+///
+/// 使用说明：作为独立路由打开；分组可展开查看明细。
 class QualityInspectionDetailAbnormalListPage extends StatefulWidget {
   const QualityInspectionDetailAbnormalListPage({super.key});
 
@@ -54,6 +57,9 @@ class _QualityInspectionDetailAbnormalListPageState
   }
 }
 
+/// 检验异常记录分组项
+///
+/// 使用说明：[group] 为同组记录，[state]/[logic] 用于联动。
 class _QiDetailAbnormalItem extends StatelessWidget {
   final List<QualityInspectionAbnormalRecordInfo> group;
   final QualityInspectionState state;
@@ -222,6 +228,9 @@ class _QiDetailAbnormalItem extends StatelessWidget {
   }
 }
 
+/// 检验异常记录明细项
+///
+/// 使用说明：[group] 为所属分组，[index] 为行号。
 class _QiDetailAbnormalSubItem extends StatelessWidget {
   final List<QualityInspectionAbnormalRecordInfo> group;
   final int index;

@@ -12,6 +12,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'sap_produce_stock_in_logic.dart';
 import 'sap_produce_stock_in_state.dart';
 
+/// SAP 生产入库页：扫描生产条码入库
+///
+/// 使用说明：作为独立路由打开；扫码去重与数量累加在 `SapProduceStockInLogic` 中处理。
 class SapProduceStockInPage extends StatefulWidget {
   const SapProduceStockInPage({super.key});
 

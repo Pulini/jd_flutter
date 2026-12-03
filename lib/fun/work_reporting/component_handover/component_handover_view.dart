@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/signature_page.dart';
 
 import 'component_handover_summary_view.dart';
 
+/// 部件交接页：扫描/选择部件完成交接
+///
+/// 使用说明：作为独立路由打开（内部 `Get.put(ComponentHandoverLogic())`）；完成后可查看汇总页。
 class ComponentHandoverPage extends StatefulWidget {
   const ComponentHandoverPage({super.key});
 

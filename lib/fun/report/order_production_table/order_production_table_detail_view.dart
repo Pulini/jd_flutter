@@ -14,6 +14,9 @@ import 'package:jd_flutter/fun/report/order_production_table/order_production_ta
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// 订单生产排程-明细页：展示订单下各部件的生产进度
+///
+/// 使用说明：作为独立路由打开，复用 `OrderProductionTableLogic` 的 state。
 class OrderProductionTableDetailPage extends StatefulWidget {
   const OrderProductionTableDetailPage({super.key});
 

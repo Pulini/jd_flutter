@@ -19,6 +19,9 @@ import 'package:rotated_corner_decoration/rotated_corner_decoration.dart';
 import 'part_dispatch_order_list_logic.dart';
 import 'part_dispatch_order_list_state.dart';
 
+/// 零件派工单列表页：查询派工单并管理标签
+///
+/// 使用说明：作为独立路由打开；可进入创建标签页。
 class PartDispatchLabelManagePage extends StatefulWidget {
   const PartDispatchLabelManagePage({super.key});
 
@@ -240,6 +243,7 @@ class _PartDispatchLabelManagePageState
   }
 }
 
+/// 派工单图片项（展示零件/鞋型图片）
 class _PartDispatchOrderImageItem extends StatelessWidget {
   final int index;
   final RxList<String> productUrlList;
@@ -268,6 +272,7 @@ class _PartDispatchOrderImageItem extends StatelessWidget {
   }
 }
 
+/// 派工单零件栅格项（展示零件与数量）
 class _PartDispatchOrderPartGridItem extends StatelessWidget {
   final PartDispatchOrderPartInfo data;
 

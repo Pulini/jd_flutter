@@ -16,6 +16,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'forming_barcode_collection_shoe_box_view.dart';
 import 'forming_barcode_collection_switch_view.dart';
 
+/// 成型条码采集页：扫描鞋盒/箱标完成条码采集
+///
+/// 使用说明：作为独立路由打开；含历史记录、搜索明细、优先级调整与切换采集方式入口。
 class FormingBarcodeCollectionPage extends StatefulWidget {
   const FormingBarcodeCollectionPage({super.key});
 

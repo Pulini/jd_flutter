@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 零件工序扫描-修改报工页：修改已扫描零件的报工数量
+///
+/// 使用说明：作为独立路由打开，复用 `PartProcessScanLogic`；保存后返回上一页。
 class PartProcessScanReportModifyPage extends StatefulWidget {
   const PartProcessScanReportModifyPage({super.key});
 

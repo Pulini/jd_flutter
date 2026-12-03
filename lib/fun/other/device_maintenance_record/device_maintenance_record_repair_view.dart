@@ -12,6 +12,9 @@ import 'package:jd_flutter/widget/spinner_widget.dart';
 
 import 'device_maintenance_record_logic.dart';
 
+/// 设备保养-维修记录页：录入/查看设备维修记录
+///
+/// 使用说明：作为独立路由打开；提交后回写保养记录。
 class DeviceMaintenanceRecordRepairPage extends StatefulWidget {
   const DeviceMaintenanceRecordRepairPage({super.key});
 

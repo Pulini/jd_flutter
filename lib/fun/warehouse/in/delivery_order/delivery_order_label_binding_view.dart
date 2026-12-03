@@ -9,6 +9,10 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'delivery_order_logic.dart';
 import 'delivery_order_state.dart';
 
+/// 送货单标签绑定页：扫描标签并绑定到托盘/物料
+///
+/// 使用说明：作为独立路由打开；页面分为「已扫标签」「托盘清单」「物料汇总」三块，
+/// 扫码结果与绑定关系由 `DeliveryOrderLogic` 维护。
 class DeliveryOrderLabelBindingPage extends StatefulWidget {
   const DeliveryOrderLabelBindingPage({super.key});
 
@@ -184,6 +188,7 @@ class _DeliveryOrderLabelBindingPageState
   }
 }
 
+/// 已扫描标签列表（只读展示，数据取自 [logic]）
 class _LabelScanningList extends StatelessWidget {
   final DeliveryOrderLogic logic;
   const _LabelScanningList({required this.logic});
@@ -204,6 +209,7 @@ class _LabelScanningList extends StatelessWidget {
   }
 }
 
+/// 已绑定托盘列表（只读展示，数据取自 [logic]）
 class _LabelPalletList extends StatelessWidget {
   final DeliveryOrderLogic logic;
   const _LabelPalletList({required this.logic});
@@ -223,6 +229,9 @@ class _LabelPalletList extends StatelessWidget {
   }
 }
 
+/// 物料汇总项
+///
+/// 使用说明：[map] 为「物料 → 标签列表」映射，[logic] 用于触发删除等操作。
 class _LabelMaterialItem extends StatelessWidget {
   final Map<String, List<dynamic>> map;
   final DeliveryOrderLogic logic;
@@ -324,6 +333,7 @@ class _LabelSizeItem {
   }
 }
 
+/// 已扫描标签的展示项（标签文字 + 删除入口）
 class _LabelItem extends StatelessWidget {
   final DeliveryOrderLabelInfo data;
   final void Function(DeliveryOrderLabelInfo) deletePiece;
@@ -367,6 +377,7 @@ class _LabelItem extends StatelessWidget {
   }
 }
 
+/// 托盘内的标签展示项（属于某个托盘下的标签）
 class _LabelPalletItem extends StatelessWidget {
   final Map<String, RxList<DeliveryOrderLabelInfo>> map;
   final void Function(DeliveryOrderLabelInfo) deletePiece;

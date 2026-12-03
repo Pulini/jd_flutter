@@ -15,6 +15,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'workshop_planning_logic.dart';
 import 'workshop_planning_state.dart';
 
+/// 车间排产主页面：查询排产单并录入物料/工序/人员派工
+///
+/// 使用说明：作为独立路由打开（内部 `Get.put(WorkshopPlanningLogic())`）；包括末道工序、工资统计、报工记录等入口。
 class WorkshopPlanningPage extends StatefulWidget {
   const WorkshopPlanningPage({super.key});
 
@@ -141,6 +144,7 @@ class _WorkshopPlanningPageState extends State<WorkshopPlanningPage> {
   }
 }
 
+/// 排产单列表项（可展开查看物料/工序明细）
 class _WorkshopPlanningItem extends StatelessWidget {
   final WorkshopPlanningInfo data;
   final WorkshopPlanningLogic logic;

@@ -24,6 +24,9 @@ import 'package:rotated_corner_decoration/rotated_corner_decoration.dart';
 import 'material_dispatch_dialogs.dart';
 import 'material_dispatch_logic.dart';
 
+/// 物料派工页：按派工单分配物料与托盘
+///
+/// 使用说明：作为独立路由打开；支持托盘选择弹层（`PickPallet`）。
 class MaterialDispatchPage extends StatefulWidget {
   const MaterialDispatchPage({super.key});
 
@@ -427,6 +430,7 @@ class _MaterialDispatchPageState extends State<MaterialDispatchPage> {
   }
 }
 
+/// 物料派工列表项（含物料信息与派工数量）
 class _MaterialDispatchItem extends StatelessWidget {
   final MaterialDispatchInfo data;
   final int index;

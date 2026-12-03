@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'sap_packing_scan_reverse_logic.dart';
 import 'sap_packing_scan_reverse_state.dart';
 
+/// SAP 包装扫描-反装箱页：撤销已包装的标签
+///
+/// 使用说明：作为独立路由打开；撤销后标签回到待包装状态。
 class SapPackingScanReversePage extends StatefulWidget {
   const SapPackingScanReversePage({super.key});
 
@@ -18,6 +21,7 @@ class SapPackingScanReversePage extends StatefulWidget {
       _SapPackingScanReversePageState();
 }
 
+/// 反装箱页状态：维护已包装标签列表
 class _SapPackingScanReversePageState extends State<SapPackingScanReversePage> {
   final SapPackingScanReverseLogic logic =
       Get.put(SapPackingScanReverseLogic());
@@ -76,6 +80,9 @@ class _SapPackingScanReversePageState extends State<SapPackingScanReversePage> {
   }
 }
 
+/// 反装箱标签项
+///
+/// 使用说明：[data] 为标签信息，[logic] 用于撤销操作。
 class _SapPackingScanReverseItem extends StatelessWidget {
   final SapPackingScanReverseLabelInfo data;
   final SapPackingScanReverseLogic logic;

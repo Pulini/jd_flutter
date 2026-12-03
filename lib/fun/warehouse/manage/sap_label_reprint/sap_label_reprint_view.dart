@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/switch_button_widget.dart';
 import 'sap_label_reprint_logic.dart';
 import 'sap_label_reprint_state.dart';
 
+/// SAP 标签重打页：扫码查询标签并重打（支持箱标是否带物料明细）
+///
+/// 使用说明：作为独立路由打开；勾选后点打印，箱标会询问是否打印物料明细。
 class SapLabelReprintPage extends StatefulWidget {
   const SapLabelReprintPage({super.key});
 
@@ -161,6 +164,9 @@ class _SapLabelReprintPageState extends State<SapLabelReprintPage> {
   }
 }
 
+/// 标签重打列表项
+///
+/// 使用说明：[label] 为标签数据，[state] 用于维护勾选状态。
 class _LabelPrintItem extends StatelessWidget {
   final SapPrintLabelInfo label;
   final SapLabelReprintState state;

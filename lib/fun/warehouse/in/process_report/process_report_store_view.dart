@@ -11,6 +11,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// 工序报工入库页：扫描报工单并提交入库
+///
+/// 使用说明：作为独立路由打开；支持扫码累加与数量修改（跳转 `ProcessReportModifyPage`）。
 class ProcessReportStorePage extends StatefulWidget {
   const ProcessReportStorePage({super.key});
 

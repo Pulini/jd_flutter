@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/worker_check_widget.dart';
 
+/// 工单-零件标签页：查看并打印工单零件标签
+///
+/// 使用说明：作为独立路由打开；可进入标签列表页（`LabelListPage`）批量打印。
 class PartLabelPage extends StatefulWidget {
   const PartLabelPage({super.key});
 
@@ -312,6 +315,9 @@ class _PartLabelPageState extends State<PartLabelPage> {
   }
 }
 
+/// 零件标签列表页：批量查看/打印标签
+///
+/// 使用说明：作为独立路由打开，复用 `PartLabelLogic`。
 class LabelListPage extends StatefulWidget {
   const LabelListPage({super.key});
 

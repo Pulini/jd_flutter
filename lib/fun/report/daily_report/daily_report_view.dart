@@ -8,6 +8,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 
 import 'daily_report_logic.dart';
 
+/// 生产日报页：展示每日产量与达成情况
+///
+/// 使用说明：作为独立路由打开；列表项按是否为指令单展示不同字段。
 class DailyReportPage extends StatefulWidget {
   const DailyReportPage({super.key});
 
@@ -59,6 +62,9 @@ class _DailyReportPageState extends State<DailyReportPage> {
   }
 }
 
+/// 日报列表项
+///
+/// 使用说明：[item] 为日报数据（可为 null，渲染占位）；[isCommand] 是否为指令单。
 class _DailyReportItem extends StatelessWidget {
   final DailyReport? item;
   final bool isCommand;

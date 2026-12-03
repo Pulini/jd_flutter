@@ -58,7 +58,7 @@ class SapSalesShipmentState {
         for (var order in orderList)
           for (var label in order.palletList.where((v) => v.pickQty > 0))
             {
-              'BQID': label.labelCode,
+              'BQID': label.labelNumber,
               'USNAM': userInfo?.number,
               'ZNAME_CN': userInfo?.name,
             }

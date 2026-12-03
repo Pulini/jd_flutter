@@ -11,6 +11,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 品质检验-检验明细页：录入各项检验数量与结果
+///
+/// 使用说明：作为独立路由打开；异常项以栅格展示并可跳转异常记录。
 class QualityInspectionDetailPage extends StatefulWidget {
   const QualityInspectionDetailPage({super.key});
 
@@ -102,6 +105,9 @@ class _QualityInspectionDetailPageState
   }
 }
 
+/// 检验异常项栅格单元
+///
+/// 使用说明：[data] 为异常项数据，[state]/[logic] 用于联动与提交。
 class _QiDetailAbnormalGridItem extends StatelessWidget {
   final QualityInspectionAbnormalItemInfo data;
   final QualityInspectionState state;
@@ -176,6 +182,7 @@ class _QiDetailAbnormalGridItem extends StatelessWidget {
                       decoration: const BoxDecoration(
                         borderRadius: BorderRadius.only(
                           bottomLeft: Radius.circular(8),
+                          bottomRight: Radius.circular(8),
                         ),
                         color: Colors.orange,
                       ),

@@ -11,6 +11,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 
 import 'smart_delivery_logic.dart';
 
+/// 智能送货主页面：送货单列表与入口
+///
+/// 使用说明：作为独立路由打开；可进入物料列表与创建送货单。
 class SmartDeliveryPage extends StatefulWidget {
   const SmartDeliveryPage({super.key});
 

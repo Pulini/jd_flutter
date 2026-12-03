@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:rotated_corner_decoration/rotated_corner_decoration.dart';
 import 'production_dispatch_logic.dart';
 
+/// 生产派工明细页：录入/调整派工数量并提交
+///
+/// 使用说明：作为独立路由打开，复用 `ProductionDispatchLogic`；底部为保存/提交按钮。
 class ProductionDispatchDetailPage extends StatefulWidget {
   const ProductionDispatchDetailPage({super.key});
 
@@ -95,6 +98,7 @@ class _ProductionDispatchDetailPageState
   }
 }
 
+/// 明细-工序项（选择工序并录入数量）
 class _DispatchDetailWorkProcedureItem extends StatelessWidget {
   final WorkCardList data;
   final int index;
@@ -246,6 +250,9 @@ class _DispatchDetailWorkProcedureItem extends StatelessWidget {
   }
 }
 
+/// 明细-派工项（按人员/工序分配数量）
+///
+/// 使用说明：[onLongPress] 为长按回调（通常用于删除），[onDeleteItem] 为删除回调。
 class _DispatchDetailDispatchItem extends StatelessWidget {
   final DispatchInfo data;
   final Function onTap;
@@ -331,6 +338,9 @@ class _DispatchDetailDispatchItem extends StatelessWidget {
   }
 }
 
+/// 明细区块标题
+///
+/// 使用说明：[state] 用于读取汇总信息。
 class _DispatchDetailTitle extends StatelessWidget {
   final ProductionDispatchState state;
 
@@ -378,6 +388,9 @@ class _DispatchDetailTitle extends StatelessWidget {
   }
 }
 
+/// 明细操作按钮组（新增/清空等）
+///
+/// 使用说明：[logic]/[state] 用于操作，[setStateFn] 为刷新回调。
 class _DispatchDetailOperationButtons extends StatelessWidget {
   final ProductionDispatchLogic logic;
   final ProductionDispatchState state;
@@ -446,6 +459,9 @@ class _DispatchDetailOperationButtons extends StatelessWidget {
   }
 }
 
+/// 明细工序区块（工序列表容器）
+///
+/// 使用说明：[logic]/[state] 用于联动。
 class _DispatchDetailWorkProcedure extends StatelessWidget {
   final ProductionDispatchLogic logic;
   final ProductionDispatchState state;
@@ -483,6 +499,9 @@ class _DispatchDetailWorkProcedure extends StatelessWidget {
   }
 }
 
+/// 明细派工区块（派工列表容器）
+///
+/// 使用说明：[logic]/[state] 用于联动。
 class _DispatchDetailDispatch extends StatelessWidget {
   final ProductionDispatchLogic logic;
   final ProductionDispatchState state;
@@ -603,6 +622,9 @@ class _DispatchDetailDispatch extends StatelessWidget {
   }
 }
 
+/// 明细底部按钮组（保存/提交）
+///
+/// 使用说明：[logic]/[state] 用于提交，[context] 用于弹窗。
 class _DispatchDetailBottomButtons extends StatelessWidget {
   final ProductionDispatchLogic logic;
   final ProductionDispatchState state;

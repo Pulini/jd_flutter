@@ -16,6 +16,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'pack_order_list_logic.dart';
 import 'pack_order_list_state.dart';
 
+/// 包装单列表页：查询包装单并进入零件派工
+///
+/// 使用说明：作为独立路由打开；列表项可展开查看包装明细。
 class PackOrderListPage extends StatefulWidget {
   const PackOrderListPage({super.key});
 
@@ -131,6 +134,7 @@ class _PackOrderListPageState extends State<PackOrderListPage> {
   }
 }
 
+/// 包装单列表项（可展开）
 class _PackOrderItem extends StatefulWidget {
   final OrderPackageInfo data;
   final PackOrderListState state;

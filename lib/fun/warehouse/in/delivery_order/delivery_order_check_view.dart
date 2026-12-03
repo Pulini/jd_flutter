@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'delivery_order_logic.dart';
 import 'delivery_order_state.dart';
 
+/// 送货单核对页：核对送货单明细数量并提交
+///
+/// 使用说明：作为独立路由打开；明细项由 `DeliveryOrderDetailItemInfo` 渲染，提交逻辑在 `DeliveryOrderLogic`。
 class DeliveryOrderCheckPage extends StatefulWidget {
   const DeliveryOrderCheckPage({super.key});
 
@@ -324,6 +327,9 @@ class _DeliveryOrderCheckPageState extends State<DeliveryOrderCheckPage> {
   }
 }
 
+/// 送货单核对明细项
+///
+/// 使用说明：[data] 为单条送货单明细数据（件号、数量、单位等）。
 class _DeliveryOrderCheckItem extends StatelessWidget {
   final DeliveryOrderDetailItemInfo data;
 

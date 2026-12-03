@@ -11,6 +11,9 @@ import 'smart_delivery_dialog.dart';
 import 'smart_delivery_logic.dart';
 
 
+/// 智能送货-物料列表页：查询可送货物料
+///
+/// 使用说明：作为独立路由打开；勾选物料后进入创建送货单页。
 class SmartDeliveryMaterialListPage extends StatefulWidget {
   const SmartDeliveryMaterialListPage({super.key});
 

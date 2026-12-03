@@ -84,10 +84,10 @@ class SapInnerBoxLabelSplitLogic extends GetxController {
                       'ZBQLX': v.labelType ?? '',
                     })
                 .toList(),
+            hasMaterialList: 0,
           ));
     } else {
       errorDialog(content: 'sap_inner_box_label_split_no_printable_label'.tr);
     }
   }
-
 }

@@ -4,6 +4,7 @@ import 'package:jd_flutter/bean/http/response/check_code_info.dart';
 import 'package:jd_flutter/bean/http/response/sap_picking_info.dart';
 import 'package:jd_flutter/fun/warehouse/code_list_report/code_list_report_view.dart';
 import 'package:jd_flutter/fun/warehouse/in/production_scan_warehouse/production_scan_warehouse_state.dart';
+import 'package:jd_flutter/route.dart';
 import 'package:jd_flutter/utils/extension_util.dart';
 import 'package:jd_flutter/utils/utils.dart';
 import 'package:jd_flutter/utils/web_api.dart';
@@ -142,6 +143,7 @@ class ProductionScanWarehouseLogic extends GetxController {
       if (response.resultCode == resultSuccess) {
         state.peopleNumber.text = number.toString();
         state.peopleName.value = response.data;
+        spSave('${RouteConfig.productionScanWarehouse.name}peopleNumber', number!);
       } else {
         state.peopleName.value = '';
       }

@@ -65,7 +65,7 @@ class SapSalesShipmentLogic extends GetxController {
     }
     if (code.isLabel()) {
       for (var pallet in state.palletList) {
-        pallet.where((v) => v.labelCode == code).forEach((label) {
+        pallet.where((v) => v.labelNumber == code).forEach((label) {
           label.pickQty > 0
               ? label.pickQty = 0
               : label.pickQty = label.quantity ?? 0;

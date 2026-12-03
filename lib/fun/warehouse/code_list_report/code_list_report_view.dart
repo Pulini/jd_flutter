@@ -8,7 +8,14 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 条码清单报表页：按查询条件展示动态列的条码/数量报表
+///
+/// 使用说明：
+/// - 作为独立路由打开，无构造参数；列由 `ReportInfo` 动态下发（`DataList` 带宽度与内容），
+///   因此表格需要横向滚动，宽度按列宽 + 12 计算；
+/// - 数据与查询条件由 `CodeListReportLogic` 维护，页面销毁时自动 `Get.delete`。
 class CodeListReportPage extends StatefulWidget {
+  /// 创建条码清单报表页
   const CodeListReportPage({super.key});
 
   @override
@@ -75,8 +82,12 @@ class _CodeListReportPageState extends State<CodeListReportPage> {
   }
 }
 
+/// 动态列表格的一行（按列宽渲染单元格，数值右对齐、文本左对齐）
 class _CodeListReportItem2 extends StatelessWidget {
+  /// 该行的单元格数据集合
   final List<DataList> list;
+
+  /// 行背景色（表头与数据行使用不同底色）
   final Color bkg;
 
   const _CodeListReportItem2({required this.list, required this.bkg});

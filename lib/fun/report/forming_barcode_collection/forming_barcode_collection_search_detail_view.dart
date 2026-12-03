@@ -6,6 +6,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 
 import 'forming_barcode_collection_logic.dart';
 
+/// 成型条码采集-搜索明细页：按条件搜索采集记录
+///
+/// 使用说明：作为独立路由打开，复用采集页的 logic/state。
 class FormingBarcodeCollectionSearchDetailPage extends StatefulWidget {
   const FormingBarcodeCollectionSearchDetailPage({super.key});
 

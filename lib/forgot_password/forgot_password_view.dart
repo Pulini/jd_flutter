@@ -8,13 +8,21 @@ import 'package:jd_flutter/widget/field.dart';
 import 'forgot_password_logic.dart';
 import 'forgot_password_state.dart';
 
+/// 忘记密码页（无参数）：账号 + 验证码 + 新密码重置流程
+///
+/// 使用说明：
+/// - 作为独立路由打开：`Get.to(() => const ForgotPasswordPage())`；
+/// - 三步输入：账号 → 获取短信验证码 → 设置新密码；提交逻辑在 `ForgotPasswordLogic`；
+/// - 重置成功后自动返回登录页。
 class ForgotPasswordPage extends StatefulWidget {
+  /// 创建忘记密码页
   const ForgotPasswordPage({super.key});
 
   @override
   State<ForgotPasswordPage> createState() => _ForgotPasswordPageState();
 }
 
+/// 忘记密码页状态：账号/验证码/新密码表单与重置流程
 class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
   final ForgotPasswordLogic logic = Get.put(ForgotPasswordLogic());
   final ForgotPasswordState state = Get.find<ForgotPasswordLogic>().state;

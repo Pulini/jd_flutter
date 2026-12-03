@@ -16,6 +16,9 @@ import 'package:rotated_corner_decoration/rotated_corner_decoration.dart';
 import 'sap_purchase_stock_in_logic.dart';
 import 'sap_purchase_stock_in_state.dart';
 
+/// SAP 采购入库页：查询采购订单、绑定送货单并入库
+///
+/// 使用说明：作为独立路由打开；支持进入核对页与明细页。
 class SapPurchaseStockInPage extends StatefulWidget {
   const SapPurchaseStockInPage({super.key});
 

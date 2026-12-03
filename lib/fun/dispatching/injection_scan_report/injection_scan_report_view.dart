@@ -11,6 +11,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'injection_scan_report_label_view.dart';
 import 'injection_scan_report_state.dart';
 
+/// 注塑扫码报工页：扫描注塑件条码报工
+///
+/// 使用说明：作为独立路由打开；可进入标签页查看已生成标签。
 class InjectionScanReportPage extends StatefulWidget {
   const InjectionScanReportPage({super.key});
 
@@ -156,6 +159,7 @@ class _InjectionScanReportPageState extends State<InjectionScanReportPage> {
   }
 }
 
+/// 注塑扫码报工列表项（按料号分组展示扫码数量）
 class _InjectionScanReportItem1 extends StatelessWidget {
   final ShowProcessPlanDetailInfo data;
   final InjectionScanReportLogic logic;
@@ -244,6 +248,7 @@ class _InjectionScanReportItem1 extends StatelessWidget {
   }
 }
 
+/// 注塑扫码报工的文字单元格（统一字号与对齐）
 class _InjectionScanReportText extends StatelessWidget {
   final String mes;
   final Color backColor;
@@ -282,6 +287,7 @@ class _InjectionScanReportText extends StatelessWidget {
   }
 }
 
+/// 注塑扫码报工的表头行
 class _InjectionScanReportTitle extends StatelessWidget {
   final InjectionScanReportState state;
 
@@ -363,6 +369,7 @@ class _InjectionScanReportTitle extends StatelessWidget {
       _InjectionScanReportHeaderText(mes: mes);
 }
 
+/// 注塑扫码报工的表头文字单元格
 class _InjectionScanReportHeaderText extends StatelessWidget {
   final String mes;
 

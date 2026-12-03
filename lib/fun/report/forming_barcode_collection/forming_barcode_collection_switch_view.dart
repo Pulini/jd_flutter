@@ -11,6 +11,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 
 import 'forming_barcode_collection_logic.dart';
 
+/// 成型条码采集-切换采集方式页（鞋盒/箱标等）
+///
+/// 使用说明：作为独立路由打开，复用采集页的 logic/state；选择后返回采集页生效。
 class FormingBarcodeCollectionSwitchPage extends StatefulWidget {
   const FormingBarcodeCollectionSwitchPage({super.key});
 

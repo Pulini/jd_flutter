@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// 设备保养记录页：查询设备保养记录
+///
+/// 使用说明：作为独立路由打开；可进入明细与维修记录页。
 class DeviceMaintenanceRecordPage extends StatefulWidget {
   const DeviceMaintenanceRecordPage({super.key});
 

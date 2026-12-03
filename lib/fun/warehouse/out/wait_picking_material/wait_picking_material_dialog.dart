@@ -479,6 +479,9 @@ void checkPickerDialog({required Function(WorkerInfo) confirm}) {
 Widget _modifyContextEditText(WaitPickingMaterialOrderInfo info) =>
     _ModifyContextEditTextWidget(info: info);
 
+/// 待领料-修改数量/备注的输入控件（弹窗内使用）
+///
+/// 使用说明：[info] 为当前待领料单据，输入结果回写到该对象。
 class _ModifyContextEditTextWidget extends StatelessWidget {
   final WaitPickingMaterialOrderInfo info;
 

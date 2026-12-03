@@ -9,6 +9,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 待领料明细页：展示某单据下的物料明细
+///
+/// 使用说明：作为独立路由打开；明细项可展开查看标签/批次信息。
 class WaitPickingMaterialDetailPage extends StatefulWidget {
   const WaitPickingMaterialDetailPage({super.key});
 
@@ -178,6 +181,9 @@ class _WaitPickingMaterialDetailPageState
   }
 }
 
+/// 待领料明细项
+///
+/// 使用说明：[item] 为单条物料明细数据。
 class _WaitPickingMaterialDetailItem extends StatelessWidget {
   final WaitPickingMaterialOrderSubInfo item;
   final void Function({required List<WaitPickingMaterialOrderModelInfo> subItemList}) onModifyQty;

@@ -6,6 +6,7 @@ import 'package:jd_flutter/utils/extension_util.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/preview_label_list_widget.dart';
 import 'package:jd_flutter/widget/preview_label_widget.dart';
+import 'package:jd_flutter/widget/preview_web_label_widget.dart';
 import 'package:jd_flutter/widget/tsc_label_templates/dynamic_label_110w.dart';
 
 import 'sap_carton_label_binding_state.dart';
@@ -188,14 +189,33 @@ class SapCartonLabelBindingLogic extends GetxController {
           content: 'carton_label_binding_select_label_type'.tr,
           confirmText: 'carton_label_binding_material_label'.tr,
           confirmColor: Colors.blue,
-          confirm: () => toPrintView(createOutBoxLabel(labelsData, true)),
+          // confirm: () => toPrintView(createOutBoxLabel(labelsData, true)),
+          confirm: () => toWebPrint(labelsData, 1),
           cancelText: 'carton_label_binding_common_label'.tr,
           cancelColor: Colors.blue,
-          cancel: () => toPrintView(createOutBoxLabel(labelsData, false)),
+          // cancel: () => toPrintView(createOutBoxLabel(labelsData, false)),
+          cancel: () => toWebPrint(labelsData, 0),
         );
       },
       error: (msg) => errorDialog(content: msg),
     );
+  }
+
+  void toWebPrint(
+    Map<SapPrintLabelInfo, List<SapPrintLabelSubInfo>> labelsData,
+    int hasMaterialList,
+  ) {
+    var labels = <Map<String, dynamic>>[];
+    labelsData.forEach((k, v) {
+      labels.add({
+        'BQID': k.labelID ?? '',
+        'ZBQLX': k.labelType ?? '',
+      });
+    });
+    Get.to(() => PreviewWebLabelList(
+          labelCodes: labels,
+          hasMaterialList: hasMaterialList,
+        ));
   }
 
   void toPrintView(List<Widget> labelView) {
@@ -240,7 +260,7 @@ class SapCartonLabelBindingLogic extends GetxController {
         manufactureDate: label.manufactureDate ?? '',
         consignee: label.shipToParty ?? '',
         hasNotes: true,
-        notes: label.remarks??''
+        notes: label.remarks ?? '',
       ));
     });
     return labelView;

@@ -12,6 +12,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 
 import 'process_dispatch_register_logic.dart';
 
+/// 工序派工登记页：扫描/选择派工单并登记派工
+///
+/// 使用说明：作为独立路由打开；可进入登记报表、修改标签人员、打印标签等页面。
 class ProcessDispatchRegisterPage extends StatefulWidget {
   const ProcessDispatchRegisterPage({super.key});
 

@@ -24,7 +24,7 @@ class SapRelocationPickingLogic extends GetxController {
       return;
     }
     if (code.isLabel()) {
-      if (state.materialList.any((v) => v.labelCode == code)) {
+      if (state.materialList.any((v) => v.labelNumber == code)) {
         showSnackBar(message: 'sap_relocation_pick_scanned_barcode'.tr, isWarning: true);
       } else {
         state.checkPalletOrLabel(

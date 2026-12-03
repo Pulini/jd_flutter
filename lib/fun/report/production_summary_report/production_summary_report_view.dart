@@ -8,6 +8,9 @@ import 'package:jd_flutter/widget/spinner_widget.dart';
 import 'production_summary_report_logic.dart';
 
 
+/// 生产汇总报表页：汇总各线体/工序的产量
+///
+/// 使用说明：作为独立路由打开；数据按日期区间查询。
 class ProductionSummaryReportPage extends StatefulWidget {
   const ProductionSummaryReportPage({super.key});
 

@@ -32,6 +32,8 @@ class DeliveryOrderState {
   var palletNumber = ''.obs;
   String bindingFactoryNO = '';
 
+  var targetPalletLabels=<PalletDetailItem1Info>[];
+
   void getDeliveryOrders({
     required String startDate,
     required String endDate,

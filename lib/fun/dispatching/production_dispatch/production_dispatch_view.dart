@@ -21,6 +21,9 @@ import 'package:url_launcher/url_launcher_string.dart';
 import 'production_dispatch_logic.dart';
 import 'package:jd_flutter/route.dart';
 
+/// 生产派工页：查询生产派工单并执行派工/打印
+///
+/// 使用说明：作为独立路由打开；列表分两种布局（普通/手机），底部为批量操作按钮。
 class ProductionDispatchPage extends StatefulWidget {
   const ProductionDispatchPage({super.key});
 
@@ -311,6 +314,10 @@ Expanded _buildDispatchText(String text, Color backgroundColor) {
   );
 }
 
+/// 生产派工列表项（普通布局）
+///
+/// 使用说明：[data] 为派工单数据，[index] 为行号，[logic] 用于操作；
+/// [itemTitleStyle] 为标题样式，[printStatusText]/[printTextColor] 负责打印状态文案与配色。
 class _ProductionDispatchItem1 extends StatelessWidget {
   final ProductionDispatchOrderInfo data;
   final int index;
@@ -509,6 +516,9 @@ class _ProductionDispatchItem1 extends StatelessWidget {
   }
 }
 
+/// 生产派工列表项（手机布局）
+///
+/// 使用说明：[list] 为当前派工单下的明细集合，其余参数同 `_ProductionDispatchItem1`。
 class _ProductionDispatchItem2 extends StatefulWidget {
   final List<ProductionDispatchOrderInfo> list;
   final ProductionDispatchLogic logic;
@@ -686,6 +696,9 @@ class _ProductionDispatchItem2State extends State<_ProductionDispatchItem2> {
   }
 }
 
+/// 生产派工底部操作按钮组
+///
+/// 使用说明：[state]/[logic] 用于批量操作；[onQuery] 为查询回调；[onOpenInstruction] 为打开作业指导书回调。
 class _ProductionDispatchBottomButtons extends StatelessWidget {
   final ProductionDispatchState state;
   final ProductionDispatchLogic logic;

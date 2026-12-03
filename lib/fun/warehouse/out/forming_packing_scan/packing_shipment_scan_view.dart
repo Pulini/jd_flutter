@@ -9,6 +9,9 @@ import 'package:jd_flutter/utils/extension_util.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// 包装出货扫描页：扫描已装箱的箱标完成出货
+///
+/// 使用说明：作为独立路由打开；扫描结果由 `PackingShipmentScanLogic` 记录。
 class PackingShipmentScanPage extends StatefulWidget {
   const PackingShipmentScanPage({super.key});
 
@@ -17,6 +20,7 @@ class PackingShipmentScanPage extends StatefulWidget {
       _PackingShipmentScanPageState();
 }
 
+/// 包装出货扫描页状态：维护出货扫描列表
 class _PackingShipmentScanPageState extends State<PackingShipmentScanPage> {
   final logic = Get.put(PackingScanLogic());
   final state = Get.find<PackingScanLogic>().state;

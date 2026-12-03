@@ -11,6 +11,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// 工序派工登记-报表视图：汇总已登记派工数据
+///
+/// 使用说明：由登记页内嵌展示，也可作为独立路由打开；数据取自 `ProcessDispatchRegisterLogic`。
 class ProcessDispatchRegisterReportView extends StatefulWidget {
   const ProcessDispatchRegisterReportView({super.key});
 
@@ -70,6 +73,7 @@ class _ProcessDispatchRegisterReportViewState
   }
 }
 
+/// 派工登记报表行（按分组渲染派工明细）
 class _ProcessDispatchReportItem extends StatelessWidget {
   final ProcessDispatchLabelInfo data;
   final ProcessDispatchRegisterState state;

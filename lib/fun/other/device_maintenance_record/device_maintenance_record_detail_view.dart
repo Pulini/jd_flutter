@@ -5,6 +5,9 @@ import 'package:jd_flutter/fun/other/device_maintenance_record/device_maintenanc
 import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 
+/// 设备保养记录-明细页
+///
+/// 使用说明：作为独立路由打开，复用 `DeviceMaintenanceRecordLogic`；内容只读。
 class DeviceMaintenanceRecordDetailPage extends StatefulWidget {
   const DeviceMaintenanceRecordDetailPage({super.key});
 

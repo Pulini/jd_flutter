@@ -13,6 +13,9 @@ import 'package:jd_flutter/utils/extension_util.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 来访登记-明细页：查看来访详情与照片
+///
+/// 使用说明：作为独立路由打开；内容只读。
 class VisitRegisterDetailPage extends StatefulWidget {
   //来访登记详情页 离场
   const VisitRegisterDetailPage({super.key});
@@ -313,6 +316,9 @@ class _VisitRegisterDetailPageState extends State<VisitRegisterDetailPage> {
   }
 }
 
+/// 来访照片列表容器（横向展示多张照片）
+///
+/// 使用说明：[pics] 为照片数据集合，为空时不渲染。
 class _VisitRegisterPhotoList extends StatelessWidget {
   final List<PhotoBean>? pics;
 
@@ -343,6 +349,9 @@ class _VisitRegisterPhotoList extends StatelessWidget {
   }
 }
 
+/// 来访照片项（网络图 + 点击查看大图）
+///
+/// 使用说明：[photoUrl] 为图片地址。
 class _VisitRegisterComePhotoItem extends StatelessWidget {
   final String? photoUrl;
 

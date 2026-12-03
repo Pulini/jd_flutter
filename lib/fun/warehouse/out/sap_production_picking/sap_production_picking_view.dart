@@ -13,6 +13,9 @@ import 'package:rotated_corner_decoration/rotated_corner_decoration.dart';
 import 'sap_production_picking_logic.dart';
 import 'sap_production_picking_state.dart';
 
+/// SAP 生产领料页：查询生产领料单、扫码领料
+///
+/// 使用说明：作为独立路由打开；可进入明细与已扫条码列表。
 class SapProductionPickingPage extends StatefulWidget {
   const SapProductionPickingPage({super.key});
 
@@ -21,6 +24,7 @@ class SapProductionPickingPage extends StatefulWidget {
       _SapProductionPickingPageState();
 }
 
+/// 生产领料页状态：维护扫码列表与查询结果
 class _SapProductionPickingPageState extends State<SapProductionPickingPage> {
   final SapProductionPickingLogic logic = Get.put(SapProductionPickingLogic());
   final SapProductionPickingState state =

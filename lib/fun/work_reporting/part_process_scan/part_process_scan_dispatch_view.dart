@@ -11,6 +11,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/worker_check_widget.dart';
 
+/// 零件工序扫描-派工页：为扫描到的零件选择工序与人员
+///
+/// 使用说明：作为独立路由打开，复用 `PartProcessScanLogic`。
 class PartProcessScanDispatchPage extends StatefulWidget {
   const PartProcessScanDispatchPage({super.key});
 

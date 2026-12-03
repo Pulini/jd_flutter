@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// 零件报工撤销页：查询已报工记录并撤销报工
+///
+/// 使用说明：作为独立路由打开；撤销前二次确认，成功后刷新列表。
 class PartReportCancelPage extends StatefulWidget {
   const PartReportCancelPage({super.key});
 

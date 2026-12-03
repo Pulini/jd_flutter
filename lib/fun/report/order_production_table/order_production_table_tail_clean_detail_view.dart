@@ -12,6 +12,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'order_production_table_logic.dart';
 import 'order_production_table_state.dart';
 
+/// 订单生产排程-尾数清理明细页：逐张清理尾数内箱标签
+///
+/// 使用说明：作为独立路由打开；扫描/选择内箱标签后提交清理。
 class OrderProductionTableTailCleanDetailPage extends StatefulWidget {
   const OrderProductionTableTailCleanDetailPage({super.key});
 
@@ -161,6 +164,9 @@ class _NewCartonLabelScanClearTailDetailPageState
   }
 }
 
+/// 内箱标签项（尾数清理用）
+///
+/// 使用说明：[data] 为箱内标签尺寸明细数据。
 class _CartonInsideLabelItem extends StatelessWidget {
   final MantissaDataSizeList data;
 

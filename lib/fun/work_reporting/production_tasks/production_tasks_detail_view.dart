@@ -10,6 +10,9 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'production_tasks_logic.dart';
 import 'production_tasks_state.dart';
 
+/// 生产任务明细页：展示任务下各类型的明细表格
+///
+/// 使用说明：作为独立路由打开，复用 `ProductionTasksLogic`；表格行按 [type] 切换不同列定义。
 class ProductionTasksDetailPage extends StatefulWidget {
   const ProductionTasksDetailPage({super.key});
 
@@ -315,6 +318,9 @@ class _ProductionTasksDetailPageState extends State<ProductionTasksDetailPage> {
   }
 }
 
+/// 明细表格行
+///
+/// 使用说明：[data] 为单行明细数据（可为空，此时渲染占位）；[type] 决定列定义；[logic] 用于取列配置。
 class _ProductionTasksDetailTableItem extends StatelessWidget {
   final ProductionTasksDetailItemInfo? data;
   final int? type;

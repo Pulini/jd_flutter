@@ -5,6 +5,9 @@ import 'package:jd_flutter/fun/warehouse/manage/quality_inspection/quality_inspe
 import 'package:jd_flutter/fun/warehouse/manage/quality_inspection/quality_inspection_state.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 
+/// 品质检验-检验汇总报表页
+///
+/// 使用说明：作为独立路由打开；报表按异常记录明细展开成表格行。
 class QualityInspectionReportPage extends StatefulWidget {
   const QualityInspectionReportPage({super.key});
 
@@ -30,6 +33,9 @@ class _QualityInspectionReportPageState
   }
 }
 
+/// 报表中的单个检验单区块
+///
+/// 使用说明：[data] 为检验单报表数据。
 class _InspectionReportItem extends StatelessWidget {
   final QualityInspectionReportInfo data;
   const _InspectionReportItem({required this.data});
@@ -156,6 +162,9 @@ class _InspectionReportItem extends StatelessWidget {
   }
 }
 
+/// 报表表格行
+///
+/// 使用说明：[list] 为异常记录明细列表，[index] 为行号。
 class _InspectionReportTableLine extends StatelessWidget {
   final List<ReportAbnormalRecordsDetailInfo> list;
   final int index;

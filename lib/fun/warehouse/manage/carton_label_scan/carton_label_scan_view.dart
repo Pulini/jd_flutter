@@ -16,6 +16,9 @@ import 'carton_label_scan_clear_tail.dart';
 import 'carton_label_scan_logic.dart';
 import 'carton_label_scan_state.dart';
 
+/// 箱标签扫描页：扫描外箱/内箱标签完成装箱
+///
+/// 使用说明：作为独立路由打开；支持尾数清理、优先级调整与进度查看入口。
 class CartonLabelScanPage extends StatefulWidget {
   const CartonLabelScanPage({super.key});
 
@@ -238,6 +241,9 @@ class _CartonLabelScanPageState extends State<CartonLabelScanPage> {
   }
 }
 
+/// 内箱标签项（箱标扫描主页面）
+///
+/// 使用说明：[data] 为箱内标签尺寸明细数据。
 class _CartonInsideLabelItem extends StatelessWidget {
   final LinkDataSizeList data;
   const _CartonInsideLabelItem({required this.data});

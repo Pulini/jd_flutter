@@ -8,6 +8,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 
 import 'part_process_scan_logic.dart';
 
+/// 零件工序扫描页：扫描零件条码进入工序报工
+///
+/// 使用说明：作为独立路由打开（内部 `Get.put(PartProcessScanLogic())`）；可进入派工/快速派工/修改报工页。
 class PartProcessScanPage extends StatefulWidget {
   const PartProcessScanPage({super.key});
 

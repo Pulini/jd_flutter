@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 
 import 'material_label_scan_state.dart';
 
+/// 物料标签扫描-物料明细页：展示已扫物料明细
+///
+/// 使用说明：作为独立路由打开；明细只读，异常提示通过 `showSnackBar` 弹出。
 class MaterialLabelScanDetailPage extends StatefulWidget {
   const MaterialLabelScanDetailPage({super.key});
 

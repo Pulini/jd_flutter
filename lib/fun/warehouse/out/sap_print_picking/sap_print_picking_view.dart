@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/spinner_widget.dart';
 import 'sap_print_picking_logic.dart';
 import 'sap_print_picking_state.dart';
 
+/// SAP 打印领料页：查询领料单、扫描标签并打印
+///
+/// 使用说明：作为独立路由打开；可进入明细、条码列表与余料转移页。
 class SapPrintPickingPage extends StatefulWidget {
   const SapPrintPickingPage({super.key});
 
@@ -20,6 +23,7 @@ class SapPrintPickingPage extends StatefulWidget {
   State<SapPrintPickingPage> createState() => _SapPrintPickingPageState();
 }
 
+/// 打印领料页状态：维护扫码列表与页面跳转
 class _SapPrintPickingPageState extends State<SapPrintPickingPage> {
   final SapPrintPickingLogic logic = Get.put(SapPrintPickingLogic());
   final SapPrintPickingState state = Get.find<SapPrintPickingLogic>().state;

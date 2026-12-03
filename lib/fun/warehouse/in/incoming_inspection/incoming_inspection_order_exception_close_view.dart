@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/view_photo.dart';
 
+/// 来料检验单-异常处置关闭页：提交异常处置结果并关闭检验单
+///
+/// 使用说明：作为独立路由打开；必须填写处置意见，提交成功后退回列表。
 class OrderExceptionClosePage extends StatefulWidget {
   const OrderExceptionClosePage({super.key});
 
@@ -182,6 +185,9 @@ class _OrderExceptionClosePageState extends State<OrderExceptionClosePage> {
   }
 }
 
+/// 检验单网络照片项（异常关闭页复用）
+///
+/// 使用说明：[item] 为照片信息，[state] 为检验单上下文。
 class _IncomingInspectionNetPhotoItem extends StatelessWidget {
   final PhotoBean item;
   final IncomingInspectionState state;

@@ -8,6 +8,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'production_tasks_logic.dart';
 import 'production_tasks_state.dart';
 
+/// 生产任务-包装材料页：查看任务所需的包装材料
+///
+/// 使用说明：作为独立路由打开，复用 `ProductionTasksLogic`。
 class ProductionTasksPackMaterialPage extends StatefulWidget {
   const ProductionTasksPackMaterialPage({super.key});
 
@@ -58,6 +61,9 @@ class _ProductionTasksPackMaterialPageState
   }
 }
 
+/// 包装材料项
+///
+/// 使用说明：[data] 为单条包装材料数据（名称、规格、数量等）。
 class _PackMaterialItem extends StatelessWidget {
   final ProductionTasksPackMaterialInfo data;
   const _PackMaterialItem({required this.data});

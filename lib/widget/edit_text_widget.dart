@@ -2,8 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:jd_flutter/utils/extension_util.dart';
 
-//文本输入框
+/// 通用文本输入框（灰底圆角，右侧默认带清除按钮）
+///
+/// 使用说明：
+/// - [controller] 为空时内部自建控制器并用 [initStr] 初始化，销毁时自动释放；
+///   外部传入的 controller 由调用方自行释放；
+/// - [readOnly] 与 [isEnable] 区别：`readOnly` 仍可聚焦/复制但不可编辑，`isEnable=false` 整体禁用；
+/// - [myIcon] 可替换默认的清除图标（如放大镜、扫码图标），配合 [onIconTap] 处理点击。
+///
+/// 示例：
+/// ```dart
+/// EditText(
+///   hint: '请输入件号',
+///   controller: codeController,
+///   onChanged: (v) => logic.search(v),
+/// )
+/// ```
 class EditText extends StatefulWidget {
+  /// 创建文本输入框
   const EditText({
     super.key,
     this.hint,
@@ -18,16 +34,35 @@ class EditText extends StatefulWidget {
     this.myIcon,
   });
 
+  /// 初始文本，仅在未传 [controller] 时生效
   final String? initStr;
+
+  /// 是否自动获取焦点（弹出键盘），默认 false
   final bool hasFocus;
+
+  /// 是否可编辑（false 时整体禁用），默认 true
   final bool isEnable;
+
+  /// 是否显示右侧图标按钮，默认 true
   final bool hasClose;
+
+  /// 输入框 label 提示文字
   final String? hint;
+
+  /// 文本变化回调，参数为当前文本
   final Function(String v)? onChanged;
+
+  /// 外部文本控制器，传入后由调用方负责 dispose
   final TextEditingController? controller;
-  final bool readOnly; // 控制文本不可输入
-  final VoidCallback? onIconTap; // 清除按钮点击回调
-  final Widget? myIcon;       // 自定义后缀图标
+
+  /// 是否只读（不可编辑但仍可聚焦复制），默认 false
+  final bool readOnly;
+
+  /// 右侧图标点击回调（默认图标为清除）
+  final VoidCallback? onIconTap;
+
+  /// 自定义右侧图标，为空时显示默认清除图标
+  final Widget? myIcon;
 
   @override
   State<EditText> createState() => _EditTextState();
@@ -107,8 +142,25 @@ class _EditTextState extends State<EditText> {
   }
 }
 
-//数字小数输入框输入框
+/// 小数/整数数量输入框（自动格式化、超上限自动截断、可选重置与清除）
+///
+/// 使用说明：
+/// - [hasDecimal] 为 true 允许输入小数点，false 仅允许整数；
+/// - 输入值超过 [max] 时会自动回写为 [max] 并回调 [max]；
+/// - [resetQty] 不为 0 时，左侧显示重置按钮，点击回填为 [resetQty] 并回调；
+/// - 输入过程会实时格式化为 `toShowString()` 的形式（去除多余小数 0）。
+///
+/// 示例：
+/// ```dart
+/// NumberDecimalEditText(
+///   hint: '数量',
+///   max: 999.99,
+///   resetQty: 1,
+///   onChanged: (v) => qty = v,
+/// )
+/// ```
 class NumberDecimalEditText extends StatefulWidget {
+  /// 创建小数数量输入框
   const NumberDecimalEditText({
     super.key,
     this.hasDecimal = true,
@@ -123,15 +175,34 @@ class NumberDecimalEditText extends StatefulWidget {
     this.inputEnable = true,
   });
 
+  /// 输入框 label 提示文字
   final String? hint;
+
+  /// 输入框下方的辅助说明文字
   final String? helperText;
+
+  /// 是否允许小数，false 时仅允许整数
   final bool hasDecimal;
+
+  /// 允许的最大值，超出会被自动截断，默认 `double.infinity`
   final double? max;
+
+  /// 初始值，仅在未传 [controller] 时生效
   final double? initQty;
+
+  /// 是否自动获取焦点，默认 false
   final bool hasFocus;
+
+  /// 重置按钮回填值，为 0 时不显示重置按钮
   final double resetQty;
+
+  /// 数值变化回调，清空时回调 0
   final Function(double)? onChanged;
+
+  /// 外部文本控制器，传入后由调用方负责 dispose
   final TextEditingController? controller;
+
+  /// 是否可输入，false 时禁用，默认 true
   final bool? inputEnable;
 
   @override
@@ -264,8 +335,23 @@ class _NumberDecimalEditTextState extends State<NumberDecimalEditText> {
   }
 }
 
-//数字输入框输入框
+/// 整数输入框（仅数字、可选清除按钮）
+///
+/// 使用说明：
+/// - 只允许输入 0-9 数字，无小数；
+/// - 需要小数或上限控制请使用 [NumberDecimalEditText]；
+/// - [onChanged] 回调的是原始字符串，为空时为 ''。
+///
+/// 示例：
+/// ```dart
+/// NumberEditText(
+///   hint: '打印份数',
+///   initQty: 1,
+///   onChanged: (v) => copies = v,
+/// )
+/// ```
 class NumberEditText extends StatefulWidget {
+  /// 创建整数输入框
   const NumberEditText({
     super.key,
     this.hint,
@@ -276,11 +362,22 @@ class NumberEditText extends StatefulWidget {
     this.controller,
   });
 
+  /// 是否自动获取焦点，默认 false
   final bool hasFocus;
+
+  /// 是否显示右侧清除按钮，默认 true
   final bool showClean;
+
+  /// 输入框 label 提示文字
   final String? hint;
+
+  /// 初始整数值，仅在未传 [controller] 时生效
   final int? initQty;
+
+  /// 文本变化回调，参数为当前文本（清空后为 ''）
   final Function(String)? onChanged;
+
+  /// 外部文本控制器，传入后由调用方负责 dispose
   final TextEditingController? controller;
 
   @override

@@ -8,6 +8,9 @@ import 'package:jd_flutter/utils/extension_util.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 车间排产-报工记录列表页：查看已提交的排产报工
+///
+/// 使用说明：作为独立路由打开，复用 `WorkshopPlanningLogic`。
 class WorkshopPlanningReportListPage extends StatefulWidget {
   const WorkshopPlanningReportListPage({super.key});
 
@@ -36,6 +39,7 @@ class _WorkshopPlanningReportListPageState
   }
 }
 
+/// 排产报工记录列表项（展示单据与报工明细，点击可查看/删除）
 class _WorkshopReportListItem extends StatelessWidget {
   final WorkshopPlanningReportInfo data;
   final VoidCallback onTap;

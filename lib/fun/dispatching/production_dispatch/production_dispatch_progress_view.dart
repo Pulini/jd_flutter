@@ -4,6 +4,9 @@ import 'package:jd_flutter/bean/http/response/production_dispatch_order_info.dar
 import 'package:jd_flutter/fun/dispatching/production_dispatch/production_dispatch_logic.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 
+/// 生产派工-进度页：展示各派工单的生产进度
+///
+/// 使用说明：作为独立路由打开；进度以进度条展示。
 class ProductionDispatchProgressPage extends StatefulWidget {
   const ProductionDispatchProgressPage({super.key});
 
@@ -48,6 +51,7 @@ class _ProductionDispatchProgressPageState
   }
 }
 
+/// 派工进度项（进度条 + 数量）
 class _ProductionDispatchProgressItem extends StatelessWidget {
   final OrderProgressShowInfo data;
 

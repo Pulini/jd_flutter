@@ -9,6 +9,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 零件工序扫描-报工派工视图（同时展示报工与派工信息）
+///
+/// 使用说明：作为独立路由打开，复用 `PartProcessScanLogic`。
 class PartProcessScanReportDispatchView extends StatefulWidget {
   const PartProcessScanReportDispatchView({super.key});
 

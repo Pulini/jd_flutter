@@ -22,6 +22,7 @@ class ProductionScanWarehouseState {
 
   //从数据库读取条码信息
   ProductionScanWarehouseState() {
+
     BarCodeInfo.getSave(
       type: BarCodeReportType.productionScanInStock.text,
       callback: (list) => barCodeList.value = list,

@@ -11,6 +11,9 @@ import 'package:jd_flutter/utils/utils.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/view_photo.dart';
 
+/// 来料检验单-已关闭页：展示已关闭的检验单详情（只读）
+///
+/// 使用说明：作为独立路由打开，数据由 `IncomingInspectionLogic`/`State` 提供；照片以网络图展示。
 class OrderClosedPage extends StatefulWidget {
   const OrderClosedPage({super.key});
 
@@ -175,6 +178,9 @@ class _OrderClosedPageState extends State<OrderClosedPage> {
   }
 }
 
+/// 检验单网络照片项
+///
+/// 使用说明：[item] 为照片信息，[state] 用于取当前检验单上下文。
 class _IncomingInspectionNetPhotoItem extends StatelessWidget {
   final PhotoBean item;
   final IncomingInspectionState state;

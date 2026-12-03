@@ -6,13 +6,21 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'message_center_logic.dart';
 import 'message_center_state.dart';
 
+/// 消息中心页（无参数）：展示系统/业务消息列表
+///
+/// 使用说明：
+/// - 作为独立路由打开：`Get.to(() => const MessageCenterPage())`；
+/// - 数据由 `MessageCenterLogic`/`MessageCenterState` 提供，支持下拉刷新与分页加载；
+/// - 点击消息按 `MessageInfo` 中的类型跳转对应业务页面（若有）。
 class MessageCenterPage extends StatefulWidget {
+  /// 创建消息中心页
   const MessageCenterPage({super.key});
 
   @override
   State<MessageCenterPage> createState() => _MessageCenterPageState();
 }
 
+/// 消息中心页状态：加载消息列表、已读标记与分页刷新
 class _MessageCenterPageState extends State<MessageCenterPage> {
   final MessageCenterLogic logic = Get.put(MessageCenterLogic());
   final MessageCenterState state = Get.find<MessageCenterLogic>().state;

@@ -14,6 +14,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 临时订单明细页：展示临时收货单明细
+///
+/// 使用说明：作为独立路由打开；普通端与手机端使用不同的明细项布局。
 class TemporaryOrderDetailPage extends StatefulWidget {
   const TemporaryOrderDetailPage({super.key});
 
@@ -247,6 +250,9 @@ class _TemporaryOrderDetailPageState extends State<TemporaryOrderDetailPage> {
 Expanded _buildTemporaryOrderItemText(String text, TextStyle itemTextStyle) =>
     Expanded(child: Text(text, style: itemTextStyle));
 
+/// 临时订单明细项（普通布局）
+///
+/// 使用说明：[data] 为明细数据，[logic] 用于操作，[itemTextStyle] 为统一文字样式。
 class _TemporaryOrderDetailItem extends StatelessWidget {
   final TemporaryOrderDetailReceiptInfo data;
   final TemporaryOrderLogic logic;
@@ -442,6 +448,9 @@ class _TemporaryOrderDetailItem extends StatelessWidget {
   }
 }
 
+/// 临时订单明细项（手机布局）
+///
+/// 使用说明：参数同 `_TemporaryOrderDetailItem`，仅布局不同。
 class _TemporaryOrderDetailPhoneItem extends StatelessWidget {
   final TemporaryOrderDetailReceiptInfo data;
   final TemporaryOrderLogic logic;

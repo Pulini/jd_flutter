@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// PUMA 防伪出库扫码页：连续扫码出库，扫码结果带音频与计数提示
+///
+/// 使用说明：作为独立路由打开，页面内自行取 `Get.find` 的业务控制器；重复扫码由逻辑层去重。
 class PumaAntiCounterfeitingOutboundPage extends StatefulWidget {
   const PumaAntiCounterfeitingOutboundPage({super.key});
 

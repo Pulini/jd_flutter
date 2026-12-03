@@ -14,6 +14,9 @@ import 'package:rotated_corner_decoration/rotated_corner_decoration.dart';
 import 'sap_inner_box_label_split_logic.dart';
 import 'sap_inner_box_label_split_state.dart';
 
+/// SAP 内箱标签拆分页：把一张内箱标签拆成多张
+///
+/// 使用说明：作为独立路由打开；输入拆分数量后生成新标签并可直接打印。
 class SapInnerBoxLabelSplitPage extends StatefulWidget {
   const SapInnerBoxLabelSplitPage({super.key});
 
@@ -103,6 +106,9 @@ class _SapInnerBoxLabelSplitPageState extends State<SapInnerBoxLabelSplitPage> {
   }
 }
 
+/// 原始标签项（待拆分）
+///
+/// 使用说明：[label] 为原标签信息。
 class _SplitOriginalItem extends StatelessWidget {
   final SapPrintLabelInfo label;
   const _SplitOriginalItem({required this.label});
@@ -178,6 +184,9 @@ class _SplitOriginalItem extends StatelessWidget {
   }
 }
 
+/// 拆分后的新标签项（可修改数量）
+///
+/// 使用说明：[newLabel] 为拆分生成的标签数据。
 class _SplitLabelSubItem extends StatefulWidget {
   final SapLabelSplitInfo newLabel;
   final void Function(SapLabelSplitInfo) onDelete;
@@ -188,6 +197,7 @@ class _SplitLabelSubItem extends StatefulWidget {
   State<_SplitLabelSubItem> createState() => _SplitLabelSubItemState();
 }
 
+/// 拆分新标签项状态：维护数量输入的编辑态
 class _SplitLabelSubItemState extends State<_SplitLabelSubItem> {
 
   @override
@@ -276,6 +286,9 @@ class _SplitLabelSubItemState extends State<_SplitLabelSubItem> {
   }
 }
 
+/// 新标签汇总项
+///
+/// 使用说明：[state] 用于读取拆分结果与打印操作。
 class _SplitNewLabelItem extends StatelessWidget {
   final SapInnerBoxLabelSplitState state;
   final SapInnerBoxLabelSplitLogic logic;

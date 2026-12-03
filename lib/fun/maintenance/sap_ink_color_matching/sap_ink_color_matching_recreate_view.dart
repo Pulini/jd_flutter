@@ -11,6 +11,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 
 import 'sap_ink_color_matching_logic.dart';
 
+/// SAP 油墨配色-重新配色页：按原单参数重新生成配色
+///
+/// 使用说明：作为独立路由打开，复用 `SapInkColorMatchingLogic`；提交后生成新配色单。
 class SapInkColorMatchingRecreatePage extends StatefulWidget {
   const SapInkColorMatchingRecreatePage({super.key});
 

@@ -8,6 +8,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// 采购订单入库-标签绑定页：扫描标签并绑定到当前收货单
+///
+/// 使用说明：作为独立路由打开；已扫标签列表与绑定关系由 `PurchaseOrderWarehousingLogic` 维护。
 class PurchaseOrderWarehousingBindingLabelPage extends StatefulWidget {
   const PurchaseOrderWarehousingBindingLabelPage({super.key});
 
@@ -174,6 +177,9 @@ class _PurchaseOrderWarehousingBindingLabelPageState
   }
 }
 
+/// 已扫描标签项
+///
+/// 使用说明：[data] 为标签信息，[logic] 用于删除/查看明细。
 class _PurchaseOrderBindingLabelItem extends StatelessWidget {
   final DeliveryOrderLabelInfo data;
   final PurchaseOrderWarehousingLogic logic;

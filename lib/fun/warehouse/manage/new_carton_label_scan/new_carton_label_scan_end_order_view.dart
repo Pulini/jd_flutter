@@ -6,6 +6,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'new_carton_label_scan_logic.dart';
 import 'new_carton_label_scan_state.dart';
 
+/// 新箱标签扫描-订单结案页：提交结案并展示残留数据
+///
+/// 使用说明：作为独立路由打开；结案前需确认所有箱标已扫描完成。
 class NewCartonLabelScanEndOrderPage extends StatefulWidget {
   const NewCartonLabelScanEndOrderPage({super.key});
 

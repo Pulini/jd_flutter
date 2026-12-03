@@ -5,6 +5,9 @@ import 'package:jd_flutter/fun/warehouse/in/quality_inspection_list/quality_insp
 import 'package:jd_flutter/fun/warehouse/in/quality_inspection_list/quality_inspection_list_state.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 
+/// 品质检验单明细页：展示检验项目与结果
+///
+/// 使用说明：作为独立路由打开；明细数据来自 `QualityInspectionListState`。
 class QualityInspectionListDetailPage extends StatefulWidget {
   const QualityInspectionListDetailPage({super.key});
 
@@ -157,6 +160,9 @@ class _QualityInspectionListDetailPageState
   }
 }
 
+/// 检验明细项
+///
+/// 使用说明：[item] 为单条检验信息（项目、数量、结果等）。
 class _QiListDetailItem extends StatelessWidget {
   final StuffQualityInspectionInfo item;
   const _QiListDetailItem({required this.item});

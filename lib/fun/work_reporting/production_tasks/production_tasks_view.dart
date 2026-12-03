@@ -15,6 +15,10 @@ import 'package:rotated_corner_decoration/rotated_corner_decoration.dart';
 import 'production_tasks_logic.dart';
 import 'production_tasks_state.dart';
 
+/// 生产任务页：展示月度/今日产量指标与任务列表，支持排序与选中
+///
+/// 使用说明：作为独立路由打开（内部 `Get.put(ProductionTasksLogic())`）；
+/// 任务列表使用 `AnimatedList`（`orderListKey`）做增删与移动动画。
 class ProductionTasksPage extends StatefulWidget {
   const ProductionTasksPage({super.key});
 
@@ -465,6 +469,9 @@ class _ProductionTasksPageState extends State<ProductionTasksPage> {
   }
 }
 
+/// 日目标头部：展示月度完成量、今日完成量与今日目标
+///
+/// 使用说明：[monthCompleteQty]/[todayCompleteQty]/[todayTargetQty] 为三个指标值；[refresh] 为刷新回调。
 class _DailyTargetHeader extends StatelessWidget {
   final double monthCompleteQty;
   final double todayCompleteQty;
@@ -562,6 +569,7 @@ class _DailyTargetHeader extends StatelessWidget {
   }
 }
 
+/// 通用分割线（与生产任务页配色一致的细线）
 class _Divider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -574,6 +582,9 @@ class _Divider extends StatelessWidget {
   }
 }
 
+/// 指标卡：图标 + 标签 + 数值
+///
+/// 使用说明：[label] 标签，[value] 数值，[icon] 图标，[color] 主色，[highlight] 是否高亮强调。
 class _MetricItem extends StatelessWidget {
   final String label;
   final String value;
@@ -624,6 +635,9 @@ class _MetricItem extends StatelessWidget {
   }
 }
 
+/// 完成率指标项（进度条 + 百分比）
+///
+/// 使用说明：[label] 标签，[rate] 比例 0~1，[rateStr] 展示用百分比文本，[isOver] 是否超额，[accentColor] 强调色。
 class _RateItem extends StatelessWidget {
   final String label;
   final double rate;
@@ -761,6 +775,10 @@ Container(
     );
     */
 
+/// 生产任务订单项（含选中、上移/下移/置顶操作）
+///
+/// 使用说明：[data] 为任务数据，[animation] 为列表增删动画，[index] 为行下标，
+/// [state]/[logic] 用于联动；[onSelected]/[onMoveUp]/[onMoveDown]/[onMoveTop] 为对应操作回调。
 class _ProductionTasksOrderItem extends StatefulWidget {
   final ProductionTasksSubInfo data;
   final Animation<double> animation;
@@ -1103,6 +1121,9 @@ class _ProductionTasksOrderItemState extends State<_ProductionTasksOrderItem> {
   }
 }
 
+/// 正在移除的任务项（仅用于 AnimatedList 移除动画）
+///
+/// 使用说明：[animation] 为移除动画。
 class _ProductionTasksOrderRemoveItem extends StatelessWidget {
   final Animation<double> animation;
 
@@ -1121,6 +1142,9 @@ class _ProductionTasksOrderRemoveItem extends StatelessWidget {
   }
 }
 
+/// 包装方式标签组
+///
+/// 使用说明：[packetWay] 为包装方式文字列表。
 class _ProductionTasksPacketWay extends StatelessWidget {
   final List<String> packetWay;
 
@@ -1158,6 +1182,9 @@ class _ProductionTasksPacketWay extends StatelessWidget {
   }
 }
 
+/// 特殊要求标签组
+///
+/// 使用说明：[specificRequirements] 为特殊要求文字列表。
 class _ProductionTasksSpecificRequirements extends StatelessWidget {
   final List<String> specificRequirements;
 

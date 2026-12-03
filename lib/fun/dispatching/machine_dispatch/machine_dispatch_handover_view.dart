@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'machine_dispatch_dialog.dart';
 import 'machine_dispatch_logic.dart';
 
+/// 机台派工-交接班页：交接当前机台派工状态
+///
+/// 使用说明：作为独立路由打开；交接后机台归属变更。
 class MachineDispatchHandoverPage extends StatefulWidget {
   const MachineDispatchHandoverPage({super.key});
 

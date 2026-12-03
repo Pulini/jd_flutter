@@ -16,6 +16,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'sap_wms_split_label_logic.dart';
 import 'sap_wms_split_label_state.dart';
 
+/// SAP WMS 标签拆分页：按数量拆分 WMS 标签
+///
+/// 使用说明：作为独立路由打开；输入拆分数量后执行拆分，可重新打印原标签。
 class SapWmsSplitLabelPage extends StatefulWidget {
   const SapWmsSplitLabelPage({super.key});
 
@@ -131,6 +134,9 @@ class _SapWmsSplitLabelPageState extends State<SapWmsSplitLabelPage> {
   }
 }
 
+/// 原始标签拆分项（含数量输入框）
+///
+/// 使用说明：[state] 为拆分页状态，[controller]/[fn] 控制数量输入与焦点，[onSplit] 为拆分回调。
 class _SplitOriginalLabelItem extends StatelessWidget {
   final SapWmsSplitLabelState state;
   final TextEditingController controller;
@@ -253,6 +259,9 @@ class _SplitOriginalLabelItem extends StatelessWidget {
   }
 }
 
+/// 拆分结果标签项
+///
+/// 使用说明：[label] 为拆分生成的标签，[onTap] 为点击回调。
 class _SplitLabelItem extends StatelessWidget {
   final ReprintLabelInfo label;
   final VoidCallback onTap;

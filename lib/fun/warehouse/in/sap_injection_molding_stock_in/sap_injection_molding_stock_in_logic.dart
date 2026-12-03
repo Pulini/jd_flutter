@@ -75,20 +75,14 @@ class SapInjectionMoldingStockInLogic extends GetxController {
         );
         return;
       }
+      /* 缅甸厂用虚拟库位和虚拟托盘，允许不扫托盘，后端根据工厂自行判断是否赋值托盘号
       if (state.pallet == null) {
         showSnackBar(
           message: 'sap_injection_molding_stock_in_scan_pallet_tips'.tr,
           isWarning: true,
         );
         return;
-      }
-      // if (!state.reportedList.contains(code)) {
-      //   showSnackBar(
-      //     message: 'sap_injection_molding_stock_in_label_state_error'.tr,
-      //     isWarning: true,
-      //   );
-      //   return;
-      // }
+      }*/
       BarCodeInfo(
         code: code,
         type: BarCodeReportType.injectionMoldingStockIn.text,

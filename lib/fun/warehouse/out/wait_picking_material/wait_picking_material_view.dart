@@ -21,6 +21,9 @@ import 'package:jd_flutter/widget/signature_page.dart';
 import 'wait_picking_material_logic.dart';
 import 'wait_picking_material_state.dart';
 
+/// 待领料列表页：按物料/供应商查询待领料单据
+///
+/// 使用说明：作为独立路由打开；列表按屏宽自适应，底部显示各类数量合计。
 class WaitPickingMaterialPage extends StatefulWidget {
   const WaitPickingMaterialPage({super.key});
 
@@ -29,6 +32,7 @@ class WaitPickingMaterialPage extends StatefulWidget {
       _WaitPickingMaterialPageState();
 }
 
+/// 待领料列表页状态：维护查询结果、合计与明细跳转
 class _WaitPickingMaterialPageState extends State<WaitPickingMaterialPage> {
   final WaitPickingMaterialLogic logic = Get.put(WaitPickingMaterialLogic());
   final WaitPickingMaterialState state =
@@ -914,6 +918,9 @@ class _WaitPickingMaterialPageState extends State<WaitPickingMaterialPage> {
   }
 }
 
+/// 待领料列表项的小标题文字
+///
+/// 使用说明：[title] 为小标题文案。
 class _WaitPickingMaterialItemSubTitle extends StatelessWidget {
   final String title;
   final String data;
@@ -948,6 +955,9 @@ class _WaitPickingMaterialItemSubTitle extends StatelessWidget {
   }
 }
 
+/// 待领料列表物料子项
+///
+/// 使用说明：[data] 为物料数据，[logic] 用于操作。
 class _WaitPickingMaterialSubItem extends StatelessWidget {
   final WaitPickingMaterialOrderInfo order;
   final int index;

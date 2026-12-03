@@ -16,6 +16,9 @@ import 'package:jd_flutter/widget/switch_button_widget.dart';
 
 import 'work_order_list_logic.dart';
 
+/// 工单列表页：查询生产工单并进入零件/标签页
+///
+/// 使用说明：作为独立路由打开；可进入零件挑选（`PartPickPage`）与标签页（`PartLabelPage`）。
 class WorkOrderListPage extends StatefulWidget {
   const WorkOrderListPage({super.key});
 

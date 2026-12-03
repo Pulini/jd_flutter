@@ -6,6 +6,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 
 import 'new_carton_label_scan_logic.dart';
 
+/// 新箱标签扫描进度页（新版）
+///
+/// 使用说明：作为独立路由打开；按订单展示进度并可进入明细。
 class NewCartonLabelScanProgressPage extends StatefulWidget {
   const NewCartonLabelScanProgressPage({super.key});
 

@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/view_photo.dart';
 
+/// 来料检验单-待处理页：录入处理意见并提交
+///
+/// 使用说明：作为独立路由打开；处理意见与照片由 `IncomingInspectionLogic` 提交。
 class OrderWaitProcessingPage extends StatefulWidget {
   const OrderWaitProcessingPage({super.key});
 
@@ -187,6 +190,9 @@ class _OrderWaitProcessingPageState extends State<OrderWaitProcessingPage> {
   }
 }
 
+/// 检验单网络照片项（待处理页复用）
+///
+/// 使用说明：[item] 为照片信息，[state] 为检验单上下文。
 class _IncomingInspectionNetPhotoItem extends StatelessWidget {
   final PhotoBean item;
   final IncomingInspectionState state;

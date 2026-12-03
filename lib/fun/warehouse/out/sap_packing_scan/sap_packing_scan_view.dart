@@ -20,6 +20,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'sap_packing_scan_logic.dart';
 import 'sap_packing_scan_state.dart';
 
+/// SAP 包装扫描页：扫描/选择标签完成包装
+///
+/// 使用说明：作为独立路由打开；可进入送货单列表与缓存列表。
 class SapPackingScanPage extends StatefulWidget {
   const SapPackingScanPage({super.key});
 
@@ -27,6 +30,7 @@ class SapPackingScanPage extends StatefulWidget {
   State<SapPackingScanPage> createState() => _SapPackingScanPageState();
 }
 
+/// SAP 包装扫描页状态：维护包装物料列表与扫码逻辑
 class _SapPackingScanPageState extends State<SapPackingScanPage> {
   final SapPackingScanLogic logic = Get.put(SapPackingScanLogic());
   final SapPackingScanState state = Get.find<SapPackingScanLogic>().state;
@@ -384,6 +388,9 @@ class _SapPackingScanPageState extends State<SapPackingScanPage> {
   }
 }
 
+/// 包装扫描物料项
+///
+/// 使用说明：[data] 为单条包装物料数据。
 class _SapPackingScanMaterialItem extends StatelessWidget {
   final SapPackingScanMaterialInfo data;
 

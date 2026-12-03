@@ -4,8 +4,23 @@ import 'package:get/get.dart';
 import 'package:jd_flutter/bean/http/response/worker_info.dart';
 import 'package:jd_flutter/utils/utils.dart';
 
-//自定义输入框 根据工号查询员工
+/// 工号输入校验框：输入工号后自动查询员工信息并回显姓名
+///
+/// 使用说明：
+/// - 输入长度 ≥ 6 位才触发查询，查询成功后在输入框下方（helperText）显示员工姓名；
+/// - 查询失败时在 errorText 位置显示错误信息；
+/// - 校验结果始终通过 [onChanged] 抛给调用方：成功为 `WorkerInfo`，失败/清空为 `null`；
+/// - [init] 非空时会在初始化阶段自动查询一次。
+///
+/// 示例：
+/// ```dart
+/// WorkerCheck(
+///   hint: '请输入工号',
+///   onChanged: (worker) => selectedWorker = worker,
+/// )
+/// ```
 class WorkerCheck extends StatefulWidget {
+  /// 创建工号校验框
   const WorkerCheck({
     super.key,
     required this.onChanged,
@@ -15,10 +30,19 @@ class WorkerCheck extends StatefulWidget {
     this.workerNameColor,
   });
 
+  /// 校验结果回调：查询成功返回员工信息，失败或清空返回 null
   final Function(WorkerInfo?) onChanged;
+
+  /// 输入框 label 提示文字，为空时使用多语言文案“请输入工号”
   final String? hint;
+
+  /// label 文字颜色，默认 `Colors.black54`
   final Color? hintColor;
+
+  /// 初始工号，非空时自动查询
   final String? init;
+
+  /// 员工姓名回显颜色，默认 `Colors.green.shade700`
   final Color? workerNameColor;
 
   @override

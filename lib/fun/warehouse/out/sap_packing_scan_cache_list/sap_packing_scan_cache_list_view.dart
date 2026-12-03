@@ -18,6 +18,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'sap_packing_scan_cache_list_logic.dart';
 import 'sap_packing_scan_cache_list_state.dart';
 
+/// SAP 包装扫描-缓存列表页：查看本地缓存的待提交包装数据
+///
+/// 使用说明：作为独立路由打开；可清空缓存或继续提交。
 class SapPackingScanCacheListPage extends StatefulWidget {
   const SapPackingScanCacheListPage({super.key});
 

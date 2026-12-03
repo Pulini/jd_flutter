@@ -17,6 +17,9 @@ import 'attendance_dashboard_state.dart';
 ///1、需要给除厂长及人资和生管外的管理人员发送飞书考勤信息卡片，点击卡片进入考勤明细，展示当天组员出勤情况和月出勤率
 ///2、给厂长及人资和生管单独开发网页版考勤界面，查看全厂考勤情况，通过层级依次进入到考勤明细，最终定位到组员出勤明细，且需要展示每个层级的月出勤率
 ///3、重新开发当前app端考勤模块，以网页版考勤内容做界面减法，实现厂长及人资和生管的对全长考勤的掌控
+/// 考勤看板页：展示出勤概况与班组人员信息
+///
+/// 使用说明：作为独立路由打开（内部 `Get.put(AttendanceDashboardLogic())`）；支持下拉刷新。
 class AttendanceDashboardPage extends StatefulWidget {
   const AttendanceDashboardPage({super.key});
 
@@ -151,6 +154,9 @@ class _AttendanceDashboardPageState extends State<AttendanceDashboardPage>
   }
 }
 
+/// 考勤看板统计项
+///
+/// 使用说明：[data] 为看板汇总数据（出勤率、人数等）。
 class AttendanceDashboardItem extends StatefulWidget {
   const AttendanceDashboardItem({super.key, required this.data});
 
@@ -363,6 +369,9 @@ class _AttendanceDashboardItemState extends State<AttendanceDashboardItem>
   }
 }
 
+/// 班组成员信息卡
+///
+/// 使用说明：[data] 为单个成员信息（姓名、工号、出勤状态）。
 class _TeamMemberInfoCard extends StatelessWidget {
   final TeamMemberInfo data;
 
@@ -468,6 +477,9 @@ class _TeamMemberInfoCard extends StatelessWidget {
   }
 }
 
+/// 出勤率圆环进度（看板内部使用）
+///
+/// 使用说明：[max] 为总数，[value] 为已出勤数，按 `value/max` 绘制圆环。
 class _AttendancePercentProgress extends StatelessWidget {
   final double max;
   final double value;
@@ -514,6 +526,9 @@ class _AttendancePercentProgress extends StatelessWidget {
   }
 }
 
+/// 考勤明细卡片（两段文字 + 图标）
+///
+/// 使用说明：[text1] 为主文字，[text2] 为副文字。
 class _AttendanceItemCard extends StatelessWidget {
   static const _textStyle = TextStyle(
     fontSize: 10,

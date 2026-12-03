@@ -9,6 +9,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// SAP 销售出货-托盘明细视图：展示托盘内标签并支持选择
+///
+/// 使用说明：作为独立路由打开；可扫码或手动选择标签。
 class SapSalesShipmentPalletView extends StatefulWidget {
   const SapSalesShipmentPalletView({super.key});
 
@@ -63,7 +66,7 @@ class _SapSalesShipmentPalletViewState
                         children: [
                           textSpan(
                             hint: 'sap_sales_shipment_pallet_label_no'.tr,
-                            text: item.labelCode ?? '',
+                            text: item.labelNumber ?? '',
                             isBold: false,
                             textColor: Colors.green,
                           ),

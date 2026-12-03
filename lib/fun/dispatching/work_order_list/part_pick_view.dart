@@ -5,6 +5,9 @@ import 'package:jd_flutter/fun/dispatching/work_order_list/work_order_list_logic
 import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 
+/// 工单-零件挑选页：从工单中选择零件
+///
+/// 使用说明：作为独立路由打开；确认后回传所选零件。
 class PartPickPage extends StatefulWidget {
   const PartPickPage({super.key});
 

@@ -15,6 +15,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'sap_surplus_material_stock_in_logic.dart';
 import 'sap_surplus_material_stock_in_state.dart';
 
+/// SAP 剩余物料入库页：扫描剩余物料条码入库
+///
+/// 使用说明：作为独立路由打开；支持 USB 扫码枪监听（`sap_surplus_material_stock_in_usb_monitor`）。
 class SapSurplusMaterialStockInPage extends StatefulWidget {
   const SapSurplusMaterialStockInPage({super.key});
 

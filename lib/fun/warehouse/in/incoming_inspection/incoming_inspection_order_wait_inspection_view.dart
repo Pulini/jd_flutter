@@ -12,6 +12,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/view_photo.dart';
 
+/// 来料检验单-待检验页：拍照/上传照片并提交检验结果
+///
+/// 使用说明：作为独立路由打开；本地照片以 `File` 形式管理与上传，提交逻辑在 `IncomingInspectionLogic`。
 class OrderWaitInspectionPage extends StatefulWidget {
   const OrderWaitInspectionPage({super.key});
 
@@ -169,6 +172,9 @@ class _OrderWaitInspectionPageState extends State<OrderWaitInspectionPage> {
   }
 }
 
+/// 本地照片项（可预览/删除）
+///
+/// 使用说明：[f] 为本地文件，[state]/[logic] 用于联动刷新与删除。
 class _IncomingInspectionPhotoItem extends StatefulWidget {
   final File f;
   final IncomingInspectionState state;
@@ -227,6 +233,9 @@ class _IncomingInspectionPhotoItemState
   }
 }
 
+/// 添加照片按钮（点击走 `takePhoto` 拍照/选图）
+///
+/// 使用说明：[state] 用于把新照片写入当前检验单。
 class _IncomingInspectionAddPhoto extends StatelessWidget {
   final IncomingInspectionState state;
 

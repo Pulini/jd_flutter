@@ -11,6 +11,9 @@ import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'quality_inspection_logic.dart';
 import 'quality_inspection_state.dart';
 
+/// 品质检验主页面：查询检验单并进入明细录入
+///
+/// 使用说明：作为独立路由打开；列表项可展开查看检验单明细。
 class QualityInspectionPage extends StatefulWidget {
   const QualityInspectionPage({super.key});
 
@@ -126,6 +129,9 @@ class _QualityInspectionPageState extends State<QualityInspectionPage> {
   }
 }
 
+/// 品质检验单列表项
+///
+/// 使用说明：[data] 为检验单数据，[logic] 用于操作，[refresh] 为刷新回调。
 class _InspectionItem extends StatelessWidget {
   final QualityInspectionInfo data;
   final QualityInspectionLogic logic;
@@ -185,6 +191,9 @@ class _InspectionItem extends StatelessWidget {
   }
 }
 
+/// 品质检验单明细子项
+///
+/// 使用说明：[data] 为明细数据，[logic] 用于操作，[refresh] 为刷新回调。
 class _InspectionSubItem extends StatelessWidget {
   final QualityInspectionOrderInfo data;
   final QualityInspectionLogic logic;

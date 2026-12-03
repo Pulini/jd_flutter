@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'sap_put_on_shelves_logic.dart';
 import 'sap_put_on_shelves_state.dart';
 
+/// SAP 上架页：查看待上架数据并进入扫码上架
+///
+/// 使用说明：作为独立路由打开；上架完成后刷新列表。
 class SapPutOnShelvesPage extends StatefulWidget {
   const SapPutOnShelvesPage({super.key});
 

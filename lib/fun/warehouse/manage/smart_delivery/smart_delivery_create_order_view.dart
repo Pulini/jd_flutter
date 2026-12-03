@@ -9,6 +9,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'smart_delivery_dialog.dart';
 import 'smart_delivery_logic.dart';
 
+/// 智能送货-创建送货单页：选择物料并生成送货单
+///
+/// 使用说明：作为独立路由打开；提交成功后返回列表并刷新。
 class CreateDeliveryOrderPage extends StatefulWidget {
   const CreateDeliveryOrderPage({super.key});
 

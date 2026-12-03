@@ -14,14 +14,34 @@ import 'package:jd_flutter/widget/widgets_to_image_widget.dart';
 
 import 'custom_widget.dart';
 
+/// 单张标签预览页（可调打印速度/浓度，支持本机打印与网络打印）
+///
+/// 使用说明：
+/// - 作为独立路由打开：`Get.to(() => PreviewLabel(labelWidget: xxx))`；
+/// - 进入后由 [WidgetsToImage] 把 [labelWidget] 截图，截图完成前标题栏显示加载圈；
+/// - 打印速度（1~10）、浓度（1~15）滑块值会写入本地缓存（`spSavePrintSpeed` / `spSavePrintDensity`），下次进入沿用；
+/// - 打印图标长按可打开蓝牙打印机选择框；
+/// - 页面为单例保护：重复 push 会自动 `Get.back()` 并提示“标签预览页面已经打开”。
+///
+/// 示例：
+/// ```dart
+/// Get.to(() => PreviewLabel(
+///   labelWidget: buildLabel(order),
+///   isDynamic: true,
+/// ));
+/// ```
 class PreviewLabel extends StatefulWidget {
+  /// 创建单张标签预览页
   const PreviewLabel({
     super.key,
     required this.labelWidget,
     this.isDynamic = false,
   });
 
+  /// 需要预览/打印的标签控件
   final Widget labelWidget;
+
+  /// 是否为动态标签模板（影响下发打印时的指令生成方式），默认 false
   final bool isDynamic;
 
   @override
@@ -36,6 +56,7 @@ class _PreviewLabelState extends State<PreviewLabel> {
   RxDouble printDensity = 0.0.obs;
   static bool _isAlreadyOpen = false;
 
+  /// 组装当前速度/浓度参数并把截图转成标签指令，调用本机（蓝牙）打印
   Future<void> printLabel() async {
     if (image.isEmpty) return;
     loadingShow('widget_generating_label'.tr);
@@ -78,6 +99,7 @@ class _PreviewLabelState extends State<PreviewLabel> {
     super.initState();
   }
 
+  /// 生成标签指令后弹出网络打印机选择框进行网络打印
   Future<void> onlinePrint() async {
     onLinePrintDialog([
       mergeUint8List(

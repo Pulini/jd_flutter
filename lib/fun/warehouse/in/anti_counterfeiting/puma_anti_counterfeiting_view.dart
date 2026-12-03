@@ -8,6 +8,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// PUMA 防伪码功能入口页：提供入库/出库/查询等入口
+///
+/// 使用说明：作为独立路由打开，无构造参数。
 class PumaAntiCounterfeitingPage extends StatefulWidget {
   const PumaAntiCounterfeitingPage({super.key});
 

@@ -12,6 +12,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'part_cross_docking_logic.dart';
 import 'part_cross_docking_state.dart';
 
+/// 零件越库（直接转运）扫码页：扫描条码完成越库
+///
+/// 使用说明：作为独立路由打开；扫码结果由 `PartCrossDockingLogic` 校验并记录。
 class PartCrossDockingPage extends StatefulWidget {
   const PartCrossDockingPage({super.key});
 
@@ -168,6 +171,9 @@ class _PartCrossDockingPageState extends State<PartCrossDockingPage> {
   }
 }
 
+/// 越库记录项
+///
+/// 使用说明：[item] 为条码信息，[logic] 用于删除/复核操作。
 class _PartCrossDockingItem extends StatelessWidget {
   final BarCodeInfo item;
   final PartCrossDockingLogic logic;

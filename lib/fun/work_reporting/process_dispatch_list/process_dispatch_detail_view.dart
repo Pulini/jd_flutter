@@ -15,6 +15,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 
+/// 工序派工单明细页：展示派工明细并支持打印派工单
+///
+/// 使用说明：作为独立路由打开；复用列表页的 `ProcessDispatchLogic`，打印由 `PrintUtil` 完成。
 class ProcessDispatchDetailPage extends StatefulWidget {
   const ProcessDispatchDetailPage({super.key});
 

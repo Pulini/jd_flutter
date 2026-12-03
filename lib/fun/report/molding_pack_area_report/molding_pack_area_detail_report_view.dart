@@ -6,6 +6,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 
 import 'molding_pack_area_report_logic.dart';
 
+/// 注塑包装区域-明细报表页
+///
+/// 使用说明：作为独立路由打开，复用 `MoldingPackAreaReportPageState`。
 class MoldingPackAreaDetailReportPage extends StatefulWidget {
   const MoldingPackAreaDetailReportPage({super.key});
 

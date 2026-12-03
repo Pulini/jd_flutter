@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/signature_page.dart';
 
+/// 领料单-过账页：核对领料明细并提交过账
+///
+/// 使用说明：作为独立路由打开；过账前会再次确认，结果弹窗提示。
 class PickingMaterialOrderPostingPage extends StatefulWidget {
   const PickingMaterialOrderPostingPage({super.key});
 
@@ -102,6 +105,9 @@ class _PickingMaterialOrderPostingPageState
   }
 }
 
+/// 过账明细项
+///
+/// 使用说明：[data] 为单条领料物料信息。
 class _PickingMaterialOrderPostingItem extends StatelessWidget {
   final PickingMaterialOrderMaterialInfo data;
   final void Function(VoidCallback fn) setStateFn;

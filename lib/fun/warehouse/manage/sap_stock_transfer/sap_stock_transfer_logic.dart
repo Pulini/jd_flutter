@@ -25,9 +25,9 @@ class SapStockTransferLogic extends GetxController {
         );
       } else {
         if (state.palletNumber.value == code) {
-          bool isAllSelected = state.labelList.every((v) => v.select);
+          bool isAllSelected = state.labelList.every((v) => v.select.value);
           for (var v in state.labelList) {
-            v.select = !isAllSelected;
+            v.select.value = !isAllSelected;
           }
           state.labelList.refresh();
         } else {
@@ -51,7 +51,7 @@ class SapStockTransferLogic extends GetxController {
       } else {
         state.labelList
             .where((v) => v.labelNumber == code)
-            .forEach((v) => v.select = !v.select);
+            .forEach((v) => v.select.value = !v.select.value);
         state.labelList.refresh();
       }
       return;
@@ -85,7 +85,7 @@ class SapStockTransferLogic extends GetxController {
       return;
     }
     if (state.targetPallet == null && state.newPallet == null) {
-      if (state.labelList.every((v) => !v.select)) {
+      if (state.labelList.every((v) => !v.select.value)) {
         msgDialog(
           content: 'sap_stock_transfer_need_scan_all_label_tips'.tr,
         );
@@ -102,7 +102,7 @@ class SapStockTransferLogic extends GetxController {
         );
       }
     } else {
-      var labels = state.labelList.where((v) => v.select).toList();
+      var labels = state.labelList.where((v) => v.select.value).toList();
       if (labels.isEmpty) {
         msgDialog(content: 'sap_stock_transfer_scan_or_select_goods_fo_transfer_tips'.tr);
       } else {
@@ -126,7 +126,7 @@ class SapStockTransferLogic extends GetxController {
             location: () => state.transferToNewPallet(
               warehouse: warehouse,
               tLocation: locationDialogController!.text,
-              list: state.labelList.where((v) => v.select).toList(),
+              list: state.labelList.where((v) => v.select.value).toList(),
               success: (msg) => successDialog(
                 content: msg,
                 back: () {

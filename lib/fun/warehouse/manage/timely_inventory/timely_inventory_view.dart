@@ -9,6 +9,9 @@ import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/picker/picker_controller.dart';
 import 'package:jd_flutter/widget/picker/picker_view.dart';
 
+/// 实时库存查询页：多条件查询库存
+///
+/// 使用说明：作为独立路由打开；查询条件在页面顶部，结果列表支持分页。
 class TimelyInventoryPage extends StatefulWidget {
   const TimelyInventoryPage({super.key});
 

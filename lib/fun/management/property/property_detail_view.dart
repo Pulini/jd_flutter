@@ -12,6 +12,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
+/// 资产明细页：展示资产详细信息
+///
+/// 使用说明：作为独立路由打开，复用 `PropertyLogic`；内容只读。
 class PropertyDetailPage extends StatefulWidget {
   const PropertyDetailPage({super.key});
 

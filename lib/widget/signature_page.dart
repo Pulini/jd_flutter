@@ -12,7 +12,23 @@ import 'package:native_device_orientation/native_device_orientation.dart';
 
 import 'custom_widget.dart';
 
+/// 手写签名页：手写板上签名后返回签名图片数据
+///
+/// 使用说明：
+/// - 作为独立路由打开：`final bytes = await Get.to(() => SignaturePage(name: '张三', callback: ...))`；
+/// - [signature] 传入已有签名图片可直接查看（此时不进入重签状态），为空表示需要手写；
+/// - 画笔参数固定为 `threshold: 3 / smoothRatio: 0.65 / velocityRange: 2`，旋转角度随设备方向自动调整；
+/// - 确认后通过 [callback] 抛出签名的 PNG 字节（`ByteData`）。
+///
+/// 示例：
+/// ```dart
+/// Get.to(() => SignaturePage(
+///   name: workerName,
+///   callback: (bytes) => logic.saveSignature(bytes),
+/// ));
+/// ```
 class SignaturePage extends StatefulWidget {
+  /// 创建手写签名页
   const SignaturePage({
     super.key,
     this.signature,
@@ -20,14 +36,20 @@ class SignaturePage extends StatefulWidget {
     required this.callback,
   });
 
+  /// 已有签名图片数据，传入时展示为已签名状态；为 null 时需要用户手写
   final ByteData? signature;
+
+  /// 签名人姓名（页面展示用）
   final String name;
+
+  /// 签名确认回调，参数为 PNG 图片字节
   final Function(ByteData) callback;
 
   @override
   State<SignaturePage> createState() => _SignaturePageState();
 }
 
+/// 签名页状态：维护手写板控制器、重签标记与设备方向旋转
 class _SignaturePageState extends State<SignaturePage> {
   var control = HandSignatureControl(
     initialSetup: const SignaturePathSetup(
@@ -162,14 +184,32 @@ class _SignaturePageState extends State<SignaturePage> {
   }
 }
 
+/// 工号 + 手写签名页：先输入工号校验员工，再手写签名并一起回传
+///
+/// 使用说明：
+/// - 作为独立路由打开；页面内输入工号（≥6 位自动查询），查询成功会回显员工头像与姓名；
+/// - 必须校验到员工且完成签名后才能确认，确认时通过 [callback] 同时抛出员工信息与签名图片；
+/// - 手写板与旋转逻辑同 [SignaturePage]。
+///
+/// 示例：
+/// ```dart
+/// Get.to(() => SignatureWithWorkerNumberPage(
+///   hint: '请输入工号',
+///   callback: (worker, signature) => logic.submit(worker, signature),
+/// ));
+/// ```
 class SignatureWithWorkerNumberPage extends StatefulWidget {
+  /// 创建工号 + 签名页
   const SignatureWithWorkerNumberPage({
     super.key,
     required this.hint,
     required this.callback,
   });
 
+  /// 工号输入框提示文字
   final String hint;
+
+  /// 确认回调，参数依次为校验到的员工信息与签名图片字节
   final Function(WorkerInfo, ByteData) callback;
 
   @override
@@ -177,6 +217,7 @@ class SignatureWithWorkerNumberPage extends StatefulWidget {
       _SignatureWithWorkerNumberPageState();
 }
 
+/// 工号签名页状态：维护员工查询结果、头像/姓名回显与手写板
 class _SignatureWithWorkerNumberPageState
     extends State<SignatureWithWorkerNumberPage> {
   var control = HandSignatureControl(

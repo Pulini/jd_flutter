@@ -7,19 +7,42 @@ const double _twoPi = math.pi * 2.0;
 const double _epsilon = .001;
 const double _sweep = _twoPi - _epsilon;
 
+/// 圆形液体进度（水位波浪填充的圆形容器）
+///
+/// 使用说明：
+/// - [value] 为水位比例 0.0 ~ 1.0，默认 0.5；
+/// - [borderWidth] 与 [borderColor] 必须同时设置或同时不设置，否则构造时抛 `ArgumentError`；
+/// - [center] 可放进度文字或图标（居中覆盖在水面上）；
+/// - 尺寸由父容器决定（`SizedBox`/`AspectRatio` 包裹使用）；
+/// - [backgroundColor] 缺省取 `scaffoldBackgroundColor`，[valueColor] 缺省取主题主色。
+///
+/// 示例：
+/// ```dart
+/// SizedBox(
+///   width: 120,
+///   height: 120,
+///   child: CircularProgress(
+///     value: 0.7,
+///     borderWidth: 3,
+///     borderColor: Colors.blue,
+///     center: const Text('70%'),
+///   ),
+/// )
+/// ```
 class CircularProgress extends ProgressIndicator {
-  //The width of the border, if this is set [borderColor] must also be set.
+  /// 边框宽度（需同时设置 [borderColor]）
   final double? borderWidth;
 
-  //The color of the border, if this is set [borderWidth] must also be set.
+  /// 边框颜色（需同时设置 [borderWidth]）
   final Color? borderColor;
 
-  //The widget to show in the center of the progress indicator.
+  /// 圆心处显示的内容（如进度文字）
   final Widget? center;
 
-  //The direction the liquid travels.
+  /// 液体波浪方向，默认纵向
   final Axis direction;
 
+  /// 创建圆形液体进度
   CircularProgress({
     super.key,
     double super.value = 0.5,
@@ -47,6 +70,7 @@ class CircularProgress extends ProgressIndicator {
       _LiquidCircularProgressIndicatorState();
 }
 
+/// 圆形液体进度状态：组合裁剪、背景绘制、边框绘制与 [Wave] 波浪层
 class _LiquidCircularProgressIndicatorState
     extends State<CircularProgress> {
   @override
@@ -76,6 +100,7 @@ class _LiquidCircularProgressIndicatorState
   }
 }
 
+/// 圆形进度背景画笔：填充未被液体覆盖部分的底色
 class _CirclePainter extends CustomPainter {
   final Color color;
 
@@ -91,6 +116,7 @@ class _CirclePainter extends CustomPainter {
   bool shouldRepaint(_CirclePainter oldDelegate) => color != oldDelegate.color;
 }
 
+/// 圆形进度边框画笔：按 [width]/[color] 描边
 class _CircleBorderPainter extends CustomPainter {
   final Color? color;
   final double? width;
@@ -117,6 +143,7 @@ class _CircleBorderPainter extends CustomPainter {
       color != oldDelegate.color || width != oldDelegate.width;
 }
 
+/// 圆形裁剪器：把绘制内容裁成正圆
 class _CircleClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
@@ -129,16 +156,33 @@ class _CircleClipper extends CustomClipper<Path> {
 }
 
 
+/// 自定义形状的液体进度（按传入 Path 裁剪，如瓶体、心形等任意轮廓）
+///
+/// 使用说明：
+/// - [shapePath] 必填，控件尺寸由该 Path 的边界（`getBounds()`）决定；
+/// - [direction] 必填，控制液体流动方向；
+/// - [center] 可放居中文字/图标；
+/// - [value] 为水位比例 0.0 ~ 1.0，默认 0.5。
+///
+/// 示例：
+/// ```dart
+/// CustomProgress(
+///   value: 0.6,
+///   direction: Axis.vertical,
+///   shapePath: Path()..addOval(Rect.fromCircle(center: const Offset(60, 60), radius: 50)),
+/// )
+/// ```
 class CustomProgress extends ProgressIndicator {
-  //The widget to show in the center of the progress indicator.
+  /// 中心显示内容
   final Widget? center;
 
-  //The direction the liquid travels.
+  /// 液体波浪方向
   final Axis direction;
 
-  //The path used to draw the shape of the progress indicator. The size of the progress indicator is controlled by the bounds of this path.
+  /// 控件轮廓路径，同时决定控件尺寸
   final Path shapePath;
 
+  /// 创建自定义形状液体进度
   const CustomProgress({
     super.key,
     double super.value = 0.5,
@@ -159,6 +203,7 @@ class CustomProgress extends ProgressIndicator {
   State<StatefulWidget> createState() => _LiquidCustomProgressIndicatorState();
 }
 
+/// 自定义形状液体进度状态：按 Path 尺寸/裁剪组合 [Wave] 波浪层
 class _LiquidCustomProgressIndicatorState
     extends State<CustomProgress> {
   @override
@@ -196,6 +241,7 @@ class _LiquidCustomProgressIndicatorState
   }
 }
 
+/// 自定义形状背景画笔：按 Path 填充底色
 class _CustomPathPainter extends CustomPainter {
   final Color color;
   final Path path;
@@ -213,6 +259,7 @@ class _CustomPathPainter extends CustomPainter {
       color != oldDelegate.color || path != oldDelegate.path;
 }
 
+/// 自定义形状裁剪器：直接用传入的 Path 作为裁剪区域
 class _CustomPathClipper extends CustomClipper<Path> {
   final Path path;
 
@@ -228,22 +275,40 @@ class _CustomPathClipper extends CustomClipper<Path> {
 }
 
 
+/// 条形液体进度（波浪从左/右侧推进，可带圆角与边框）
+///
+/// 使用说明：
+/// - [value] 为进度比例 0.0 ~ 1.0，默认 0.5；
+/// - [borderWidth] 与 [borderColor] 必须同时设置，否则构造时抛 `ArgumentError`；
+/// - [borderRadius] 控制四角圆角半径；
+/// - [center] 可放居中文字（如百分比）；
+/// - [direction] 默认横向，表示液体推进方向。
+///
+/// 示例：
+/// ```dart
+/// SizedBox(
+///   width: 200,
+///   height: 30,
+///   child: LinearProgress(value: 0.4, borderRadius: 15, center: const Text('40%')),
+/// )
+/// ```
 class LinearProgress extends ProgressIndicator {
-  //The width of the border, if this is set [borderColor] must also be set.
+  /// 边框宽度（需同时设置 [borderColor]）
   final double? borderWidth;
 
-  //The color of the border, if this is set [borderWidth] must also be set.
+  /// 边框颜色（需同时设置 [borderWidth]）
   final Color? borderColor;
 
-  //The radius of the border.
+  /// 边框圆角半径
   final double? borderRadius;
 
-  //The widget to show in the center of the progress indicator.
+  /// 中心显示内容
   final Widget? center;
 
-  //The direction the liquid travels.
+  /// 液体推进方向，默认横向
   final Axis direction;
 
+  /// 创建条形液体进度
   LinearProgress({
     super.key,
     double super.value = 0.5,
@@ -271,6 +336,7 @@ class LinearProgress extends ProgressIndicator {
   State<StatefulWidget> createState() => _LiquidLinearProgressIndicatorState();
 }
 
+/// 条形液体进度状态：组合圆角裁剪、背景、边框与 [Wave] 波浪层
 class _LiquidLinearProgressIndicatorState
     extends State<LinearProgress> {
   @override
@@ -304,6 +370,7 @@ class _LiquidLinearProgressIndicatorState
   }
 }
 
+/// 条形进度背景画笔：绘制圆角矩形底色
 class _LinearPainter extends CustomPainter {
   final Color color;
   final double radius;
@@ -325,6 +392,7 @@ class _LinearPainter extends CustomPainter {
   bool shouldRepaint(_LinearPainter oldDelegate) => color != oldDelegate.color;
 }
 
+/// 条形进度边框画笔：按 [width]/[color]/圆角描边
 class _LinearBorderPainter extends CustomPainter {
   final Color color;
   final double width;
@@ -359,6 +427,7 @@ class _LinearBorderPainter extends CustomPainter {
           radius != oldDelegate.radius;
 }
 
+/// 条形裁剪器：按圆角矩形裁剪绘制区域
 class _LinearClipper extends CustomClipper<Path> {
   final double? radius;
 

@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/picker/picker_controller.dart';
 import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// 仓库调拨页：选择调出/调入仓库并提交调拨
+///
+/// 使用说明：作为独立路由打开；调拨前会校验仓库是否相同并提示。
 class WarehouseAllocationPage extends StatefulWidget {
   const WarehouseAllocationPage({super.key});
 

@@ -13,6 +13,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'sap_picking_posting_logic.dart';
 import 'sap_picking_posting_state.dart';
 
+/// SAP 领料过账页：按半成品/成品分组核对并发起过账
+///
+/// 使用说明：作为独立路由打开；分组项可展开查看条码明细。
 class SapPickingPostingPage extends StatefulWidget {
   const SapPickingPostingPage({super.key});
 
@@ -20,6 +23,7 @@ class SapPickingPostingPage extends StatefulWidget {
   State<SapPickingPostingPage> createState() => _SapPickingPostingPageState();
 }
 
+/// SAP 领料过账页状态：维护分组数据与过账提交
 class _SapPickingPostingPageState extends State<SapPickingPostingPage> {
   final SapPickingPostingLogic logic = Get.put(SapPickingPostingLogic());
   final SapPickingPostingState state = Get.find<SapPickingPostingLogic>().state;
@@ -354,6 +358,9 @@ class _SapPickingPostingPageState extends State<SapPickingPostingPage> {
   }
 }
 
+/// 领料过账分组项（半成品/成品）
+///
+/// 使用说明：[data] 为分组数据，[logic] 用于过账与刷新。
 class _SapPickingPostingSemiFinishedItem extends StatefulWidget {
   final SapPickingPostingGroup data;
   final SapPickingPostingLogic logic;

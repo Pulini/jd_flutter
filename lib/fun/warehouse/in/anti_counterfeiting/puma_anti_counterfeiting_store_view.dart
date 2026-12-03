@@ -7,6 +7,9 @@ import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// PUMA 防伪入库（存储）扫码页：扫码录入并提示异常
+///
+/// 使用说明：作为独立路由打开；异常码会通过 `showSnackBar` 提示并继续扫码。
 class PumaAntiCounterfeitingStorePage extends StatefulWidget {
   const PumaAntiCounterfeitingStorePage({super.key});
 

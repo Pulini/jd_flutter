@@ -7,6 +7,9 @@ import 'package:jd_flutter/utils/extension_util.dart';
 import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 
+/// 维修单-创建组合标签页：勾选多张领料条码组合成一张标签
+///
+/// 使用说明：作为独立路由打开，复用 `MaintainLabelLogic`；确认后进入标签预览打印。
 class MaintainLabelCreateMixPage extends StatefulWidget {
   const MaintainLabelCreateMixPage({super.key});
 
@@ -108,6 +111,9 @@ class _MaintainLabelCreateMixPageState
   }
 }
 
+/// 组合标签可选条码项
+///
+/// 使用说明：[data] 为领料条码集合，[logic] 用于勾选联动。
 class _MaintainLabelCreateMixItem extends StatelessWidget {
   final List<PickingBarCodeInfo> data;
   final MaintainLabelLogic logic;

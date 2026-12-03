@@ -5,6 +5,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 
 ///标准格式标签模版
 ///75*45大小
+/// 75×45mm 固定版式标签通用模板（内部）
 Widget _fixedLabelTemplate75x45({
   required String qrCode,
   Widget? title,
@@ -142,6 +143,7 @@ Widget _fixedLabelTemplate75x45({
 }
 
 ///料头标
+/// 75×45mm 料头标签（含二维码、机台、班次、物料信息）
 Widget surplusMaterialLabel({
   required String qrCode,
   required String machine,
@@ -280,6 +282,7 @@ Widget surplusMaterialLabel({
 }
 
 ///机台派工 中文标签
+/// 75×45mm 机台派工标签（中文）
 Widget machineDispatchChineseFixedLabel({
   required String labelID,
   required String factoryType,
@@ -373,6 +376,7 @@ Widget machineDispatchChineseFixedLabel({
     );
 
 ///机台派工 英文标签
+/// 75×45mm 机台派工标签（英文）
 Widget machineDispatchEnglishFixedLabel({
   required String labelID,
   required String factoryType,
@@ -507,6 +511,7 @@ Widget machineDispatchEnglishFixedLabel({
     );
 
 ///湿印工序派工单标签
+/// 75×45mm 工序派工登记标签
 Widget processDispatchRegisterLabel({
   required String barCode,
   required String typeBody,
@@ -588,6 +593,7 @@ Widget processDispatchRegisterLabel({
     );
 
 ///贴标维护物料中文标
+/// 75×45mm 维修单物料标签（中文）
 Widget maintainLabelMaterialChineseFixedLabel({
   required String barCode,
   required String factoryType,
@@ -650,6 +656,7 @@ Widget maintainLabelMaterialChineseFixedLabel({
     );
 
 ///贴标维护物料英文标
+/// 75×45mm 维修单物料标签（英文）
 Widget maintainLabelMaterialEnglishFixedLabel({
   required String barCode,
   required String factoryType,
@@ -745,6 +752,7 @@ Widget maintainLabelMaterialEnglishFixedLabel({
     );
 
 ///贴标维护单件尺码中文标
+/// 75×45mm 维修单单尺寸标签（中文）
 Widget maintainLabelSingleSizeChineseFixedLabel({
   required String barCode,
   required String factoryType,
@@ -829,6 +837,7 @@ Widget maintainLabelSingleSizeChineseFixedLabel({
     );
 
 ///贴标维护单件尺码英文标
+/// 75×45mm 维修单单尺寸标签（英文）
 Widget maintainLabelSingleSizeEnglishFixedLabel({
   required String barCode,
   required String factoryType,
@@ -946,6 +955,7 @@ Widget maintainLabelSingleSizeEnglishFixedLabel({
     );
 
 ///sap wms标签拆分 1101仓库标签
+/// SAP 拆标 1101 仓库标签（75×45mm）
 Widget sapWmsSplitLabel1101WarehouseLabel({
   required String labelNumber,
   required String factory,
@@ -1031,6 +1041,7 @@ Widget sapWmsSplitLabel1101WarehouseLabel({
     );
 
 ///sap wms标签拆分 1102 1105仓库标签
+/// SAP 拆标 1102 / 1105 仓库标签（75×45mm）
 Widget sapWmsSplitLabel1102And1105WarehouseLabel({
   required String labelNumber,
   required String typeBody,
@@ -1077,6 +1088,7 @@ Widget sapWmsSplitLabel1102And1105WarehouseLabel({
     );
 
 ///sap wms标签拆分 1200仓库标签
+/// SAP 拆标 1200 仓库标签（75×45mm）
 Widget sapWmsSplitLabel1200WarehouseLabel({
   required String labelNumber,
   required String typeBody,
@@ -1154,6 +1166,7 @@ Widget sapWmsSplitLabel1200WarehouseLabel({
     );
 
 ///sap wms标签拆分 其他仓库标签
+/// SAP 拆标 其他仓库标签（75×45mm）
 Widget sapWmsSplitLabelOtherWarehouseLabel({
   required String labelNumber,
   required String typeBody,

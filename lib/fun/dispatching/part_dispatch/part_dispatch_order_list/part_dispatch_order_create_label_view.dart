@@ -10,6 +10,9 @@ import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/bean/http/response/part_dispatch_label_manage_info.dart';
 
+/// 零件派工-创建标签页：按数量生成并打印标签
+///
+/// 使用说明：作为独立路由打开；会校验总数量与明细数量是否一致。
 class PartDispatchOrderCreateLabelPage extends StatefulWidget {
   const PartDispatchOrderCreateLabelPage({super.key});
 
@@ -119,6 +122,7 @@ class _PartDispatchOrderCreateLabelPageState
   }
 }
 
+/// 创建标签页的表头项
 class _CreateLabelTitleItem extends StatelessWidget {
   final PartDispatchLabelManageState state;
   final PartDispatchLabelManageLogic logic;
@@ -298,6 +302,7 @@ class _CreateLabelTitleItem extends StatelessWidget {
   }
 }
 
+/// 创建标签的可编辑明细项（数量录入）
 class _CreateLabelItem extends StatelessWidget {
   final CreateLabelInfo data;
   final Color backgroundColor;
@@ -422,6 +427,7 @@ class _CreateLabelItem extends StatelessWidget {
   }
 }
 
+/// 创建标签的数量合计行
 class _CreateLabelTotalItem extends StatelessWidget {
   final PartDispatchLabelManageState state;
   final PartDispatchLabelManageLogic logic;

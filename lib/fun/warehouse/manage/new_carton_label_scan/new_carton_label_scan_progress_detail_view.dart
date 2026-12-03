@@ -5,6 +5,9 @@ import 'package:jd_flutter/fun/warehouse/manage/new_carton_label_scan/new_carton
 import 'package:jd_flutter/fun/warehouse/manage/new_carton_label_scan/new_carton_label_scan_state.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 
+/// 新箱标签扫描进度明细页（新版）
+///
+/// 使用说明：作为独立路由打开；展示订单内箱的扫描状态明细。
 class NewCartonLabelScanProgressDetailView extends StatefulWidget {
   const NewCartonLabelScanProgressDetailView({super.key});
 

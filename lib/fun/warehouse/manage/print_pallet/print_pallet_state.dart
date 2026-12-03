@@ -44,7 +44,7 @@ class PrintPalletState {
 
   void deleteLabel({
     required List<List<String>> list,
-    required Function(List<SapPalletDetailInfo>) success,
+    required Function(String) success,
     required Function(String) error,
   }) {
     sapPost(
@@ -53,20 +53,18 @@ class PrintPalletState {
       body: {
         "ZUSNAM": userInfo?.number,
         "ZNAME_CN": userInfo?.name,
+        "OPERATE": '01',
         "GT_REQITEMS": [
           for(var label in list)
           {
-            "ZFTRAYNO": label.first,//托盘单号
+            "ZFTRAYNO": label.first,//托盘号
             "ZPIECE_NO": label.last,//件号-标签
           }
         ]
       },
     ).then((response) async {
       if (response.resultCode == resultSuccess) {
-        success.call(await compute(
-          parseJsonToList,
-          ParseJsonParams(response.data, SapPalletDetailInfo.fromJson),
-        ));
+        success.call(response.message??'');
       } else {
         error.call(response.message ?? 'query_default_error'.tr);
       }

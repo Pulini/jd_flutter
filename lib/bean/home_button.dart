@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:jd_flutter/bean/http/response/home_function_info.dart';
 import 'package:jd_flutter/route.dart';
@@ -116,6 +117,15 @@ List<ButtonItem> formatButton(List<HomeFunctions> data) {
       }
     }
     functions.addAll(list);
+  }
+  for (var fun in functions) {
+    if (fun is HomeButtonGroup) {
+      for(var sub in fun.functionGroup){
+        debugPrint('${sub.name} - ${sub.description}');
+      }
+    } else {
+      debugPrint('${fun.name} - ${fun.description}');
+    }
   }
   return functions;
 }

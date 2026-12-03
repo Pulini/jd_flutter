@@ -8,6 +8,9 @@ import 'package:jd_flutter/widget/dialogs.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/scanner.dart';
 
+/// 成型条码采集-优先级页：调整采集顺序
+///
+/// 使用说明：作为独立路由打开，复用采集页的 logic/state；保存后按新顺序出库。
 class FormingBarcodeCollectionPriorityPage extends StatefulWidget {
   const FormingBarcodeCollectionPriorityPage({super.key});
 

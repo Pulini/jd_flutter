@@ -12,6 +12,9 @@ import 'package:jd_flutter/widget/scanner.dart';
 import 'sap_production_picking_logic.dart';
 import 'sap_production_picking_state.dart';
 
+/// SAP 生产领料-明细页：展示领料单明细并可执行领料
+///
+/// 使用说明：作为独立路由打开；明细可勾选后提交领料。
 class SapProductionPickingDetailPage extends StatefulWidget {
   const SapProductionPickingDetailPage({super.key});
 
