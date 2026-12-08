@@ -158,7 +158,7 @@ class _PalletItemState extends State<_PalletItem> {
   Widget build(BuildContext context) {
     var pallet = widget.state.palletList[widget.index];
     var isSelected = widget.state.selectedList[widget.index];
-    var materialList = groupBy(pallet, (v) => v.materialCode).values.toList();
+    var materialList = groupBy(pallet, (v) => v.sizeMaterialCode).values.toList();
     return Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.only(left: 10, right: 10),
@@ -231,7 +231,7 @@ class _PalletMaterialItem extends StatelessWidget {
                 hint: 'print_pallet_material'.tr,
                 maxLines: 3,
                 text:
-                    '(${material.first.materialCode})${material.first.materialName}',
+                    '(${material.first.sizeMaterialCode})${material.first.sizeMaterialName}',
                 textColor: Colors.green.shade700,
               ),
               textSpan(

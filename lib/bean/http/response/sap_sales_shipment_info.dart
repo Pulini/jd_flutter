@@ -75,11 +75,11 @@ class SapSalesShipmentPalletInfo {
     if (palletList.isEmpty) {
       return 0;
     }
-    if (palletList.every((v) => v.materialCode != materialCode)) {
+    if (palletList.every((v) => v.sizeMaterialCode != materialCode)) {
       return 0;
     }
     return palletList
-        .where((v) => v.materialCode == materialCode)
+        .where((v) => v.sizeMaterialCode == materialCode)
         .map((v) => v.pickQty)
         .reduce((a, b) => a.add(b));
 

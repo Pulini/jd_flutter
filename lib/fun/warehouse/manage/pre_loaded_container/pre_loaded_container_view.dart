@@ -140,6 +140,7 @@ class _MaterialItem extends StatelessWidget {
           children: [
             Expanded(
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
@@ -161,7 +162,14 @@ class _MaterialItem extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const Spacer(),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      textSpan(hint: '指令：', isBold: false, text: 'JD123456789'),
+                      Text('正单'),
+                      Text('报关形式'),
+                    ],
+                  ),
                   textSpan(
                       hint: '库位：',
                       isBold: false,
@@ -220,9 +228,30 @@ class _PalletItem extends StatelessWidget {
       fontWeight: FontWeight.bold,
       color: Colors.grey.shade600,
     );
+    var subList = <Widget>[
+      const _LabelItem(labelInfo: '26112600000011'),
+      const _LabelItem(labelInfo: '26112600000012'),
+      const _LabelItem(labelInfo: '26112600000013'),
+      const _LabelItem(labelInfo: '26112600000014'),
+    ];
+    var noLabelMaterial = <Widget>[
+      Container(
+        height: 40,
+        margin: const EdgeInsets.only(bottom: 5),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.blue, width: 2),
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
+          gradient: LinearGradient(
+            colors: [Colors.blue.shade300, Colors.white],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
+        child: const Center(child: Icon(Icons.add)),
+      )
+    ];
     return Container(
       margin: const EdgeInsets.only(bottom: 5),
-      padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
         border: Border.all(color: Colors.grey, width: 2),
         borderRadius: const BorderRadius.all(Radius.circular(10)),
@@ -233,94 +262,82 @@ class _PalletItem extends StatelessWidget {
         ),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Text(palletInfo, style: titleStyle),
-              const Spacer(),
-              IconButton(
-                onPressed: () {},
-                icon: const Icon(
-                  Icons.delete_forever,
-                  color: Colors.red,
-                ),
-              )
-            ],
-          ),
-          Container(
-            margin: const EdgeInsets.only(bottom: 5),
-            padding: const EdgeInsets.all(5),
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey, width: 2),
-              borderRadius: const BorderRadius.all(Radius.circular(10)),
-              gradient: LinearGradient(
-                colors: [Colors.grey, Colors.white],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
-            ),
-            child: Column(
+          Padding(
+            padding: const EdgeInsets.only(left: 10),
+            child: Row(
               children: [
-                Text('1111111111'),
-              ],
-            ),
-          )
-          ,   Container(
-            margin: const EdgeInsets.only(bottom: 5),
-            padding: const EdgeInsets.all(5),
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey, width: 2),
-              borderRadius: const BorderRadius.all(Radius.circular(10)),
-              gradient: LinearGradient(
-                colors: [Colors.grey, Colors.white],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
-            ),
-            child: Column(
-              children: [
-                Text('1111111111'),
+                Text(palletInfo, style: titleStyle),
+                const Spacer(),
+                IconButton(
+                  onPressed: () {},
+                  icon: const Icon(
+                    Icons.delete_forever,
+                    color: Colors.red,
+                  ),
+                )
               ],
             ),
           ),
           Container(
-            margin: const EdgeInsets.only(bottom: 5),
-            padding: const EdgeInsets.all(5),
+            width: double.infinity,
+            margin: const EdgeInsets.only(left: 5, right: 5, bottom: 5),
+            padding: const EdgeInsets.only(left: 5, right: 5, top: 5),
             decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey, width: 2),
               borderRadius: const BorderRadius.all(Radius.circular(10)),
-              gradient: LinearGradient(
-                colors: [Colors.green, Colors.white],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
+              color: Colors.grey.shade300,
             ),
-            child: Column(
-              children: [
-                Text('1111111111'),
-              ],
-            ),
-          ),   Container(
-            margin: const EdgeInsets.only(bottom: 5),
-            padding: const EdgeInsets.all(5),
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey, width: 2),
-              borderRadius: const BorderRadius.all(Radius.circular(10)),
-              gradient: LinearGradient(
-                colors: [Colors.grey, Colors.white],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
-            ),
-            child: Column(
-              children: [
-                Text('1111111111'),
-              ],
-            ),
-          )
+            child: Column(children: [...subList, ...noLabelMaterial]),
+          ),
         ],
       ),
     );
+  }
+}
+
+class _LabelItem extends StatelessWidget {
+  const _LabelItem({required this.labelInfo});
+
+  final String labelInfo;
+
+  @override
+  Widget build(BuildContext context) {
+    var isSelected = true.obs;
+    return Obx(() => Container(
+          width: double.infinity,
+          height: 40,
+          margin: const EdgeInsets.only(bottom: 5),
+          padding: const EdgeInsets.only(left: 5, right: 5),
+          decoration: BoxDecoration(
+            border: Border.all(
+                color: isSelected.value ? Colors.green : Colors.grey, width: 2),
+            borderRadius: const BorderRadius.all(Radius.circular(10)),
+            gradient: LinearGradient(
+              colors: [
+                isSelected.value ? Colors.green.shade200 : Colors.blue.shade50,
+                Colors.white
+              ],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+            ),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(labelInfo),
+                    Text('正单'),
+                    Text('报关形式'),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              if (isSelected.value)
+                const Icon(Icons.check_circle, color: Colors.green),
+            ],
+          ),
+        ));
   }
 }

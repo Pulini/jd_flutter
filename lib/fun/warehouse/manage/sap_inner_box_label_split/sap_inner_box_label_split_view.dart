@@ -116,8 +116,8 @@ class _SplitOriginalItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(left: 10, right: 10, bottom: 10),
-      padding: const EdgeInsets.all(10),
+      margin: const EdgeInsets.only(left: 5, right: 5, bottom: 5),
+      padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
         color: Colors.blue.shade50,
         borderRadius: BorderRadius.circular(10),
@@ -204,8 +204,8 @@ class _SplitLabelSubItemState extends State<_SplitLabelSubItem> {
   Widget build(BuildContext context) {
     var textBold = const TextStyle(fontWeight: FontWeight.bold);
     return Container(
-      margin: const EdgeInsets.only(left: 10, right: 10, bottom: 10),
-      padding: const EdgeInsets.all(10),
+      margin: const EdgeInsets.only(left: 5, right: 5, bottom: 5),
+      padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
         color: Colors.green.shade50,
         borderRadius: BorderRadius.circular(10),
@@ -300,8 +300,8 @@ class _SplitNewLabelItem extends StatelessWidget {
     var textBold = const TextStyle(fontWeight: FontWeight.bold);
     var oData = state.originalLabel!;
     return Container(
-      margin: const EdgeInsets.only(left: 10, right: 10, bottom: 10),
-      padding: const EdgeInsets.all(10),
+      margin: const EdgeInsets.only(left: 5, right: 5, bottom: 5),
+      padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
         color: Colors.green.shade50,
         borderRadius: BorderRadius.circular(10),
@@ -393,7 +393,7 @@ class _SplitNewLabelItem extends StatelessWidget {
                   textColor:
                       sub.canSplitQty.value == 0 ? Colors.grey : Colors.blue,
                 ),
-                const SizedBox(width: 20),
+                const SizedBox(width: 10),
                 Expanded(
                   flex: 3,
                   child: sub.canSplitQty.value == 0

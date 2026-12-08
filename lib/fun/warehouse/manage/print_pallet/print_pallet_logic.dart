@@ -71,13 +71,13 @@ class PrintPalletLogic extends GetxController {
           if (v.length > 1) {
             mixMaterialList.add([
               for (var item in v)
-                [item.materialCode ?? '', item.quantity ?? 0, item.unit ?? '']
+                [item.sizeMaterialCode ?? '', item.quantity ?? 0, item.unit ?? '']
             ]);
           } else {
             pieceList.add(v.first);
           }
         });
-        groupBy(pieceList, (v) => v.materialCode ?? '').forEach((k, v) {
+        groupBy(pieceList, (v) => v.sizeMaterialCode ?? '').forEach((k, v) {
           materialList.add([
             k,
             v.first.unit ?? '',
@@ -176,7 +176,7 @@ class PrintPalletLogic extends GetxController {
             ]);
           });
 
-          groupBy(materials, (v) => v.materialCode ?? '').forEach((k1, v1) {
+          groupBy(materials, (v) => v.sizeMaterialCode ?? '').forEach((k1, v1) {
             materialTable.add([
               k1,
               v1.first.unit ?? '',

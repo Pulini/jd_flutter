@@ -239,6 +239,7 @@ class Translation extends Translations {
           'production_scan_warehouse_check_not_finished': '检查未完成',
           'production_scan_warehouse_submitting': '正在提交...',
           'production_scan_warehouse_pallet_has_goods': '托盘已有货物，是否继续使用？',
+          'pallet_check_loose_parts': '散件货 %s / %s',
           'pallet_check_clear': '清空',
           'pallet_check_scan_pallet_hint': '输入或扫描托盘号',
           'pallet_check_input_pallet_hint': '请输入或扫描托盘号',
@@ -2133,7 +2134,7 @@ class Translation extends Translations {
           'sap_wms_split_label_material': '物料：',
           'sap_wms_split_label_type_body': '型体：',
           'sap_wms_split_label_size': '尺码：',
-          'sap_wms_split_label_split_qty': '可拆分数：',
+          'sap_wms_split_label_split_qty': '可拆分：',
           'sap_wms_split_label_submit_split_info_tips': '确定要提交当前拆分状态吗？',
           'sap_wms_split_label_submit': '提交',
           'sap_wms_split_label_delete_label': '删除贴标',
@@ -4315,6 +4316,7 @@ class Translation extends Translations {
           'production_scan_warehouse_submitting': 'Submitting...',
           'production_scan_warehouse_pallet_has_goods':
               'The pallet already has goods. Continue to use it?',
+          'pallet_check_loose_parts': 'Loose parts %s / %s',
           'pallet_check_clear': 'Clear',
           'pallet_check_scan_pallet_hint': 'Enter or scan the pallet number',
           'pallet_check_input_pallet_hint':
@@ -6209,7 +6211,7 @@ class Translation extends Translations {
           'sap_wms_split_label_material': 'Material：',
           'sap_wms_split_label_type_body': 'Type body：',
           'sap_wms_split_label_size': 'Size：',
-          'sap_wms_split_label_split_qty': 'Can split qty：',
+          'sap_wms_split_label_split_qty': 'Can split：',
           'sap_wms_split_label_submit_split_info_tips': 'Are you sure you want to submit the current split status ?',
           'sap_wms_split_label_submit': 'Submit',
           'sap_wms_split_label_delete_label': 'Delete label',
@@ -8406,6 +8408,7 @@ class Translation extends Translations {
           'production_scan_warehouse_submitting': 'Mengirim...',
           'production_scan_warehouse_pallet_has_goods':
               'Palet sudah berisi barang. Lanjutkan menggunakan?',
+          'pallet_check_loose_parts': 'Barang lepas %s / %s',
           'pallet_check_clear': 'Kosongkan',
           'pallet_check_scan_pallet_hint': 'Masukkan atau pindai nomor palet',
           'pallet_check_input_pallet_hint':
@@ -12498,6 +12501,7 @@ class Translation extends Translations {
           'production_scan_warehouse_submitting': 'တင်ပြနေသည်...',
           'production_scan_warehouse_pallet_has_goods':
               'ပလတ်တ်တွင် ကုန်ပစ္စည်း ရှိနေပြီး။ ဆက်အသုံးပြုမလား။',
+          'pallet_check_loose_parts': 'အပိုင်းအစ %s / %s',
           'pallet_check_clear': 'ရှင်းလင်းမည်',
           'pallet_check_scan_pallet_hint': 'ပလတ်နံပါတ် ထည့်ပါ သို့မဟုတ် စကင်ဖတ်ပါ',
           'pallet_check_input_pallet_hint':

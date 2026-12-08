@@ -50,7 +50,7 @@ class _SapRelocationPickingPageState extends State<SapRelocationPickingPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            textSpan(hint: 'sap_relocation_pick_material'.tr, text: data.materialName ?? ''),
+            textSpan(hint: 'sap_relocation_pick_material'.tr, text: data.sizeMaterialName ?? ''),
             Row(
               children: [
                 Expanded(

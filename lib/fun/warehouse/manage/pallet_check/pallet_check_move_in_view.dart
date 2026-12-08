@@ -1,13 +1,14 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jd_flutter/bean/http/response/sap_picking_info.dart';
 import 'package:jd_flutter/fun/warehouse/manage/pallet_check/pallet_check_logic.dart';
 import 'package:jd_flutter/fun/warehouse/manage/pallet_check/pallet_check_state.dart';
+import 'package:jd_flutter/utils/extension_util.dart';
 import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/scanner.dart';
-import 'package:marquee/marquee.dart';
 
 /// 托盘盘点-移入页：把标签移入指定托盘
 ///
@@ -90,6 +91,7 @@ class _PalletLabelItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var partList = groupBy(group, (v) => v.labelNumber).values.toList();
     return Obx(() => Container(
           margin: const EdgeInsets.only(bottom: 5),
           decoration: BoxDecoration(
@@ -112,9 +114,7 @@ class _PalletLabelItem extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    group.length == 1
-                        ? group.first.pieceNo ?? ''
-                        : group.first.outBoxLabelPieceNo ?? '',
+                    palletTitle(group),
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       color: group.every((v) => v.isSelect.value)
@@ -130,7 +130,7 @@ class _PalletLabelItem extends StatelessWidget {
                 ],
               ),
               if (isShow.value)
-                for (var sub in group) _PalletLabelSubItem(label: sub)
+                for (var sub in partList) _PalletLabelSubItem(part: sub)
             ],
           ),
         ));
@@ -139,78 +139,60 @@ class _PalletLabelItem extends StatelessWidget {
 
 /// 托盘内的单个标签项
 ///
-/// 使用说明：[label] 为 SAP 托盘明细标签数据。
+/// 使用说明：[part] 为 SAP 托盘明细标签数据。
 class _PalletLabelSubItem extends StatelessWidget {
-  const _PalletLabelSubItem({required this.label});
+  const _PalletLabelSubItem({required this.part});
 
-  final SapPalletDetailInfo label;
+  final List<SapPalletDetailInfo> part;
 
   @override
   Widget build(BuildContext context) {
-    var titleStyle = TextStyle(
-      fontWeight: FontWeight.bold,
-      color: label.isSelect.value ? Colors.green : Colors.grey.shade600,
-    );
-    return Container(
-      padding: const EdgeInsets.all(5),
-      margin: const EdgeInsets.only(bottom: 5, left: 10, right: 10),
-      decoration: BoxDecoration(
-        color: Colors.grey.shade200,
-        borderRadius: BorderRadius.circular(5),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    return Obx(() => Container(
+          padding: const EdgeInsets.all(5),
+          margin: const EdgeInsets.only(bottom: 5, left:10,right: 10),
+          decoration: BoxDecoration(
+            color: Colors.grey.shade200,
+            borderRadius: BorderRadius.circular(5),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                '(${label.materialCode})',
-                style: titleStyle,
-              ),
-              Expanded(
-                child: SizedBox(
-                  height: 20,
-                  child: Marquee(
-                    text: label.materialName ?? '',
-                    style: titleStyle,
-                    scrollAxis: Axis.horizontal,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    pauseAfterRound: const Duration(seconds: 3),
-                    startPadding: 10,
-                    blankSpace: 10,
+              Row(
+                children: [
+                  Text(
+                    part.first.pieceNo ?? '',
+                    style: TextStyle(
+                      color: part.every((v) => v.isSelect.value)
+                          ? Colors.green
+                          : Colors.blueAccent,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
+                  const Spacer(),
+                  Text(
+                    part.first.customsDeclarationType ?? '',
+                    style: TextStyle(color: Colors.red.shade400),
+                  )
+                ],
               ),
+              for (var material
+                  in groupBy(part, (v) => v.sizeMaterialCode ?? '').values)
+                Row(
+                  children: [
+                    Text(
+                      material.first.sizeMaterialCode ?? '',
+                      style: const TextStyle(color: Colors.black54),
+                    ),
+                    const Spacer(),
+                    Text(
+                      textAlign: TextAlign.end,
+                      '${material.map((v) => v.quantity ?? 0.0).reduce((a, b) => a.add(b))} ${material.first.unit}',
+                      style: const TextStyle(color: Colors.black54),
+                    )
+                  ],
+                ),
             ],
           ),
-          Row(
-            children: [
-              Expanded(
-                flex: 3,
-                child: Text(
-                  label.customsDeclarationType ?? '',
-                  style: TextStyle(color: Colors.red.shade400),
-                ),
-              ),
-              Expanded(
-                flex: 3,
-                child: Text(
-                  label.pieceNo ?? '',
-                  style: const TextStyle(color: Colors.grey),
-                ),
-              ),
-              Expanded(
-                flex: 2,
-                child: Text(
-                  textAlign: TextAlign.end,
-                  '${label.quantity} ${label.unit}',
-                  style: const TextStyle(color: Colors.black54),
-                ),
-              )
-            ],
-          ),
-        ],
-      ),
-    );
+        ));
   }
 }

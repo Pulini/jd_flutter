@@ -16,6 +16,7 @@ import 'package:jd_flutter/fun/dispatching/work_order_list/work_order_list_view.
 import 'package:jd_flutter/fun/maintenance/sap_ink_color_matching/sap_ink_color_matching_view.dart';
 import 'package:jd_flutter/fun/management/attendance_dashboard/attendance_dashboard_view.dart';
 import 'package:jd_flutter/fun/management/property/property_view.dart';
+import 'package:jd_flutter/fun/management/quality/quality_inspection_task/quality_inspection_task_view.dart';
 import 'package:jd_flutter/fun/management/visit_register/visit_register_view.dart';
 import 'package:jd_flutter/fun/other/device_maintenance_record/device_maintenance_record_view.dart';
 import 'package:jd_flutter/fun/other/hydroelectric_excess/hydroelectric_excess_view.dart';
@@ -743,7 +744,7 @@ class RouteConfig {
   //我的工单
   static Routes orderProductionTable = Routes(
     '/order_production_table',
-    204,
+    205,
     const OrderProductionTablePage(),
   );
 
@@ -757,7 +758,7 @@ class RouteConfig {
   //托盘核验
   static Routes palletCheck = Routes(
     '/pallet_check',
-    201,
+    204,
     const PalletCheckPage(),
   );
 
@@ -766,6 +767,12 @@ class RouteConfig {
     '/pre_loaded_container',
     200,
     const PreLoadedContainerPage(),
+  );
+  //WebBuilder品质检验任务单
+  static Routes qualityInspectionTask = Routes(
+    '/quality_inspection_task',
+    200,
+    const QualityInspectionTaskPage(),
   );
 
   //本地功能入口列表
@@ -864,6 +871,7 @@ class RouteConfig {
     groupDispatch,
     palletCheck,
     preLoadedContainer,
+    qualityInspectionTask,
   ];
 
   static List<GetPage> appRoutes = [
@@ -1255,6 +1263,10 @@ class RouteConfig {
     GetPage(
       name: preLoadedContainer.name,
       page: () => preLoadedContainer.page,
+    ),
+    GetPage(
+      name: qualityInspectionTask.name,
+      page: () => qualityInspectionTask.page,
     ),
   ];
 }

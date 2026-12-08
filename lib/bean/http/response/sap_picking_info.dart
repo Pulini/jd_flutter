@@ -689,8 +689,8 @@ class SapPalletDetailInfo {
     this.salesOrderLineItem,
     this.salesOrderNo,
     this.batchNumber,
-    this.materialCode,
-    this.materialName,
+    this.sizeMaterialCode,
+    this.sizeMaterialName,
     this.warehouseLocation,
     this.location,
     this.labelNumber,
@@ -709,8 +709,9 @@ class SapPalletDetailInfo {
   String? outBoxLabelNumber; //ZDBBQID  外箱贴标号
   String? location; //LGORT 存储位置
   String? warehouseLocation; //ZLOCAL  库位
-  String? materialCode; //MATNR 物料编号
-  String? materialName; //MAKTX 物料描述
+  String? materialCode; //SATNR 一般物料编号
+  String? sizeMaterialCode; //MATNR 尺码物料编号
+  String? sizeMaterialName; //MAKTX 尺码物料描述
   String? batchNumber; //CHARG  批号
   String? salesOrderNo; //KDAUF 销售订单号
   int? salesOrderLineItem; //KDPOS 销售订单行项
@@ -733,8 +734,9 @@ class SapPalletDetailInfo {
     outBoxLabelNumber = JsonParse.str(json['ZDBBQID']);
     location = JsonParse.str(json['LGORT']);
     warehouseLocation = JsonParse.str(json['ZLOCAL']);
-    materialCode = JsonParse.str(json['MATNR']);
-    materialName = JsonParse.str(json['MAKTX']);
+    sizeMaterialCode = JsonParse.str(json['MATNR']);
+    materialCode = JsonParse.str(json['SATNR']);
+    sizeMaterialName = JsonParse.str(json['MAKTX']);
     batchNumber = JsonParse.str(json['CHARG']);
     salesOrderNo = JsonParse.str(json['KDAUF']);
     salesOrderLineItem = JsonParse.toInt(json['KDPOS']);
@@ -760,8 +762,9 @@ class SapPalletDetailInfo {
     map['BQID'] = labelNumber;
     map['LGORT'] = location;
     map['ZLOCAL'] = warehouseLocation;
-    map['MATNR'] = materialCode;
-    map['MAKTX'] = materialName;
+    map['SATNR'] = materialCode;
+    map['MATNR'] = sizeMaterialCode;
+    map['MAKTX'] = sizeMaterialName;
     map['CHARG'] = batchNumber;
     map['KDAUF'] = salesOrderNo;
     map['KDPOS'] = salesOrderLineItem;
@@ -778,8 +781,8 @@ class SapPalletDetailInfo {
 
   bool isOutBoxLabel() =>
       outBoxLabelNumber?.isEmpty == true &&
-          materialCode?.isEmpty == true &&
-          materialName?.isEmpty == true;
+          sizeMaterialCode?.isEmpty == true &&
+          sizeMaterialName?.isEmpty == true;
   bool isExisted(String code) => labelNumber == code || outBoxLabelNumber == code;
 }
 

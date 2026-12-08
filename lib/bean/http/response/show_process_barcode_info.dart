@@ -20,6 +20,15 @@ class ShowProcessBarcodeInfo {
   String? qty;    //数量
   String? num;    //序列号
 
+Map<String, Object?> toJson()=>{
+  'barCode': barCode,
+  'size': size,
+  'dispatchNo': dispatchNo,
+  'use': use,
+  'unit': unit,
+  'qty': qty,
+  'num': num,
+};
 }
 
 

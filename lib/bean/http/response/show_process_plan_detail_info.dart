@@ -42,6 +42,24 @@ class ShowProcessPlanDetailInfo {
 
   double subtotal() => ((box ?? 0)*(capacity?? 0)).toString().toDoubleTry().add(mantissa?? 0.0).sub(lastMantissa?? 0.0);
 
+  Map<String, Object?> toJson() => {
+    'interID': interID,
+    'entryID': entryID,
+    'dispatchNumber': dispatchNumber,
+    'machine': machine,
+    'factoryType': factoryType,
+    'size': size,
+    'lastMantissa': lastMantissa,
+    'mantissa': mantissa,
+    'allQty': allQty,
+    'box': box,
+    'maxBox': maxBox,
+    'capacity': capacity,
+    'processFlow': processFlow,
+    'bUoM': bUoM,
+    'confirmCurrentWorkingHours': confirmCurrentWorkingHours,
+    'workingHoursUnit': workingHoursUnit,
+  };
 }
 
 

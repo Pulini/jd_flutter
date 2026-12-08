@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:jd_flutter/bean/http/response/base_data.dart';
 import 'package:jd_flutter/bean/http/response/sap_picking_info.dart';
+import 'package:jd_flutter/utils/extension_util.dart';
 import 'package:jd_flutter/utils/utils.dart';
 import 'package:jd_flutter/utils/web_api.dart';
 
@@ -9,6 +10,7 @@ class PalletCheckState {
   var labelList = <List<SapPalletDetailInfo>>[].obs;
   var newLabelList = <List<SapPalletDetailInfo>>[].obs;
   var palletNo = ''.obs;
+  var palletAvailable=false.obs;
 
   var isShowMoveOut = false;
 
@@ -80,4 +82,19 @@ class PalletCheckState {
   }
 
 
+}
+
+class PalletItem{
+  var partList=<PartItem>[].obs;
+}
+class PartItem{
+  var materialList=<SapPalletDetailInfo>[].obs;
+  var isSelect=false.obs;
+  String pieceNo()=>materialList.first.pieceNo??'';
+  String labelNumber()=>materialList.first.labelNumber??'';
+  String outBoxLabelNumber()=>materialList.first.outBoxLabelNumber??'';
+  String orderType()=>materialList.first.orderType??'';
+  String customsDeclarationType()=>materialList.first.customsDeclarationType??'';
+  double qty()=>materialList.map((v)=>v.quantity??0.0).reduce((a,b)=>a.add(b));
+  String unit()=>materialList.first.unit??'';
 }

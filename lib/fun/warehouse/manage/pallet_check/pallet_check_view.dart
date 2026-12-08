@@ -1,12 +1,13 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jd_flutter/bean/http/response/sap_picking_info.dart';
+import 'package:jd_flutter/utils/extension_util.dart';
 import 'package:jd_flutter/widget/combination_button_widget.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/scanner.dart';
-import 'package:marquee/marquee.dart';
 
 import 'pallet_check_logic.dart';
 import 'pallet_check_state.dart';
@@ -38,20 +39,27 @@ class _PalletCheckPageState extends State<PalletCheckPage> {
             child: EditText(
               hint: 'pallet_check_input_pallet_hint'.tr,
               controller: controller,
+              onChanged: (s) => logic.moveOutScan(code: s),
             ),
           ),
           actions: [
+            Obx(() => state.palletAvailable.value
+                ? TextButton(
+                    onPressed: () {
+                      state.isShowMoveOut = false;
+                      Get.back();
+                      logic.moveOut(
+                        controller.text,
+                        () => controller.text = '',
+                      );
+                    },
+                    child: Text('dialog_default_confirm'.tr),
+                  )
+                : Container()),
             TextButton(
               onPressed: () {
                 state.isShowMoveOut = false;
-                Get.back();
-                logic.moveOut(controller.text, () => controller.text = '');
-              },
-              child: Text('dialog_default_confirm'.tr),
-            ),
-            TextButton(
-              onPressed: () {
-                state.isShowMoveOut = false;
+                controller.text = '';
                 Get.back();
               },
               child: Text(
@@ -68,7 +76,7 @@ class _PalletCheckPageState extends State<PalletCheckPage> {
   void initScan() {
     pdaScanner(scan: (code) {
       if (state.isShowMoveOut) {
-        logic.moveOutScan(code: code, callback: () => controller.text = code);
+        logic.moveOutScan(code: code, callback: (c) => controller.text = c);
       } else {
         logic.scan(code);
       }
@@ -134,7 +142,8 @@ class _PalletCheckPageState extends State<PalletCheckPage> {
                   child: Obx(() => CombinationButton(
                         combination: Combination.left,
                         isEnabled: state.labelList.isNotEmpty &&
-                            state.labelList.any((v) => v.any((v2) => v2.isSelect.value)),
+                            state.labelList
+                                .any((v) => v.any((v2) => v2.isSelect.value)),
                         backgroundColor: Colors.orange,
                         text: 'pallet_check_move_out'.tr,
                         click: () => moveOutDialog(),
@@ -184,10 +193,17 @@ class _PalletLabelItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var partList = groupBy(group, (v) => v.labelNumber).values.toList();
     return Obx(() => InkWell(
           onLongPress: () {
-            for (var v in group) {
-              v.isSelect.value = !v.isSelect.value;
+            if (group.every((v) => v.isSelect.value)) {
+              for (var v in group) {
+                v.isSelect.value = false;
+              }
+            } else {
+              for (var v in group) {
+                v.isSelect.value = true;
+              }
             }
           },
           child: Container(
@@ -210,11 +226,15 @@ class _PalletLabelItem extends StatelessWidget {
               children: [
                 Row(
                   children: [
+                    group.every((v) => v.isSelect.value)
+                        ? const Icon(
+                            Icons.check_circle_outline,
+                            color: Colors.green,
+                          )
+                        : const Icon(Icons.circle_outlined, color: Colors.grey),
+                    const SizedBox(width: 5),
                     Text(
-                      group.first.outBoxLabelNumber?.isEmpty==true?'散件货 ${group.where((v)=>v.isSelect.value).length} / ${group.length}':
-                      group.length == 1
-                          ? group.first.pieceNo ?? ''
-                          : group.first.outBoxLabelPieceNo ?? '',
+                      palletTitle(group),
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: group.every((v) => v.isSelect.value)
@@ -235,7 +255,7 @@ class _PalletLabelItem extends StatelessWidget {
                   ],
                 ),
                 if (isShow.value)
-                  for (var sub in group) _PalletLabelSubItem(label: sub)
+                  for (var sub in partList) _PalletLabelSubItem(part: sub)
               ],
             ),
           ),
@@ -245,78 +265,65 @@ class _PalletLabelItem extends StatelessWidget {
 
 /// 托盘内的单个标签项
 ///
-/// 使用说明：[label] 为 SAP 托盘明细标签数据。
+/// 使用说明：[part] 为 SAP 托盘明细标签数据。
 class _PalletLabelSubItem extends StatelessWidget {
-  const _PalletLabelSubItem({required this.label});
+  const _PalletLabelSubItem({required this.part});
 
-  final SapPalletDetailInfo label;
+  final List<SapPalletDetailInfo> part;
 
   @override
   Widget build(BuildContext context) {
-    var titleStyle = TextStyle(
-      fontWeight: FontWeight.bold,
-      color: label.isSelect.value ? Colors.green : Colors.grey.shade600,
-    );
-    return Container(
-      padding: const EdgeInsets.all(5),
-      margin: const EdgeInsets.only(bottom: 5, right: 10),
-      decoration: BoxDecoration(
-        color: Colors.grey.shade200,
-        borderRadius: BorderRadius.circular(5),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    return Obx(() => Container(
+          padding: const EdgeInsets.all(5),
+          margin: const EdgeInsets.only(bottom: 5, right: 10),
+          decoration: BoxDecoration(
+            color: Colors.grey.shade200,
+            borderRadius: BorderRadius.circular(5),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                '(${label.materialCode})',
-                style: titleStyle,
-              ),
-              Expanded(
-                child: SizedBox(
-                  height: 20,
-                  child: Marquee(
-                    text: label.materialName ?? '',
-                    style: titleStyle,
-                    scrollAxis: Axis.horizontal,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    pauseAfterRound: const Duration(seconds: 3),
-                    startPadding: 10,
-                    blankSpace: 10,
+              Row(
+                children: [
+                  part.every((v) => v.isSelect.value)
+                      ? const Icon(Icons.check_circle_outline,
+                          color: Colors.green)
+                      : const Icon(Icons.circle_outlined, color: Colors.grey),
+                  const SizedBox(width: 5),
+                  Text(
+                    part.first.pieceNo ?? '',
+                    style: TextStyle(
+                      color: part.every((v) => v.isSelect.value)
+                          ? Colors.green
+                          : Colors.blueAccent,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
+                  const Spacer(),
+                  Text(
+                    part.first.customsDeclarationType ?? '',
+                    style: TextStyle(color: Colors.red.shade400),
+                  )
+                ],
               ),
+              for (var material
+                  in groupBy(part, (v) => v.sizeMaterialCode ?? '').values)
+                Row(
+                  children: [
+                    Text(
+                      material.first.sizeMaterialCode ?? '',
+                      style: const TextStyle(color: Colors.black54),
+                    ),
+                    const Spacer(),
+                    Text(
+                      textAlign: TextAlign.end,
+                      '${material.map((v) => v.quantity ?? 0.0).reduce((a, b) => a.add(b))} ${material.first.unit}',
+                      style: const TextStyle(color: Colors.black54),
+                    )
+                  ],
+                ),
             ],
           ),
-          Row(
-            children: [
-              Expanded(
-                flex: 3,
-                child: Text(
-                  label.customsDeclarationType ?? '',
-                  style: TextStyle(color: Colors.red.shade400),
-                ),
-              ),
-              Expanded(
-                flex: 3,
-                child: Text(
-                  label.pieceNo ?? '',
-                  style: const TextStyle(color: Colors.grey),
-                ),
-              ),
-              Expanded(
-                flex: 2,
-                child: Text(
-                  textAlign: TextAlign.end,
-                  '${label.quantity} ${label.unit}',
-                  style: const TextStyle(color: Colors.black54),
-                ),
-              )
-            ],
-          ),
-        ],
-      ),
-    );
+        ));
   }
 }
