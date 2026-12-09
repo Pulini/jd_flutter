@@ -16,6 +16,7 @@ import 'package:jd_flutter/fun/dispatching/work_order_list/work_order_list_view.
 import 'package:jd_flutter/fun/maintenance/sap_ink_color_matching/sap_ink_color_matching_view.dart';
 import 'package:jd_flutter/fun/management/attendance_dashboard/attendance_dashboard_view.dart';
 import 'package:jd_flutter/fun/management/property/property_view.dart';
+import 'package:jd_flutter/fun/management/quality/quality_inspection_report/quality_inspection_report_view.dart';
 import 'package:jd_flutter/fun/management/quality/quality_inspection_task/quality_inspection_task_view.dart';
 import 'package:jd_flutter/fun/management/visit_register/visit_register_view.dart';
 import 'package:jd_flutter/fun/other/device_maintenance_record/device_maintenance_record_view.dart';
@@ -639,7 +640,7 @@ class RouteConfig {
   //SAP内标拆分
   static Routes sapInnerBoxLabelSplit = Routes(
     '/sap_inner_box_label_split',
-    202,
+    203,
     const SapInnerBoxLabelSplitPage(),
   );
 
@@ -768,11 +769,19 @@ class RouteConfig {
     200,
     const PreLoadedContainerPage(),
   );
+
   //WebBuilder品质检验任务单
   static Routes qualityInspectionTask = Routes(
     '/quality_inspection_task',
     200,
     const QualityInspectionTaskPage(),
+  );
+
+  //WebBuilder品质检验报表
+  static Routes qualityInspectionReport = Routes(
+    '/quality_inspection_report',
+    200,
+    const QualityInspectionReportPage(),
   );
 
   //本地功能入口列表
@@ -872,6 +881,7 @@ class RouteConfig {
     palletCheck,
     preLoadedContainer,
     qualityInspectionTask,
+    qualityInspectionReport,
   ];
 
   static List<GetPage> appRoutes = [
@@ -1267,6 +1277,10 @@ class RouteConfig {
     GetPage(
       name: qualityInspectionTask.name,
       page: () => qualityInspectionTask.page,
+    ),
+    GetPage(
+      name: qualityInspectionReport.name,
+      page: () => qualityInspectionReport.page,
     ),
   ];
 }

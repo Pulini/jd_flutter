@@ -880,6 +880,15 @@ BaseUrl getSpringBootBaseUrl() {
   }
 }
 
+BaseUrl getWebBuilderBaseUrl() {
+  var save = spGet(spSaveWebBuilderBaseUrl);
+  if (save == null || save == '') {
+    return BaseUrl.baseUrlWebBuilder;
+  } else {
+    return BaseUrl.values.firstWhere((v) => v.value == save);
+  }
+}
+
 bool isPad([BuildContext? context]) =>
     context != null
         ? MediaQuery.of(context).size.width >= 600
@@ -970,4 +979,14 @@ String orderType(String factory,String orderType) {
     default:
       return '$factory Error';
   }
+}
+int getLanguageCode() {
+  final code = Get.locale?.languageCode ?? language;
+  return switch (code) {
+    'zh' => 1001,
+    'en' => 1004,
+    'id' => 1007,
+    'my' => 1008,
+    _ => 1001,
+  };
 }

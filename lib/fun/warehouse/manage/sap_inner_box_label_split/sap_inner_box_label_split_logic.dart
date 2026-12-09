@@ -32,7 +32,7 @@ class SapInnerBoxLabelSplitLogic extends GetxController {
             materialNumber: v.materialNumber ?? '',
             materialName: v.materialName ?? '',
             qty: v.splitQty.value,
-            unit: v.unit ?? '',
+            unit: v.orderUnit ?? '',
           )
       ],
     ));

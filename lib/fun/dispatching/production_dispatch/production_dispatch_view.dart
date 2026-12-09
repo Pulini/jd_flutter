@@ -13,6 +13,7 @@ import 'package:jd_flutter/widget/picker/picker_controller.dart';
 import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'package:jd_flutter/widget/switch_button_widget.dart';
 import 'package:jd_flutter/widget/web_page.dart';
+import 'package:jd_flutter/widget/webview_file_chooser.dart';
 import 'package:marquee/marquee.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
@@ -204,6 +205,8 @@ class _ProductionDispatchPageState extends State<ProductionDispatchPage> {
             },
           ),
         );
+      // H5 里的 <input type="file"> 需要注册文件选择回调，否则点击无反应
+      attachWebViewFileChooser(webViewController);
     }
     super.initState();
   }

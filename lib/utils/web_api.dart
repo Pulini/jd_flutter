@@ -27,14 +27,30 @@ const resultToUpdate = 3;
 
 String mesBaseUrl = BaseUrl.baseUrlMes.value;
 String sapBaseUrl = BaseUrl.baseUrlSap.value;
+String springBootBaseUrl = BaseUrl.baseUrlSpringBoot.value;
+String webBuilderBaseUrl = BaseUrl.baseUrlWebBuilder.value;
 
 bool isTestUrl() => mesBaseUrl != BaseUrl.baseUrlMes.value;
 
 enum BaseUrl {
   ///MES正式库
   baseUrlMes('MES正式库', 'https://geapp.goldemperor.com:1226/', 'MES'),
+
+  ///Spring Boot正式库
   baseUrlSpringBoot(
       'Spring Boot正式库', 'https://geapp.goldemperor.com:1299/', 'Spring Boot'),
+
+  ///Spring Boot测式库
+  baseUrlSpringBootTest(
+      'Spring Boot测式库', 'https://geapp.goldemperor.com:1298/', 'Spring Boot'),
+
+  ///Web正式库
+  baseUrlWebBuilder(
+      'Web正式库', 'https://erp.goldemperor.com:9051/m', 'Web Builder'),
+
+  ///Web测式库
+  baseUrlWebBuilderTest(
+      'Web测式库', 'https://mestest.goldemperor.com:9096/m', 'Web Builder'),
 
   ///SAP正式库
   baseUrlSap('SAP正式库', 'https://webdispatcher.goldemperor.com:8007/', 'SAP'),
@@ -845,7 +861,7 @@ const webApiGetPartProductionReportTable =
     'api/WetPrinting/GetPartProcessReport_Barcode';
 
 //贴标工序报工
-const  webApiBarCodeProcessReportSubmit =
+const webApiBarCodeProcessReportSubmit =
     'api/WetPrinting/BarCodeProcessReportSubmit';
 
 //获取工序派工单信息
@@ -1414,7 +1430,8 @@ const webApiPurchaseOrderReversal = 'api/Package/PurchaseOrderStockInPic_Off';
 const webApiSapGetQualityInspectionOrders = 'sap/zapp/ZFUN_APP_PJ_ORDERQUERY';
 
 //获取品检工单详情
-const webApiSapGetQualityInspectionOrderDetail = 'sap/zapp/ZFUN_APP_PJ_ORDERDETAILQUERY';
+const webApiSapGetQualityInspectionOrderDetail =
+    'sap/zapp/ZFUN_APP_PJ_ORDERDETAILQUERY';
 
 //添加品检异常记录
 const webApiSapAddAbnormalRecord = 'sap/zapp/ZFUN_APP_PJ_ORDERTESTADD';
@@ -1726,10 +1743,12 @@ const webApiGetTailNumberListDataNew =
 const webApiConfirmTag = 'api/OutBoxScanNew/ConfirmTag';
 
 // 清尾确认
-const webApiConfirmTailCartonRecords = 'api/OutBoxScanNew/ConfirmTailCartonRecords';
+const webApiConfirmTailCartonRecords =
+    'api/OutBoxScanNew/ConfirmTailCartonRecords';
 
 // 尾数提交
-const webApiUPSERTTailCartonRecordsTotal = 'api/OutBoxScanNew/UPSERTTailCartonRecordsTotal';
+const webApiUPSERTTailCartonRecordsTotal =
+    'api/OutBoxScanNew/UPSERTTailCartonRecordsTotal';
 
 // 获取事业部
 const webApiForDivision = 'sap/zapp/ZMM_GET_YZ';
@@ -1738,12 +1757,9 @@ const webApiForDivision = 'sap/zapp/ZMM_GET_YZ';
 const webApiSapGetInstruction = 'sap/zapp/ZMM_GET_VBELNQTY';
 
 // 获取派工单（国外）
-const webApiGetProcessWorkCardInfo = 'api/ProcessWorkCard/GetProcessWorkCardInfo';
+const webApiGetProcessWorkCardInfo =
+    'api/ProcessWorkCard/GetProcessWorkCardInfo';
 
 // 派工
-const webApiSaveProcessWorkCardInfo = 'api/ProcessWorkCard/SaveProcessWorkCardInfo';
-
-
-
-
-
+const webApiSaveProcessWorkCardInfo =
+    'api/ProcessWorkCard/SaveProcessWorkCardInfo';

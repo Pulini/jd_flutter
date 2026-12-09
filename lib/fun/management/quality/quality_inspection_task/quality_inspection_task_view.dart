@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
+import 'package:jd_flutter/widget/webview_file_chooser.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
@@ -33,9 +34,11 @@ class _QualityInspectionTaskPageState extends State<QualityInspectionTaskPage> {
               debugPrint('onPageStarted------$url');
               loadingShow('report_view_instruction_loading'.tr);
             },
-            onPageFinished: (String url) {
+            onPageFinished: (String url) async {
               debugPrint('onPageFinished------$url');
               loadingDismiss();
+              // 键盘弹起时把聚焦输入框滚到可视区，避免被输入法遮挡
+              // await enableWebViewKeyboardScroll(webViewController);
             },
             onHttpError: (HttpResponseError error) {
               debugPrint('onHttpError------${error.response?.statusCode}');
@@ -51,6 +54,8 @@ class _QualityInspectionTaskPageState extends State<QualityInspectionTaskPage> {
           ),
         );
     }
+    // H5 里的 <input type="file"> 需要注册文件选择回调，否则点击无反应
+    attachWebViewFileChooser(webViewController);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       webViewController.loadRequest(logic.getWebUrl());
     });

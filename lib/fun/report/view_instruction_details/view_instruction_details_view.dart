@@ -7,6 +7,7 @@ import 'package:jd_flutter/widget/edit_text_widget.dart';
 import 'package:jd_flutter/widget/picker/picker_controller.dart';
 import 'package:jd_flutter/widget/picker/picker_view.dart';
 import 'package:jd_flutter/widget/spinner_widget.dart';
+import 'package:jd_flutter/widget/webview_file_chooser.dart';
 import 'package:jd_flutter/utils/utils.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -68,6 +69,8 @@ class _ViewInstructionDetailsPageState
             },
           ),
         );
+      // H5 里的 <input type="file"> 需要注册文件选择回调，否则点击无反应
+      attachWebViewFileChooser(webViewController);
     }
     // 读取已保存的指令号历史，初始化下拉
     final saved = spGet(_historyKey);

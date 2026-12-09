@@ -172,7 +172,7 @@ class _SplitOriginalItem extends StatelessWidget {
                 const SizedBox(width: 10),
                 textSpan(
                   hint: 'inner_box_label_split_qty'.tr,
-                  text: '${sub.inBoxQty.toShowString()}${sub.unit}',
+                  text: '${sub.orderQty.toShowString()}${sub.orderUnit}',
                 )
               ],
             ),
@@ -387,7 +387,7 @@ class _SplitNewLabelItem extends StatelessWidget {
                 expandedTextSpan(
                   flex: 2,
                   hint: 'sap_wms_split_label_split_qty'.tr,
-                  text: '${sub.canSplitQty.value.toShowString()}${sub.unit}',
+                  text: '${sub.canSplitQty.value.toShowString()}${sub.orderUnit}',
                   hintColor:
                       sub.canSplitQty.value == 0 ? Colors.grey : Colors.black,
                   textColor:
@@ -398,7 +398,7 @@ class _SplitNewLabelItem extends StatelessWidget {
                   flex: 3,
                   child: sub.canSplitQty.value == 0
                       ? Text('inner_box_label_split_has_been_split'
-                          .trArgs([sub.inBoxQty.toShowString()]))
+                          .trArgs([sub.orderQty.toShowString()]))
                       : Row(
                           children: [
                             Text(

@@ -56,7 +56,7 @@ class SapInnerBoxLabelSplitState {
                 {
                   'MATNR': material.materialNumber,
                   'MENGE': material.canSplitQty.value.toShowString(),
-                  'MEINS': material.unit,
+                  'MEINS': material.orderUnit,
                 }
             ],
           },

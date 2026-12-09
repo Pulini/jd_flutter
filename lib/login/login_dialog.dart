@@ -6,56 +6,57 @@ import 'package:jd_flutter/utils/utils.dart';
 import 'package:jd_flutter/utils/web_api.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
-import 'package:jd_flutter/widget/edit_text_widget.dart';
 
 void changeBaseUrlDialog() {
   var mesList = BaseUrl.values.where((v) => v.type == 'MES').toList();
   var sapList = BaseUrl.values.where((v) => v.type == 'SAP').toList();
+  var webBuilderList =
+      BaseUrl.values.where((v) => v.type == 'Web Builder').toList();
   var initMes = mesList.indexWhere((v) => v.value == mesBaseUrl);
   var initSap = sapList.indexWhere((v) => v.value == sapBaseUrl);
-  var mesInputController = TextEditingController(
-    text: mesList[initMes].value,
-  );
-  var sapInputController = TextEditingController(
-    text: sapList[initSap].value,
-  );
+  var initWebBuilder =
+      webBuilderList.indexWhere((v) => v.value == webBuilderBaseUrl);
+  var mes = '';
+  var sap = '';
+  var webBuilder = '';
   var mesScrollController = FixedExtentScrollController(
     initialItem: initMes == -1 ? 0 : initMes,
   );
   var sapScrollController = FixedExtentScrollController(
     initialItem: initSap == -1 ? 0 : initSap,
   );
+  var webBuilderScrollController = FixedExtentScrollController(
+    initialItem: initWebBuilder == -1 ? 0 : initWebBuilder,
+  );
   Get.dialog(
     PopScope(
       canPop: false,
       child: AlertDialog(
         content: SizedBox(
-          width: 450,
-          height: 400,
-          child: ListView(
+          width: 400,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              EditText(
-                controller: mesInputController,
-                hint: 'MES url',
-              ),
               SelectView(
                 controller: mesScrollController,
                 list: mesList.map((v) => v.displayName).toList(),
-                select: (i) => mesInputController.text = mesList[i].value,
+                select: (i) => mes = mesList[i].value,
                 errorMsg: '',
                 hint: 'MES BaseUrl :',
-              ),
-              const SizedBox(height: 40),
-              EditText(
-                controller: sapInputController,
-                hint: 'SAP url',
               ),
               SelectView(
                 controller: sapScrollController,
                 list: sapList.map((v) => v.displayName).toList(),
-                select: (i) => sapInputController.text = sapList[i].value,
+                select: (i) => sap = sapList[i].value,
                 errorMsg: '',
                 hint: 'SAP BaseUrl :',
+              ),
+              SelectView(
+                controller: webBuilderScrollController,
+                list: webBuilderList.map((v) => v.displayName).toList(),
+                select: (i) => webBuilder = webBuilderList[i].value,
+                errorMsg: '',
+                hint: 'WebBuilder BaseUrl :',
               ),
             ],
           ),
@@ -63,13 +64,13 @@ void changeBaseUrlDialog() {
         actions: [
           TextButton(
             onPressed: () {
-              var mes = mesInputController.text;
-              var sap = sapInputController.text;
-              if (mes.isNotEmpty && sap.isNotEmpty) {
+              if (mes.isNotEmpty && sap.isNotEmpty && webBuilder.isNotEmpty) {
                 mesBaseUrl = mes;
                 sapBaseUrl = sap;
+                webBuilderBaseUrl = webBuilder;
                 spSave(spSaveMesBaseUrl, mes);
                 spSave(spSaveSapBaseUrl, sap);
+                spSave(spSaveWebBuilderBaseUrl, webBuilder);
                 Get.offAllNamed(RouteConfig.login);
               } else {
                 errorDialog(content: 'login_url_empty'.tr);

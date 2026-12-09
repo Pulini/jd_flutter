@@ -35,6 +35,7 @@ const String spSaveLoginTypeFeiShu = 'login_type_fei_shu';
 const String spSaveMesBaseUrl = 'mes_base_url';
 const String spSaveSapBaseUrl = 'sap_base_url';
 const String spSaveSpringBootBaseUrl = 'spring_boot_base_url';
+const String spSaveWebBuilderBaseUrl = 'web_builder_base_url';
 const String spSaveMoldingScanBulletinReportTimeDuration = 'molding_scan_bulletin_report_time_duration';
 const String spSaveFeishuUserWikiTokenData = 'feishu_user_wiki_token_data';
 const String spSaveFeishuUserCloudDocTokenData = 'feishu_user_cloud_doc_token_data';

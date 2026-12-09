@@ -405,6 +405,8 @@ class SapPrintLabelSubInfo {
   String? size; //尺码  SIZE1
   double? inBoxQty; //装箱数量 ZXNUM
   String? unit; //单位  MEINS
+  double? orderQty; //订单数量 ERFMG
+  String? orderUnit; //订单单位 ERFME
   String? unitEnglish; //英文单位  MEINS_E
   String? customsDeclarationUnit; //报关单位 ZMEINS_CUS
   String? specifications; //规格 GROES
@@ -422,6 +424,8 @@ class SapPrintLabelSubInfo {
     this.size,
     this.inBoxQty,
     this.unit,
+    this.orderQty,
+    this.orderUnit,
     this.unitEnglish,
     this.customsDeclarationUnit,
     this.specifications,
@@ -440,6 +444,8 @@ class SapPrintLabelSubInfo {
     size = JsonParse.str(json['SIZE1']);
     inBoxQty = json['ZXNUM'].toString().toDoubleTry();
     unit = JsonParse.str(json['MEINS']);
+    orderQty = json['ERFMG'].toString().toDoubleTry();
+    orderUnit = JsonParse.str(json['ERFME']);
     unitEnglish = JsonParse.str(json['MEINS_E']);
     customsDeclarationUnit = JsonParse.str(json['ZMEINS_CUS']);
     specifications = JsonParse.str(json['GROES']);
@@ -450,7 +456,7 @@ class SapPrintLabelSubInfo {
     materialNumber = JsonParse.str(json['MATNR']);
     materialName = JsonParse.str(json['ZMAKTX']);
     materialEnglishName = JsonParse.str(json['ZMAKTX_E']);
-    canSplitQty.value = inBoxQty ?? 0;
+    canSplitQty.value = orderQty ?? 0;
   }
 }
 

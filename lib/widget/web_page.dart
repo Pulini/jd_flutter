@@ -13,6 +13,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'custom_widget.dart';
 import 'dialogs.dart';
+import 'webview_file_chooser.dart';
 
 /// 内嵌 H5 页面（WebView），可选设备授权校验
 ///
@@ -171,6 +172,8 @@ class WebPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (GetPlatform.isAndroid || GetPlatform.isIOS) {
+      // H5 里的 <input type="file"> 需要注册文件选择回调，否则点击无反应
+      attachWebViewFileChooser(webViewController);
       webViewController
         ..setJavaScriptMode(JavaScriptMode.unrestricted)
         ..setBackgroundColor(Colors.transparent)
@@ -180,7 +183,7 @@ class WebPage extends StatelessWidget {
               debugPrint('onPageStarted------$url');
               loadingShow('report_view_instruction_loading'.tr);
             },
-            onPageFinished: (String url) {
+            onPageFinished: (String url) async {
               debugPrint('onPageFinished------$url');
               loadingDismiss();
               addInstructionsLog(fileId);
@@ -312,6 +315,8 @@ class _WebPrinterState extends State<WebPrinter> {
   @override
   void initState() {
     if (GetPlatform.isAndroid || GetPlatform.isIOS) {
+      // H5 里的 <input type="file"> 需要注册文件选择回调，否则点击无反应
+      attachWebViewFileChooser(webViewController);
       webViewController
         ..setJavaScriptMode(JavaScriptMode.unrestricted)
         ..setBackgroundColor(Colors.transparent)
@@ -443,6 +448,8 @@ class _OnLinePrinter extends State<OnLinePrinter> {
   @override
   void initState() {
     if (GetPlatform.isAndroid || GetPlatform.isIOS) {
+      // H5 里的 <input type="file"> 需要注册文件选择回调，否则点击无反应
+      attachWebViewFileChooser(webViewController);
       webViewController
         ..setJavaScriptMode(JavaScriptMode.unrestricted)
         ..setBackgroundColor(Colors.transparent)

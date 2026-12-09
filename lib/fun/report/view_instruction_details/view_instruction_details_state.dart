@@ -45,9 +45,7 @@ class ViewInstructionDetailsState {
     Dio()
       ..interceptors.add(DioManager.simpleInterceptors)
       ..post(
-        isTestUrl()
-            ? 'http://192.168.99.103:9095/m'
-            : 'https://erp.goldemperor.com:9051/m',
+        webBuilderBaseUrl,
         queryParameters: {
           'xwl': 'public/interfaces/app/getOrderSheet',
         },

@@ -250,6 +250,9 @@ class AppInitService extends GetxService {
       userInfo = getUserInfo();
       mesBaseUrl = getMesBaseUrl().value;
       sapBaseUrl = getSapBaseUrl().value;
+      springBootBaseUrl = getSpringBootBaseUrl().value;
+      webBuilderBaseUrl = getWebBuilderBaseUrl().value;
+
       if (GetPlatform.isMobile) {
         await initDatabase();
       }
