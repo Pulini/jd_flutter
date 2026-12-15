@@ -271,8 +271,8 @@ class _WebPrinterState extends State<WebPrinter> {
     ready.value = false;
     dio.post(
       isTestUrl()
-          ? 'http://192.168.99.103:9095/m'
-          : 'https://erp.goldemperor.com:9051/m',
+          ? webBuilderPrintTestUrl
+          : BaseUrl.baseUrlWebBuilder.value,
       queryParameters: {
         'xwl': 'public/interfaces/app/getPalletListHTML',
         'palletNumber': widget.palletTaskList
@@ -424,8 +424,8 @@ class _OnLinePrinter extends State<OnLinePrinter> {
     ready.value = false;
     dio.post(
       isTestUrl()
-          ? 'http://192.168.99.103:9095/m'
-          : 'https://erp.goldemperor.com:9051/m',
+          ? webBuilderPrintTestUrl
+          : BaseUrl.baseUrlWebBuilder.value,
       queryParameters: {
         'xwl': 'public/interfaces/app/getPalletListHTML',
         'palletNumber': widget.palletList.toString(),

@@ -29,6 +29,7 @@ String mesBaseUrl = BaseUrl.baseUrlMes.value;
 String sapBaseUrl = BaseUrl.baseUrlSap.value;
 String springBootBaseUrl = BaseUrl.baseUrlSpringBoot.value;
 String webBuilderBaseUrl = BaseUrl.baseUrlWebBuilder.value;
+String webBuilderPrintTestUrl = 'http://192.168.99.103:9095/m';
 
 bool isTestUrl() => mesBaseUrl != BaseUrl.baseUrlMes.value;
 

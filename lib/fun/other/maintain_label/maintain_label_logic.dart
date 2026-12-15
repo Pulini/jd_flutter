@@ -54,7 +54,9 @@ const allTypeProcesses = {
   'DLCD',
   'DDCD',
   'BDD',
-  'GP'
+  'GP',
+  'RB',
+  'IP'
 };
 const mixAndCustomProcesses = {'GBJG'};
 

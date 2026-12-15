@@ -312,6 +312,11 @@ class _MaintainLabelPageState extends State<MaintainLabelPage> {
           mix: () => logic.toMixLabelCreate(),
           custom: () => logic.toCustomLabelCreate(),
         );
+      }else{
+        errorDialog(
+          content:
+              'maintain_label_no_label_config'.trArgs([state.sapProcessName]),
+        );
       }
     } else {
       showSnackBar(

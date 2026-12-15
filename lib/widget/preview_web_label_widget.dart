@@ -62,8 +62,8 @@ class _PreviewWebLabelListState extends State<PreviewWebLabelList> {
     loadingShow('widget_getting_label_info'.tr);
     dio.post(
       isTestUrl()
-          ? 'http://192.168.99.103:9095/m'
-          : 'https://erp.goldemperor.com:9051/m',
+          ? webBuilderPrintTestUrl
+          : BaseUrl.baseUrlWebBuilder.value,
       queryParameters: {'xwl': 'public/interfaces/app/getBqModel'},
       data: {
         'bqList': widget.labelCodes,

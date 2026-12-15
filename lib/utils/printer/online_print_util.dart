@@ -11,8 +11,8 @@ import 'package:jd_flutter/utils/web_api.dart';
 import 'package:jd_flutter/widget/custom_widget.dart';
 import 'package:jd_flutter/widget/dialogs.dart';
 
-const String testPrintUrl = 'http://192.168.99.103:9095/m';
-const String printUrl = 'https://erp.goldemperor.com:9051/m';
+
+
 
 enum PrintType {
   label('', 'label', '.text'),
@@ -252,7 +252,7 @@ void _getOnlinePrintDeviceList({
 }) {
   loadingShow('utils_getting_printer_list'.tr);
   printDio.post(
-    isTestUrl() ? testPrintUrl : printUrl,
+    isTestUrl() ? webBuilderPrintTestUrl :  BaseUrl.baseUrlWebBuilder.value,
     queryParameters: {
       'xwl': 'public/interfaces/MES/AppPrintService',
       'xaction': 'getPrinterList',
@@ -290,7 +290,7 @@ void _printImg({
   loadingShow('utils_sending_print_cmd'.tr);
   printDio
       .post(
-    isTestUrl() ? testPrintUrl : printUrl,
+    isTestUrl() ? webBuilderPrintTestUrl :  BaseUrl.baseUrlWebBuilder.value,
     queryParameters: {
       'xwl': 'public/interfaces/MES/AppPrintService',
       'xaction': 'print',

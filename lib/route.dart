@@ -185,7 +185,7 @@ class RouteConfig {
   //生产派工
   static Routes productionDispatch = Routes(
     '/production_dispatch',
-    232,
+    233,
     const ProductionDispatchPage(),
   );
 
@@ -213,7 +213,7 @@ class RouteConfig {
   //工单列表
   static Routes workOrderList = Routes(
     '/work_order_list',
-    217,
+    218,
     const WorkOrderListPage(),
   );
 
@@ -773,14 +773,14 @@ class RouteConfig {
   //WebBuilder品质检验任务单
   static Routes qualityInspectionTask = Routes(
     '/quality_inspection_task',
-    200,
+    201,
     const QualityInspectionTaskPage(),
   );
 
   //WebBuilder品质检验报表
   static Routes qualityInspectionReport = Routes(
     '/quality_inspection_report',
-    200,
+    201,
     const QualityInspectionReportPage(),
   );
 
