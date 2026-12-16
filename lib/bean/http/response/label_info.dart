@@ -173,6 +173,8 @@ class LabelInfo {
   double totalQty() => subList.isNullOrEmpty()
       ? 0.0
       : subList!.map((v) => v.totalQty()).reduce((a, b) => a.add(b));
+
+
 }
 
 class LabelMaterialInfo {

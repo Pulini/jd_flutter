@@ -16,9 +16,9 @@ void changeBaseUrlDialog() {
   var initSap = sapList.indexWhere((v) => v.value == sapBaseUrl);
   var initWebBuilder =
       webBuilderList.indexWhere((v) => v.value == webBuilderBaseUrl);
-  var mes = '';
-  var sap = '';
-  var webBuilder = '';
+  var mes = mesList[initMes].value;
+  var sap = sapList[initSap].value;
+  var webBuilder = webBuilderList[initWebBuilder].value;
   var mesScrollController = FixedExtentScrollController(
     initialItem: initMes == -1 ? 0 : initMes,
   );

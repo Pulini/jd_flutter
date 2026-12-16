@@ -446,7 +446,7 @@ class MaintainLabelLogic extends GetxController {
     }
   }
 
-  void checkPrintType() {
+  void checkPrintType(bool isDynamicPaper) {
     var select = <LabelInfo>[];
     if (state.isMaterialLabel.value) {
       select = state.labelList.where((v) => v.select).toList();
@@ -484,7 +484,7 @@ class MaintainLabelLogic extends GetxController {
       state.setLabelState(
         selectLabels: select,
         success: (msg) =>
-            createMyanmarLabel(list: select, labels: labelsCallback),
+            createMyanmarLabel(isDynamicPaper: isDynamicPaper, list: select, labels: labelsCallback),
       );
     } else {
       var languageList = <String>[];
@@ -593,6 +593,7 @@ class MaintainLabelLogic extends GetxController {
     required List<LabelInfo> select,
     required String language,
   }) {
+    debugPrint('type=$type labelModel=${select.first.labelModel}');
     if (select.first.labelModel == 'multipurpose_dynamic_label_part_dispatch') {
       createPartDispatchOrderDynamicLabel(
         language: language,
@@ -600,10 +601,13 @@ class MaintainLabelLogic extends GetxController {
         labelCommandPrint: (labelList) => pu.printLabelList(
           labelList: labelList,
           start: () => loadingShow('work_reporting_label_issuing'.tr),
-          progress: (i, j) => loadingShow('work_reporting_label_issuing_progress'.trArgs([i.toString(), j.toString()])),
+          progress: (i, j) => loadingShow(
+              'work_reporting_label_issuing_progress'
+                  .trArgs([i.toString(), j.toString()])),
           finished: (success, fail) => successDialog(
             title: 'work_reporting_label_issue_finished'.tr,
-            content: 'work_reporting_label_issue_result'.trArgs([success.length.toString(), fail.length.toString()]),
+            content: 'work_reporting_label_issue_result'
+                .trArgs([success.length.toString(), fail.length.toString()]),
           ),
         ),
       );
@@ -633,10 +637,13 @@ class MaintainLabelLogic extends GetxController {
             labelCommandPrint: (labelList) => pu.printLabelList(
               labelList: labelList,
               start: () => loadingShow('work_reporting_label_issuing'.tr),
-              progress: (i, j) => loadingShow('work_reporting_label_issuing_progress'.trArgs([i.toString(), j.toString()])),
+              progress: (i, j) => loadingShow(
+                  'work_reporting_label_issuing_progress'
+                      .trArgs([i.toString(), j.toString()])),
               finished: (success, fail) => successDialog(
                 title: 'work_reporting_label_issue_finished'.tr,
-                content: 'work_reporting_label_issue_result'.trArgs([success.length.toString(), fail.length.toString()]),
+                content: 'work_reporting_label_issue_result'.trArgs(
+                    [success.length.toString(), fail.length.toString()]),
               ),
             ),
           );
@@ -655,18 +662,16 @@ class MaintainLabelLogic extends GetxController {
     required LabelInfo label,
     required String sizeTitle,
     required String totalTitle,
-    List<String>? sizes,
   }) {
     var materials = <String, List>{};
-    if (label.subList?.first.items.isNullOrEmpty() == true) return materials;
+    if (label.subList?.isEmpty==true||label.subList?.first.items?.isEmpty==true) return materials;
     if (label.subList!
         .any((v) => v.items!.any((v2) => v2.size?.isNotEmpty == true))) {
       var sizeList = <String>[];
       for (var sub in label.subList!) {
         for (var label in sub.items!) {
-          if (!sizeList.contains(label.size) &&
-              (sizes == null || sizes.contains(label.size))) {
-            sizeList.add(label.size.isNullOrEmpty() ? '' : '${label.size}#');
+          if (!sizeList.contains('${label.size}#')) {
+            sizeList.add('${label.size}#');
           }
         }
       }
@@ -699,41 +704,6 @@ class MaintainLabelLogic extends GetxController {
       });
     }
     return materials;
-  }
-
-  //单一物料单尺码标
-  void createSingleSizeLabel({
-    required List<LabelInfo> list,
-    required Function(List<Widget>, bool) labels,
-  }) {
-    var labelList = <Widget>[];
-    for (var data in list) {
-      labelList.add(dynamicSizeMaterialLabel1098n1003(
-        labelID: data.barCode ?? '',
-        orderType: orderType(data.customFactoryID ?? '', data.orderType ?? ''),
-        myanmarApprovalDocument: data.myanmarApprovalDocument ?? '',
-        typeBody: data.subList!.first.factoryType ?? '',
-        trackNo: data.trackNo ?? '',
-        materialList: {},
-        instructionNo: data.subList!.first.billNo ?? '',
-        materialCode: data.subList!.first.materialCode ?? '',
-        size: data.subList!.first.items!.first.size ?? '',
-        inBoxQty: data.subList!.first.items!.first.qty.toShowString(),
-        customsDeclarationUnit: data.customsDeclarationUnit ?? '',
-        customsDeclarationType: data.customsDeclarationType ?? '',
-        pieceNo: data.pieceNo ?? '',
-        pieceID: data.pieceID ?? '',
-        grossWeight: data.grossWeight.toShowString(),
-        netWeight: data.netWeight.toShowString(),
-        specifications: data.subList!.first.meas ?? '',
-        volume: data.volume ?? '',
-        supplier: data.departName ?? '',
-        manufactureDate: data.manufactureDate ?? '',
-        hasNotes: false,
-        notes: '',
-      ));
-    }
-    labels.call(labelList, true);
   }
 
   //物料标
@@ -819,12 +789,14 @@ class MaintainLabelLogic extends GetxController {
           loadingShow('work_reporting_label_issuing'.tr);
         },
         progress: (i, j) {
-          loadingShow('work_reporting_label_issuing_progress'.trArgs([i.toString(), j.toString()]));
+          loadingShow('work_reporting_label_issuing_progress'
+              .trArgs([i.toString(), j.toString()]));
         },
         finished: (success, fail) {
           successDialog(
               title: 'work_reporting_label_issue_finished'.tr,
-              content: 'work_reporting_label_issue_result'.trArgs([success.length.toString(), fail.length.toString()]),
+              content: 'work_reporting_label_issue_result'
+                  .trArgs([success.length.toString(), fail.length.toString()]),
               back: () {});
         },
       );
@@ -915,12 +887,14 @@ class MaintainLabelLogic extends GetxController {
           loadingShow('work_reporting_label_issuing'.tr);
         },
         progress: (i, j) {
-          loadingShow('work_reporting_label_issuing_progress'.trArgs([i.toString(), j.toString()]));
+          loadingShow('work_reporting_label_issuing_progress'
+              .trArgs([i.toString(), j.toString()]));
         },
         finished: (success, fail) {
           successDialog(
               title: 'work_reporting_label_issue_finished'.tr,
-              content: 'work_reporting_label_issue_result'.trArgs([success.length.toString(), fail.length.toString()]),
+              content: 'work_reporting_label_issue_result'
+                  .trArgs([success.length.toString(), fail.length.toString()]),
               back: () {});
         },
       );
@@ -1067,12 +1041,14 @@ class MaintainLabelLogic extends GetxController {
           loadingShow('work_reporting_label_issuing'.tr);
         },
         progress: (i, j) {
-          loadingShow('work_reporting_label_issuing_progress'.trArgs([i.toString(), j.toString()]));
+          loadingShow('work_reporting_label_issuing_progress'
+              .trArgs([i.toString(), j.toString()]));
         },
         finished: (success, fail) {
           successDialog(
               title: 'work_reporting_label_issue_finished'.tr,
-              content: 'work_reporting_label_issue_result'.trArgs([success.length.toString(), fail.length.toString()]),
+              content: 'work_reporting_label_issue_result'
+                  .trArgs([success.length.toString(), fail.length.toString()]),
               back: () {});
         },
       );
@@ -1150,9 +1126,15 @@ class MaintainLabelLogic extends GetxController {
   // 返回 null 表示通过，否则返回具体的缺失信息（含单号）。
   String? _validateLabelRequiredFields(LabelInfo data) {
     final missing = <String>[];
-    if (data.grossWeight == 0.0) missing.add('other_maintain_label_missing_gross_weight'.tr);
-    if (data.netWeight == 0.0) missing.add('other_maintain_label_missing_net_weight'.tr);
-    if (data.volume.isNullOrEmpty()) missing.add('other_maintain_label_missing_volume'.tr);
+    if (data.grossWeight == 0.0) {
+      missing.add('other_maintain_label_missing_gross_weight'.tr);
+    }
+    if (data.netWeight == 0.0) {
+      missing.add('other_maintain_label_missing_net_weight'.tr);
+    }
+    if (data.volume.isNullOrEmpty()) {
+      missing.add('other_maintain_label_missing_volume'.tr);
+    }
     // 仅在 subList 不为空时校验 meas；subList 为空不报错
     if (!data.subList.isNullOrEmpty() &&
         data.subList!.any((v) => v.meas.isNullOrEmpty())) {
@@ -1164,6 +1146,7 @@ class MaintainLabelLogic extends GetxController {
 
 //缅甸标
   Future<void> createMyanmarLabel({
+    required bool isDynamicPaper,
     required List<LabelInfo> list,
     required Function(List<Widget>, bool) labels,
   }) async {
@@ -1184,40 +1167,26 @@ class MaintainLabelLogic extends GetxController {
     var labelList = <Widget>[];
     var labelList2 = <Future<List<Uint8List>>>[];
     for (var data in list) {
-      var qty = '';
       var size = '';
-      if (data.subList!.first.items!.isEmpty) {
-        // 无尺码
-      } else if (data.subList!.first.items!.length == 1) {
-        //单尺码
-        qty = data.subList!.first.items![0].qty!.toShowString();
-        size = data.subList!.first.items![0].size ?? '';
-      } else if (data.subList!.first.items!.length > 1) {
-        qty = data.subList!.first.items!
-            .map((v) => v.qty ?? 0)
-            .reduce((a, b) => a.add(b))
-            .toShowString();
+      if (data.subList!.first.items!.length == 1) {
+        size = data.subList!.first.items!.first.size ?? '';
       }
-
       var subData = LabelLanguageInfo();
-
       data.subList?.first.materialOtherName?.forEach((v) {
         if (v.languageCode == 'en') {
           subData = v;
         }
       });
-
-      var sizeList = data.subList!.first.items!.length > 1
-          ? createSizeList(
-              label: data,
-              sizeTitle: 'Size',
-              totalTitle: 'Total',
-            )
-          : <String, List>{};
+      var sizeList = createSizeList(
+        label: data,
+        sizeTitle: 'Size',
+        totalTitle: 'Total',
+      );
       if (state.isShowPreview.value) {
         labelList.add(dynamicSizeMaterialLabel1098n1003(
           labelID: data.barCode ?? '',
-          orderType: orderType(data.customFactoryID??'',data.orderType??''),
+          orderType:
+              orderType(data.customFactoryID ?? '', data.orderType ?? ''),
           myanmarApprovalDocument: data.myanmarApprovalDocument ?? '',
           typeBody: data.subList!.first.factoryType ?? '',
           trackNo: data.trackNo ?? '',
@@ -1225,7 +1194,7 @@ class MaintainLabelLogic extends GetxController {
           instructionNo: data.subList!.first.billNo ?? '',
           materialCode: data.subList!.first.materialCode ?? '',
           size: size,
-          inBoxQty: qty,
+          inBoxQty: data.totalQty().toShowString(),
           customsDeclarationUnit: data.customsDeclarationUnit ?? '',
           customsDeclarationType: data.customsDeclarationType ?? '',
           pieceNo: data.pieceNo ?? '',
@@ -1238,12 +1207,13 @@ class MaintainLabelLogic extends GetxController {
           manufactureDate: data.manufactureDate ?? '',
           hasNotes: true,
           notes: data.notes ?? '',
-          labelHeight: 110,
+          labelHeight:isDynamicPaper?null: 110,
         ));
       } else {
-        labelList2.add( fixedLabelMyanmar(
+        labelList2.add(dynamicLabelMyanmar(
           labelID: data.barCode ?? '',
-          orderType: orderType(data.customFactoryID??'',data.orderType??''),
+          orderType:
+              orderType(data.customFactoryID ?? '', data.orderType ?? ''),
           myanmarApprovalDocument: data.myanmarApprovalDocument ?? '',
           typeBody: data.subList!.first.factoryType ?? '',
           trackNo: data.trackNo ?? '',
@@ -1251,7 +1221,7 @@ class MaintainLabelLogic extends GetxController {
           materialCode: data.subList!.first.materialCode ?? '',
           sizeList: sizeList,
           size: size,
-          inBoxQty: qty,
+          inBoxQty: data.totalQty().toShowString(),
           customsDeclarationUnit: data.customsDeclarationUnit ?? '',
           customsDeclarationType: data.customsDeclarationType ?? '',
           pieceNo: data.pieceNo ?? '',
@@ -1264,6 +1234,8 @@ class MaintainLabelLogic extends GetxController {
           manufactureDate: data.manufactureDate ?? '',
           hasNotes: true,
           notes: data.notes ?? '',
+          labelHeight:isDynamicPaper?null: 110,
+          isCutter: isDynamicPaper,
         ));
       }
     }
@@ -1272,7 +1244,8 @@ class MaintainLabelLogic extends GetxController {
     } else {
       var list = <List<Uint8List>>[];
       for (var i = 0; i < labelList2.length; ++i) {
-        loadingShow('other_maintain_label_generating'.trArgs([(i + 1).toString(), labelList2.length.toString()]));
+        loadingShow('other_maintain_label_generating'
+            .trArgs([(i + 1).toString(), labelList2.length.toString()]));
         list.add(await labelList2[i]);
       }
       loadingDismiss();
@@ -1282,12 +1255,14 @@ class MaintainLabelLogic extends GetxController {
           loadingShow('work_reporting_label_issuing'.tr);
         },
         progress: (i, j) {
-          loadingShow('work_reporting_label_issuing_progress'.trArgs([i.toString(), j.toString()]));
+          loadingShow('work_reporting_label_issuing_progress'
+              .trArgs([i.toString(), j.toString()]));
         },
         finished: (success, fail) {
           successDialog(
               title: 'work_reporting_label_issue_finished'.tr,
-              content: 'work_reporting_label_issue_result'.trArgs([success.length.toString(), fail.length.toString()]),
+              content: 'work_reporting_label_issue_result'
+                  .trArgs([success.length.toString(), fail.length.toString()]),
               back: () {});
         },
       );
@@ -1342,13 +1317,11 @@ class MaintainLabelLogic extends GetxController {
           subData = v;
         }
       });
-      var sizeList = data.subList!.first.items!.length > 1
-          ? createSizeList(
+      var sizeList =createSizeList(
               label: data,
               sizeTitle: 'Size',
               totalTitle: 'Total',
-            )
-          : <String, List>{};
+            );
       if (state.isShowPreview.value) {
         labelList.add(dynamicSizeMaterialLabel1095n1096n1002(
           labelID: data.barCode ?? '',
@@ -1406,7 +1379,8 @@ class MaintainLabelLogic extends GetxController {
     } else {
       var list = <List<Uint8List>>[];
       for (var i = 0; i < labelList2.length; ++i) {
-        loadingShow('other_maintain_label_generating'.trArgs([(i + 1).toString(), labelList2.length.toString()]));
+        loadingShow('other_maintain_label_generating'
+            .trArgs([(i + 1).toString(), labelList2.length.toString()]));
         list.add(await labelList2[i]);
       }
       loadingDismiss();
@@ -1416,12 +1390,14 @@ class MaintainLabelLogic extends GetxController {
           loadingShow('work_reporting_label_issuing'.tr);
         },
         progress: (i, j) {
-          loadingShow('work_reporting_label_issuing_progress'.trArgs([i.toString(), j.toString()]));
+          loadingShow('work_reporting_label_issuing_progress'
+              .trArgs([i.toString(), j.toString()]));
         },
         finished: (success, fail) {
           successDialog(
               title: 'work_reporting_label_issue_finished'.tr,
-              content: 'work_reporting_label_issue_result'.trArgs([success.length.toString(), fail.length.toString()]),
+              content: 'work_reporting_label_issue_result'
+                  .trArgs([success.length.toString(), fail.length.toString()]),
               back: () {});
         },
       );
@@ -1707,15 +1683,18 @@ class MaintainLabelLogic extends GetxController {
     final perBoxLimit = controlSize
         ? 'other_maintain_label_max_per_box'.trArgs([maxSizesPerBox.toString()])
         : 'other_maintain_label_no_size_limit'.tr;
-    mes.writeln('other_maintain_label_mix_box_summary'.trArgs(
-        [target.toString(), perBoxLimit, boxes.length.toString()]));
+    mes.writeln('other_maintain_label_mix_box_summary'
+        .trArgs([target.toString(), perBoxLimit, boxes.length.toString()]));
     for (var b = 0; b < boxes.length; b++) {
       final box = boxes[b];
       final total =
           box.fold<double>(0.0, (s, idx) => s + items[idx].surplusGoods);
       final over = total > target + 1e-9;
-      mes.writeln('other_maintain_label_box_line'
-          .trArgs([(b + 1).toString(), total.toShowString(), over ? 'other_maintain_label_over_capacity'.tr : '']));
+      mes.writeln('other_maintain_label_box_line'.trArgs([
+        (b + 1).toString(),
+        total.toShowString(),
+        over ? 'other_maintain_label_over_capacity'.tr : ''
+      ]));
       for (final idx in box) {
         mes.writeln('other_maintain_label_item_line'
             .trArgs([items[idx].size, items[idx].surplusGoods.toShowString()]));

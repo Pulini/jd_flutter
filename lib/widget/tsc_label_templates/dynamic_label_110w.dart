@@ -317,7 +317,7 @@ Widget dynamicMaterialLabel1098({
           title: 'Tracing:',
           rw: [
             _paddingTextCenter(text: supplier, flex: 5),
-            _paddingTextCenter(text: 'Production Date: MM-DD-YYYY', flex: 5),
+            _paddingTextCenter(text: 'Production Date:', flex: 5),
             _paddingTextCenter(text: manufactureDate, flex: 5),
           ],
         ),
@@ -507,7 +507,7 @@ Widget dynamicSizeMaterialLabel1098n1003({
           flex: 10,
           rw: [
             _paddingTextCenter(text: supplier, flex: 12),
-            _paddingTextCenter(text: 'Production Date: MM-DD-YYYY', flex: 11),
+            _paddingTextCenter(text: 'Production Date: ', flex: 11),
             _paddingTextCenter(text: manufactureDate, flex: 7),
           ],
         ),

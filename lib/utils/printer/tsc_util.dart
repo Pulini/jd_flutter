@@ -2197,7 +2197,7 @@ Future<List<Uint8List>> fixedLabelIndonesia({
 
 /// 缅甸固定标  OUTSOLE 标签（固定版式，13 行表格 + 双二维码 + 底部 MADE IN CHINA）
 /// 标签规格：100mm × 110mm，2mm 边距
-Future<List<Uint8List>> fixedLabelMyanmar({
+Future<List<Uint8List>> dynamicLabelMyanmar({
   String labelID = '', // 标签ID（二维码内容）
   String orderType='',//工厂编号/单据类型
   String myanmarApprovalDocument = '', // 缅甸批文
@@ -2223,13 +2223,13 @@ Future<List<Uint8List>> fixedLabelMyanmar({
   double speed = 3.0,
   double density = 15.0,
   bool isCutter = false,
+  int? labelHeight
 }) async {
-  int labelWidth = 100;
-  int labelHeight = 110;
   int padding = 2;//标签边距
   int qrCodeWidth=29;
   int headerHeight = 15;
-  int sizeListH=sizeList.isEmpty?10:(5+6+6);
+  int sizeListH=sizeList.isEmpty?10:(5+(sizeList.length*6));
+  int labelWidth = 100;
   int sizeListRowWidth=sizeList.isNotEmpty?((labelWidth-padding-padding-18)/sizeList.values.first.length).round():0;
 
   int ulx = padding;//横线x通用坐标
@@ -2279,16 +2279,13 @@ Future<List<Uint8List>> fixedLabelMyanmar({
 
   int stw = padding + 18;//尺码列表第一列宽
   int shl1y = padding + 20;//尺码列表横线1y坐标
-  int shl2y = padding + 26;//尺码列表横线2y坐标
   int svlh = 6;//尺码列表竖线高度
-
-
   var list = <Uint8List>[];
 
   //清空缓冲区
   list.add(_tscClearBuffer());
   //设置纸张
-  list.add(_tscSetup(labelWidth, labelHeight, density: density.toInt(), speed: speed.toInt(), sensorDistance: isCutter ? 0 : 2));
+  list.add(_tscSetup(labelWidth, labelHeight ?? ul12y+padding, density: density.toInt(), speed: speed.toInt(), sensorDistance: isCutter ? 0 : 2));
 
   //设置二维码
   if (labelID.isNotEmpty) {
@@ -2385,13 +2382,13 @@ Future<List<Uint8List>> fixedLabelMyanmar({
           list.add(await _tscBitmapText((x + 2) * _dpi, (y + 1) * _dpi, 26, data, isBold: true));
         }
       }
+      list.add(_tscLine(padding * _dpi, (shl1y+ sizeLine * svlh)* _dpi, ulw1 * _dpi, 2));
       sizeLine++;
     }
 
-    list.add(_tscLine(padding * _dpi, shl2y * _dpi, ulw1 * _dpi, 2));
-    list.add(_tscLine(stw * _dpi, shl1y * _dpi, 2, svlh * 2 * _dpi));
+    list.add(_tscLine(stw * _dpi, shl1y * _dpi, 2,sizeList.length * svlh * _dpi));
     for(var i=0;i<sizeList.values.first.length;i++){
-      list.add(_tscLine((stw + i * sizeListRowWidth) * _dpi, shl1y * _dpi, 2, svlh * 2 * _dpi));
+      list.add(_tscLine((stw + i * sizeListRowWidth) * _dpi, shl1y * _dpi, 2, sizeList.length * svlh * _dpi));
     }
   }
 
@@ -2425,7 +2422,7 @@ Future<List<Uint8List>> fixedLabelMyanmar({
 
 
    //标签外框
-   list.add(_tscBox(padding * _dpi, padding * _dpi, (labelWidth-padding) * _dpi, (labelHeight-padding) * _dpi, crude: 2));
+   list.add(_tscBox(padding * _dpi, padding * _dpi, (labelWidth-padding) * _dpi, (labelHeight ?? ul12y) * _dpi, crude: 2));
    //是否裁切
    list.add(_tscEndMode(isCutter));
    //打印

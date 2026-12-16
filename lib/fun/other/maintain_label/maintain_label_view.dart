@@ -312,7 +312,7 @@ class _MaintainLabelPageState extends State<MaintainLabelPage> {
           mix: () => logic.toMixLabelCreate(),
           custom: () => logic.toCustomLabelCreate(),
         );
-      }else{
+      } else {
         errorDialog(
           content:
               'maintain_label_no_label_config'.trArgs([state.sapProcessName]),
@@ -344,12 +344,8 @@ class _MaintainLabelPageState extends State<MaintainLabelPage> {
 
   void labelSet() => setLabelSelect(
         property: () => logic.getMaterialProperties(
-          (list) => setLabelPropertyDialog(
-            list,
-            state.interID,
-            state.materialCodes.first,
-            () => logic.refreshDataList()
-          ),
+          (list) => setLabelPropertyDialog(list, state.interID,
+              state.materialCodes.first, () => logic.refreshDataList()),
         ),
         boxCapacity: () => logic.getMaterialCapacity(
           (s) => setLabelCapacityDialog(
@@ -467,7 +463,7 @@ class _MaintainLabelPageState extends State<MaintainLabelPage> {
                     Expanded(
                       child: CombinationButton(
                         text: 'maintain_label_print'.tr,
-                        click: () => logic.checkPrintType(),
+                        click: () => print(),
                         combination: Combination.middle,
                       ),
                     ),
@@ -491,5 +487,22 @@ class _MaintainLabelPageState extends State<MaintainLabelPage> {
             )),
       ),
     );
+  }
+
+  void print() {
+    if (state.exitLabelType == 1003) {
+      askDialog(
+        title: '选择纸张类型',
+        content: '连续纸打印无限制标签\n标签纸打印固定高度标签',
+        confirmText: '连续纸',
+        confirmColor: Colors.green.shade700,
+        confirm: () => logic.checkPrintType(true),
+        cancelText: '标签纸',
+        cancelColor: Colors.blue.shade700,
+        cancel: () => logic.checkPrintType(false),
+      );
+    } else {
+      logic.checkPrintType(false);
+    }
   }
 }

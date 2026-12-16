@@ -185,7 +185,7 @@ class RouteConfig {
   //生产派工
   static Routes productionDispatch = Routes(
     '/production_dispatch',
-    233,
+    234,
     const ProductionDispatchPage(),
   );
 
@@ -213,7 +213,7 @@ class RouteConfig {
   //工单列表
   static Routes workOrderList = Routes(
     '/work_order_list',
-    218,
+    219,
     const WorkOrderListPage(),
   );
 
